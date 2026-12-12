@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "fandom": {
+    "slug": "gintama",
+    "title": "Gintama",
+    "category": "anime-manga",
+    "aliases": [
+      "銀魂",
+      "Gin Tama",
+      "Silver Soul",
+      "Gintama Anime"
+    ],
+    "summary": "Explore the world of Gintama through its iconic moments, memes, fan creations, community resources and internet culture.",
+    "introduction": "Welcome to the Yorozuya's corner of the internet!\n\nGintama is a manga and anime series created by Hideaki Sorachi, combining samurai action, science fiction, absurd comedy, parody and emotionally powerful storytelling.\n\nThis fandom hub brings together useful resources, memorable internet moments, fan creations, community creators and documented cultural references surrounding the series.\n\nExplore the Yorozuya, iconic characters, running jokes, animation discussions and the wider online Gintama community.\n\nStory-sensitive material should be clearly marked to protect newcomers from spoilers.",
+    "tags": [
+      "gintama",
+      "anime",
+      "manga",
+      "comedy",
+      "parody",
+      "samurai",
+      "yorozuya"
+    ],
+    "appearance": {
+      "accent": "#7DD3FC",
+      "banner": "japanese-waves",
+      "icon": "text:銀",
+      "pattern": "waves"
+    }
+  },
+  "categories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    },
+    {
+      "slug": "donghua",
+      "name": "Donghua"
+    },
+    {
+      "slug": "manhwa-manhua",
+      "name": "Manhwa & Manhua"
+    },
+    {
+      "slug": "gaming",
+      "name": "Gaming"
+    },
+    {
+      "slug": "movies-television",
+      "name": "Movies & Television"
+    },
+    {
+      "slug": "music",
+      "name": "Music"
+    },
+    {
+      "slug": "technology",
+      "name": "Technology"
+    },
+    {
+      "slug": "internet-culture",
+      "name": "Internet Culture"
+    },
+    {
+      "slug": "sports",
+      "name": "Sports"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature"
+    },
+    {
+      "slug": "art-animation",
+      "name": "Art & Animation"
+    },
+    {
+      "slug": "science",
+      "name": "Science"
+    },
+    {
+      "slug": "education",
+      "name": "Education"
+    },
+    {
+      "slug": "photography",
+      "name": "Photography"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "gintama",
+      "name": "Gintama",
+      "aliases": [
+        "銀魂"
+      ]
+    },
+    {
+      "slug": "anime",
+      "name": "Anime",
+      "aliases": [
+        "アニメ"
+      ]
+    },
+    {
+      "slug": "manga",
+      "name": "Manga",
+      "aliases": [
+        "漫画"
+      ]
+    },
+    {
+      "slug": "shonen",
+      "name": "Shonen",
+      "aliases": []
+    },
+    {
+      "slug": "comedy",
+      "name": "Comedy",
+      "aliases": []
+    },
+    {
+      "slug": "action",
+      "name": "Action",
+      "aliases": []
+    },
+    {
+      "slug": "parody",
+      "name": "Parody",
+      "aliases": []
+    },
+    {
+      "slug": "science-fiction",
+      "name": "Science Fiction",
+      "aliases": []
+    },
+    {
+      "slug": "samurai",
+      "name": "Samurai",
+      "aliases": []
+    },
+    {
+      "slug": "yorozuya",
+      "name": "Yorozuya",
+      "aliases": [
+        "万事屋"
+      ]
+    },
+    {
+      "slug": "shinsengumi",
+      "name": "Shinsengumi",
+      "aliases": [
+        "真選組"
+      ]
+    },
+    {
+      "slug": "fan-art",
+      "name": "Fan Art",
+      "aliases": []
+    },
+    {
+      "slug": "anime-memes",
+      "name": "Anime Memes",
+      "aliases": []
+    },
+    {
+      "slug": "sakuga",
+      "name": "Sakuga",
+      "aliases": [
+        "作画"
+      ]
+    },
+    {
+      "slug": "anime-music",
+      "name": "Anime Music",
+      "aliases": []
+    },
+    {
+      "slug": "sakata-gintoki",
+      "name": "Sakata Gintoki",
+      "aliases": [
+        "坂田銀時"
+      ]
+    },
+    {
+      "slug": "kagura",
+      "name": "Kagura",
+      "aliases": [
+        "神楽"
+      ]
+    },
+    {
+      "slug": "shimura-shinpachi",
+      "name": "Shimura Shinpachi",
+      "aliases": [
+        "志村新八"
+      ]
+    },
+    {
+      "slug": "sadaharu",
+      "name": "Sadaharu",
+      "aliases": [
+        "定春"
+      ]
+    },
+    {
+      "slug": "katsura-kotaro",
+      "name": "Katsura Kotaro",
+      "aliases": [
+        "桂小太郎"
+      ]
+    },
+    {
+      "slug": "hijikata-toshiro",
+      "name": "Hijikata Toshiro",
+      "aliases": [
+        "土方十四郎"
+      ]
+    },
+    {
+      "slug": "okita-sogo",
+      "name": "Okita Sogo",
+      "aliases": [
+        "沖田総悟"
+      ]
+    },
+    {
+      "slug": "kondo-isao",
+      "name": "Kondo Isao",
+      "aliases": [
+        "近藤勲"
+      ]
+    },
+    {
+      "slug": "takasugi-shinsuke",
+      "name": "Takasugi Shinsuke",
+      "aliases": [
+        "高杉晋助"
+      ]
+    },
+    {
+      "slug": "elizabeth",
+      "name": "Elizabeth",
+      "aliases": [
+        "エリザベス"
+      ]
+    }
+  ],
+  "directoryCategories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    }
+  ],
+  "resources": [
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-official-anime",
+      "title": "Gintama official anime site",
+      "canonicalUrl": "https://www.bn-pictures.co.jp/gintama/",
+      "description": "Bandai Namco Pictures’ Japanese-language hub for Gintama anime news, staff information, characters, episode synopses, and releases.",
+      "categories": [
+        "anime-manga"
+      ],
+      "claims": [
+        {
+          "type": "Reference coverage",
+          "value": "The studio’s index links to its work information, character guides, and broadcast details.",
+          "evidenceUrl": "https://www.bn-pictures.co.jp/gintama/",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-viz",
+      "title": "Gin Tama at VIZ",
+      "canonicalUrl": "https://www.viz.com/gin-tama",
+      "description": "VIZ’s English-language series page for Hideaki Sorachi’s manga, including a series introduction and volume listings.",
+      "categories": [
+        "anime-manga"
+      ],
+      "claims": [
+        {
+          "type": "Reference coverage",
+          "value": "VIZ credits Hideaki Sorachi and lists English-language editions.",
+          "evidenceUrl": "https://www.viz.com/gin-tama",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-shueisha-volume-one",
+      "title": "Gintama Volume 1 at Shueisha",
+      "canonicalUrl": "https://books.shueisha.co.jp/items/contents.html?isbn=4-08-873623-0",
+      "description": "Shueisha’s Japanese catalog record for the first Gintama manga volume, with the author credit and edition information.",
+      "categories": [
+        "anime-manga"
+      ],
+      "claims": [
+        {
+          "type": "Reference coverage",
+          "value": "The publisher catalogs the first collected volume with Hideaki Sorachi’s author credit.",
+          "evidenceUrl": "https://books.shueisha.co.jp/items/contents.html?isbn=4-08-873623-0",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-reddit",
+      "title": "r/Gintama",
+      "canonicalUrl": "https://www.reddit.com/r/Gintama/",
+      "description": "A fan-run Reddit community for discussion of Gintama.",
+      "categories": [
+        "anime-manga"
+      ],
+      "claims": [
+        {
+          "type": "Reference coverage",
+          "value": "The public subreddit is titled Gintama and hosts community posts.",
+          "evidenceUrl": "https://www.reddit.com/r/Gintama/",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    }
+  ],
+  "archive": [
+    {
+      "slug": "gintama-manga-and-anime-debuts",
+      "kind": "trend",
+      "spoiler": false,
+      "document": {
+        "title": "Gintama’s manga and television anime debuts",
+        "summary": "Hideaki Sorachi’s manga began serialization in Weekly Shonen Jump in 2004 according to VIZ. A television anime adaptation premiered in Japan in April 2006. These dates describe publication and broadcast milestones.",
+        "sources": [
+          {
+            "url": "https://www.viz.com/gin-tama",
+            "context": "The English-language manga publisher identifies the serialization year and the television premiere month.",
+            "observed": "2026-12-04",
+            "availability": "unknown"
+          },
+          {
+            "url": "https://www.bn-pictures.co.jp/gintama/",
+            "context": "The animation studio hosts the series’ Japanese reference site.",
+            "observed": "2026-12-04",
+            "availability": "unknown"
+          }
+        ],
+        "events": [
+          {
+            "precision": "year",
+            "date": "2004",
+            "detail": "The manga began its Weekly Shonen Jump serialization according to VIZ.",
+            "source": 1
+          },
+          {
+            "precision": "month",
+            "date": "2006-04",
+            "detail": "The television anime premiered in Japan.",
+            "source": 1
+          }
+        ],
+        "origin": {
+          "status": "unknown",
+          "justification": "The cited sources document release milestones, not an internet meme origin.",
+          "source": null
+        }
+      }
+    },
+    {
+      "slug": "gintama-the-very-final-release",
+      "kind": "trend",
+      "spoiler": true,
+      "document": {
+        "title": "Gintama: The Very Final theatrical release",
+        "summary": "The studio catalog records the Japanese theatrical release of Gintama: The Very Final on January 8, 2021. The release date is documented without recounting the film’s plot.",
+        "sources": [
+          {
+            "url": "https://www.sunrise-inc.co.jp/international/work/detail.php?cid=419",
+            "context": "Sunrise’s work catalog records the film’s title and Japanese release date. Its synopsis may contain spoilers.",
+            "observed": "2026-12-04",
+            "availability": "unknown"
+          }
+        ],
+        "events": [
+          {
+            "precision": "day",
+            "date": "2021-01-08",
+            "detail": "The film opened theatrically in Japan.",
+            "source": 1
+          }
+        ],
+        "origin": {
+          "status": "unknown",
+          "justification": "This is a release record.",
+          "source": null
+        }
+      }
+    }
+  ],
+  "creators": [
+    {
+      "slug": "gintama-official-channel",
+      "profile": {
+        "title": "Gintama Official Channel",
+        "summary": "The official Japanese Gintama anime YouTube channel.",
+        "description": "Bandai Namco Pictures identifies the channel as the official destination for anniversary programming and other Gintama anime videos.",
+        "aliases": [
+          "銀魂チャンネル"
+        ],
+        "classifications": [
+          "creator",
+          "news"
+        ],
+        "tags": [
+          "Gintama",
+          "Anime"
+        ],
+        "accounts": [
+          {
+            "platform": "youtube",
+            "url": "https://www.youtube.com/@gintama_channel_official",
+            "handle": "@gintama_channel_official",
+            "observed": "2026-12-04",
+            "primary": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://www.bn-pictures.co.jp/news/news_detail.html?id=21780&page=top",
+            "note": "The animation studio explicitly names and links the official YouTube channel."
+          }
+        ],
+        "links": []
+      }
+    }
+  ]
+}

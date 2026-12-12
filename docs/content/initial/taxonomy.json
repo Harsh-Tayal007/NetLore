@@ -1,0 +1,164 @@
+{
+  "directory": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    },
+    {
+      "slug": "novel-comics",
+      "name": "Webcomics & Novels"
+    },
+    {
+      "slug": "preservation",
+      "name": "Internet Preservation"
+    },
+    {
+      "slug": "research",
+      "name": "Search & Research"
+    },
+    {
+      "slug": "web-standards",
+      "name": "Web standards"
+    },
+    {
+      "slug": "web-development",
+      "name": "Web development"
+    },
+    {
+      "slug": "databases",
+      "name": "Databases"
+    },
+    {
+      "slug": "open-source",
+      "name": "Open Source"
+    },
+    {
+      "slug": "design",
+      "name": "Design & Creative Tools"
+    },
+    {
+      "slug": "language",
+      "name": "Language Learning"
+    },
+    {
+      "slug": "education",
+      "name": "Education"
+    },
+    {
+      "slug": "communities",
+      "name": "Communities"
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy & Security"
+    },
+    {
+      "slug": "internet-culture",
+      "name": "Internet Culture"
+    }
+  ],
+  "fandom": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    },
+    {
+      "slug": "manhwa-manhua",
+      "name": "Manhwa & Manhua"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "animation",
+      "name": "Animation"
+    },
+    {
+      "slug": "action",
+      "name": "Action"
+    },
+    {
+      "slug": "adventure",
+      "name": "Adventure"
+    },
+    {
+      "slug": "comedy",
+      "name": "Comedy"
+    },
+    {
+      "slug": "culture",
+      "name": "Culture"
+    },
+    {
+      "slug": "communities",
+      "name": "Communities"
+    },
+    {
+      "slug": "design",
+      "name": "Design"
+    },
+    {
+      "slug": "development",
+      "name": "Development"
+    },
+    {
+      "slug": "education",
+      "name": "Education"
+    },
+    {
+      "slug": "fantasy",
+      "name": "Fantasy"
+    },
+    {
+      "slug": "japanese",
+      "name": "Japanese"
+    },
+    {
+      "slug": "literature",
+      "name": "Literature"
+    },
+    {
+      "slug": "manga",
+      "name": "Manga"
+    },
+    {
+      "slug": "manhwa",
+      "name": "Manhwa"
+    },
+    {
+      "slug": "novels",
+      "name": "Novels"
+    },
+    {
+      "slug": "open-source",
+      "name": "Open Source"
+    },
+    {
+      "slug": "preservation",
+      "name": "Preservation"
+    },
+    {
+      "slug": "privacy",
+      "name": "Privacy"
+    },
+    {
+      "slug": "research",
+      "name": "Research"
+    },
+    {
+      "slug": "science",
+      "name": "Science"
+    },
+    {
+      "slug": "search",
+      "name": "Search"
+    },
+    {
+      "slug": "typography",
+      "name": "Typography"
+    }
+  ]
+}

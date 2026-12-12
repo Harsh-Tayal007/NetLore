@@ -1,0 +1,2269 @@
+[
+  {
+    "slug": "project-viz",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "VIZ Media",
+      "summary": "Browse publisher catalogs and series pages for official English manga release information.",
+      "description": "Browse publisher catalogs and series pages for official English manga release information. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/",
+          "handle": "VIZ Media",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "viz"
+        },
+        {
+          "kind": "fandom",
+          "slug": "gintama"
+        },
+        {
+          "kind": "fandom",
+          "slug": "one-piece"
+        },
+        {
+          "kind": "fandom",
+          "slug": "naruto"
+        },
+        {
+          "kind": "fandom",
+          "slug": "bleach"
+        },
+        {
+          "kind": "fandom",
+          "slug": "dragon-ball"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jojos-bizarre-adventure"
+        },
+        {
+          "kind": "fandom",
+          "slug": "hunter-x-hunter"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jujutsu-kaisen"
+        },
+        {
+          "kind": "fandom",
+          "slug": "chainsaw-man"
+        },
+        {
+          "kind": "fandom",
+          "slug": "frieren"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-kodansha",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://kodansha.us/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Kodansha US",
+      "summary": "Find official English manga editions and browse a publisher’s series and volume information.",
+      "description": "Find official English manga editions and browse a publisher’s series and volume information. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://kodansha.us/",
+          "handle": "Kodansha US",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kodansha.us/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "kodansha"
+        },
+        {
+          "kind": "fandom",
+          "slug": "attack-on-titan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-yen-press",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Yen Press",
+      "summary": "Find English-language manga, novels and collected comics by series and edition.",
+      "description": "Find English-language manga, novels and collected comics by series and edition. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://yenpress.com/",
+          "handle": "Yen Press",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://yenpress.com/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "yen-press"
+        },
+        {
+          "kind": "fandom",
+          "slug": "re-zero"
+        },
+        {
+          "kind": "fandom",
+          "slug": "solo-leveling"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-seven-seas",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://sevenseasentertainment.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Seven Seas Entertainment",
+      "summary": "Check a publisher’s manga and light novel catalog for English editions and volume announcements.",
+      "description": "Check a publisher’s manga and light novel catalog for English editions and volume announcements. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://sevenseasentertainment.com/",
+          "handle": "Seven Seas Entertainment",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://sevenseasentertainment.com/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "seven-seas"
+        },
+        {
+          "kind": "fandom",
+          "slug": "mushoku-tensei"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-webtoon",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "WEBTOON",
+      "summary": "Find original and translated webcomics, with episode listings and creator credits.",
+      "description": "Find original and translated webcomics, with episode listings and creator credits. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "manhwa"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.webtoons.com/en/",
+          "handle": "WEBTOON",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.webtoons.com/en/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "webtoon"
+        },
+        {
+          "kind": "fandom",
+          "slug": "omniscient-readers-viewpoint"
+        },
+        {
+          "kind": "fandom",
+          "slug": "greatest-estate-developer"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-wuxiaworld",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wuxiaworld.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Wuxiaworld",
+      "summary": "Explore translated Chinese and Korean web novels by series, translator, and genre.",
+      "description": "Explore translated Chinese and Korean web novels by series, translator, and genre. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "translator"
+      ],
+      "tags": [
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.wuxiaworld.com/",
+          "handle": "Wuxiaworld",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wuxiaworld.com/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "wuxiaworld"
+        },
+        {
+          "kind": "fandom",
+          "slug": "a-will-eternal"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-manga-plus",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://mangaplus.shueisha.co.jp/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "MANGA Plus by SHUEISHA",
+      "summary": "Browse Shueisha's international manga catalog and check which official chapters the service lists.",
+      "description": "Browse Shueisha's international manga catalog and check which official chapters the service lists. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://mangaplus.shueisha.co.jp/",
+          "handle": "MANGA Plus by SHUEISHA",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "manga-plus"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-crunchyroll-news",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.crunchyroll.com/news",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Crunchyroll News",
+      "summary": "Follow industry announcements and check reporting on anime adaptations and screenings.",
+      "description": "Follow industry announcements and check reporting on anime adaptations and screenings. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "news"
+      ],
+      "tags": [
+        "animation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.crunchyroll.com/news",
+          "handle": "Crunchyroll News",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.crunchyroll.com/news",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "crunchyroll-news"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-gintama-sunrise",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.bn-pictures.co.jp/gintama/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Bandai Namco Pictures",
+      "summary": "Bandai Namco Pictures’ official anime site provides Japanese release and franchise information.",
+      "description": "Bandai Namco Pictures’ official anime site provides Japanese release and franchise information. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "animator"
+      ],
+      "tags": [
+        "animation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.bn-pictures.co.jp/gintama/",
+          "handle": "Bandai Namco Pictures",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.bn-pictures.co.jp/gintama/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "gintama-sunrise"
+        },
+        {
+          "kind": "fandom",
+          "slug": "gintama"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-internet-archive",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://archive.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Internet Archive",
+      "summary": "Search collections of digitized books, software, recordings and historical web material.",
+      "description": "Search collections of digitized books, software, recordings and historical web material. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "preservation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://archive.org/",
+          "handle": "Internet Archive",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://archive.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "internet-archive"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-archive-team",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://wiki.archiveteam.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Archive Team",
+      "summary": "Read volunteer project notes about web archiving efforts and discontinued services.",
+      "description": "Read volunteer project notes about web archiving efforts and discontinued services. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "preservation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://wiki.archiveteam.org/",
+          "handle": "Archive Team",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://wiki.archiveteam.org/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "archive-team"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-project-gutenberg",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.gutenberg.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Project Gutenberg",
+      "summary": "Find digitized books with catalog metadata and multiple reading formats.",
+      "description": "Find digitized books with catalog metadata and multiple reading formats. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "literature"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.gutenberg.org/",
+          "handle": "Project Gutenberg",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.gutenberg.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "project-gutenberg"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-common-crawl",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://commoncrawl.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Common Crawl",
+      "summary": "Read about public web crawl datasets and their indexes for reproducible research.",
+      "description": "Read about public web crawl datasets and their indexes for reproducible research. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "preservation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://commoncrawl.org/",
+          "handle": "Common Crawl",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://commoncrawl.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "common-crawl"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-open-library",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://openlibrary.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Open Library",
+      "summary": "Compare book works and editions in a community-editable bibliography.",
+      "description": "Compare book works and editions in a community-editable bibliography. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "literature"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://openlibrary.org/",
+          "handle": "Open Library",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openlibrary.org/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "open-library"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-openalex",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://openalex.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "OpenAlex",
+      "summary": "Explore scholarly works, institutions, and concepts through a public research catalog.",
+      "description": "Explore scholarly works, institutions, and concepts through a public research catalog. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "search"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://openalex.org/",
+          "handle": "OpenAlex",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://openalex.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "openalex"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-zotero",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.zotero.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Zotero",
+      "summary": "Organize source references, annotate research, and produce consistent citations.",
+      "description": "Organize source references, annotate research, and produce consistent citations. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "search"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.zotero.org/",
+          "handle": "Zotero",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.zotero.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "zotero"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-our-world-in-data",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://ourworldindata.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Our World in Data",
+      "summary": "Find explanatory articles and charts with source notes and downloadable data.",
+      "description": "Find explanatory articles and charts with source notes and downloadable data. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "educator"
+      ],
+      "tags": [
+        "science"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://ourworldindata.org/",
+          "handle": "Our World in Data",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://ourworldindata.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "our-world-in-data"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-mdn-web-docs",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://developer.mozilla.org/en-US/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "MDN Web Docs",
+      "summary": "Consult reference pages for browser APIs, CSS, HTML and JavaScript.",
+      "description": "Consult reference pages for browser APIs, CSS, HTML and JavaScript. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "educator"
+      ],
+      "tags": [
+        "development"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://developer.mozilla.org/en-US/",
+          "handle": "MDN Web Docs",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://developer.mozilla.org/en-US/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "mdn-web-docs"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-devdocs",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://devdocs.io/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "DevDocs",
+      "summary": "Search a single local-friendly interface across many programming-language and API references.",
+      "description": "Search a single local-friendly interface across many programming-language and API references. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "development"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://devdocs.io/",
+          "handle": "DevDocs",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://devdocs.io/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "devdocs"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-debian",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.debian.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Debian",
+      "summary": "Find distribution releases, package documentation, and ways to participate.",
+      "description": "Find distribution releases, package documentation, and ways to participate. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.debian.org/",
+          "handle": "Debian",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.debian.org/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "debian"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-fedora",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://fedoraproject.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Fedora Project",
+      "summary": "Compare Fedora editions and find release and contributor information.",
+      "description": "Compare Fedora editions and find release and contributor information. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://fedoraproject.org/",
+          "handle": "Fedora Project",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://fedoraproject.org/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "fedora"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-gimp",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.gimp.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "GIMP",
+      "summary": "Find downloads and documentation for the open-source raster image editor.",
+      "description": "Find downloads and documentation for the open-source raster image editor. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.gimp.org/",
+          "handle": "GIMP",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.gimp.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "gimp"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-inkscape",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://inkscape.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Inkscape",
+      "summary": "Find tools and tutorials for editing SVG and other vector artwork.",
+      "description": "Find tools and tutorials for editing SVG and other vector artwork. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://inkscape.org/",
+          "handle": "Inkscape",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://inkscape.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "inkscape"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-blender",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.blender.org/about/foundation/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Blender Foundation",
+      "summary": "Read about the Blender Foundation’s open-source 3D project and how it is stewarded.",
+      "description": "Read about the Blender Foundation’s open-source 3D project and how it is stewarded. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.blender.org/about/foundation/",
+          "handle": "Blender Foundation",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.blender.org/about/foundation/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "blender"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-krita",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://krita.org/en/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Krita",
+      "summary": "Explore digital painting software and browse Krita’s learning resources.",
+      "description": "Explore digital painting software and browse Krita’s learning resources. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://krita.org/en/",
+          "handle": "Krita",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://krita.org/en/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "krita"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-obs-studio",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://obsproject.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "OBS Project",
+      "summary": "Find the open-source app for screen recording and streaming, with installation guidance.",
+      "description": "Find the open-source app for screen recording and streaming, with installation guidance. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "animation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://obsproject.com/",
+          "handle": "OBS Project",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://obsproject.com/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "obs-studio"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-penpot",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://github.com/penpot/penpot",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Penpot",
+      "summary": "Find the official Penpot repository, documentation links and project discussion.",
+      "description": "Find the official Penpot repository, documentation links and project discussion. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://github.com/penpot/penpot",
+          "handle": "Penpot",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/penpot/penpot",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "penpot"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-codeberg",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Codeberg",
+      "summary": "Learn how a community-run forge hosts software repositories and read its onboarding guide.",
+      "description": "Learn how a community-run forge hosts software repositories and read its onboarding guide. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "open-source"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+          "handle": "Codeberg",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "codeberg"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-libera-chat",
+    "affiliation": "independent-community",
+    "evidence": {
+      "status": "verified",
+      "url": "https://libera.chat/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Libera.Chat",
+      "summary": "Find IRC connection instructions and a public channel directory for free-software communities.",
+      "description": "Find IRC connection instructions and a public channel directory for free-software communities. Public website of the independently maintained project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "communities"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://libera.chat/",
+          "handle": "Libera.Chat",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://libera.chat/",
+          "note": "Public website of the independently maintained project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "libera-chat"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-freecodecamp",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.freecodecamp.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "freeCodeCamp",
+      "summary": "Follow free programming curricula and read practical articles by community contributors.",
+      "description": "Follow free programming curricula and read practical articles by community contributors. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "educator"
+      ],
+      "tags": [
+        "development"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.freecodecamp.org/",
+          "handle": "freeCodeCamp",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.freecodecamp.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "freecodecamp"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "project-tor-project",
+    "affiliation": "official-project",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.torproject.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "The Tor Project",
+      "summary": "Find verified Tor Browser downloads and explanations of what the network protects.",
+      "description": "Find verified Tor Browser downloads and explanations of what the network protects. Public website published by this organization or project.",
+      "aliases": [],
+      "classifications": [
+        "maintainer"
+      ],
+      "tags": [
+        "privacy"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.torproject.org/",
+          "handle": "The Tor Project",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.torproject.org/",
+          "note": "Public website published by this organization or project."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "tor-project"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-gintama",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/gin-tama",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Gintama Official Reference",
+      "summary": "VIZ lists Hideaki Sorachi’s manga editions and gives readers a starting point for Gin and the Yorozuya.",
+      "description": "VIZ lists Hideaki Sorachi’s manga editions and gives readers a starting point for Gin and the Yorozuya. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "comedy",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/gin-tama",
+          "handle": "Gintama Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/gin-tama",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-gintama"
+        },
+        {
+          "kind": "fandom",
+          "slug": "gintama"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-one-piece",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/one-piece",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "One Piece Official Reference",
+      "summary": "VIZ’s series catalog helps readers find Eiichiro Oda’s manga volumes in order.",
+      "description": "VIZ’s series catalog helps readers find Eiichiro Oda’s manga volumes in order. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/one-piece",
+          "handle": "One Piece Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/one-piece",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-one-piece"
+        },
+        {
+          "kind": "fandom",
+          "slug": "one-piece"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-naruto",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/naruto",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Naruto Official Reference",
+      "summary": "VIZ gathers official Naruto releases and an overview of the ninja series.",
+      "description": "VIZ gathers official Naruto releases and an overview of the ninja series. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/naruto",
+          "handle": "Naruto Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/naruto",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-naruto"
+        },
+        {
+          "kind": "fandom",
+          "slug": "naruto"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-bleach",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/bleach",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Bleach Official Reference",
+      "summary": "VIZ’s Bleach catalog introduces Tite Kubo’s manga and lists volume editions.",
+      "description": "VIZ’s Bleach catalog introduces Tite Kubo’s manga and lists volume editions. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/bleach",
+          "handle": "Bleach Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/bleach",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-bleach"
+        },
+        {
+          "kind": "fandom",
+          "slug": "bleach"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-dragon-ball",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/dragon-ball",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Dragon Ball Official Reference",
+      "summary": "VIZ lists official Dragon Ball releases and gives readers a point of reference when comparing editions.",
+      "description": "VIZ lists official Dragon Ball releases and gives readers a point of reference when comparing editions. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/dragon-ball",
+          "handle": "Dragon Ball Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/dragon-ball",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-dragon-ball"
+        },
+        {
+          "kind": "fandom",
+          "slug": "dragon-ball"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-jojos-bizarre-adventure",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "JoJo's Bizarre Adventure Official Reference",
+      "summary": "VIZ’s official series page groups editions of Hirohiko Araki’s multigenerational adventure by part.",
+      "description": "VIZ’s official series page groups editions of Hirohiko Araki’s multigenerational adventure by part. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+          "handle": "JoJo's Bizarre Adventure Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-jojos-bizarre-adventure"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jojos-bizarre-adventure"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-hunter-x-hunter",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/hunter-x-hunter",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Hunter x Hunter Official Reference",
+      "summary": "VIZ catalogs Yoshihiro Togashi’s manga and provides an introduction to Gon’s journey.",
+      "description": "VIZ catalogs Yoshihiro Togashi’s manga and provides an introduction to Gon’s journey. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/hunter-x-hunter",
+          "handle": "Hunter x Hunter Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/hunter-x-hunter",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-hunter-x-hunter"
+        },
+        {
+          "kind": "fandom",
+          "slug": "hunter-x-hunter"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-attack-on-titan",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://kodansha.us/series/attack-on-titan/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Attack on Titan Official Reference",
+      "summary": "Kodansha’s English-language catalog identifies editions of Hajime Isayama’s manga.",
+      "description": "Kodansha’s English-language catalog identifies editions of Hajime Isayama’s manga. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://kodansha.us/series/attack-on-titan/",
+          "handle": "Attack on Titan Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://kodansha.us/series/attack-on-titan/",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-attack-on-titan"
+        },
+        {
+          "kind": "fandom",
+          "slug": "attack-on-titan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-jujutsu-kaisen",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jujutsu-kaisen",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Jujutsu Kaisen Official Reference",
+      "summary": "VIZ’s series page describes Gege Akutami’s manga and lists its official releases.",
+      "description": "VIZ’s series page describes Gege Akutami’s manga and lists its official releases. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/jujutsu-kaisen",
+          "handle": "Jujutsu Kaisen Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/jujutsu-kaisen",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-jujutsu-kaisen"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jujutsu-kaisen"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-chainsaw-man",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/chainsaw-man",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Chainsaw Man Official Reference",
+      "summary": "VIZ’s catalog collects official volumes of Tatsuki Fujimoto’s manga.",
+      "description": "VIZ’s catalog collects official volumes of Tatsuki Fujimoto’s manga. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/chainsaw-man",
+          "handle": "Chainsaw Man Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/chainsaw-man",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-chainsaw-man"
+        },
+        {
+          "kind": "fandom",
+          "slug": "chainsaw-man"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-frieren",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/frieren-beyond-journeys-end",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Frieren: Beyond Journey's End Official Reference",
+      "summary": "VIZ’s official manga page introduces Frieren and lists English-language volumes.",
+      "description": "VIZ’s official manga page introduces Frieren and lists English-language volumes. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "manga"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.viz.com/frieren-beyond-journeys-end",
+          "handle": "Frieren: Beyond Journey's End Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.viz.com/frieren-beyond-journeys-end",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-frieren"
+        },
+        {
+          "kind": "fandom",
+          "slug": "frieren"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-re-zero",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Re:ZERO -Starting Life in Another World- Official Reference",
+      "summary": "Yen Press’s official digital series listing helps readers find the original light novels.",
+      "description": "Yen Press’s official digital series listing helps readers find the original light novels. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+          "handle": "Re:ZERO -Starting Life in Another World- Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-re-zero"
+        },
+        {
+          "kind": "fandom",
+          "slug": "re-zero"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-mushoku-tensei",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Mushoku Tensei: Jobless Reincarnation Official Reference",
+      "summary": "Seven Seas separates its light novel releases from adaptations and provides a volume list.",
+      "description": "Seven Seas separates its light novel releases from adaptations and provides a volume list. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+          "handle": "Mushoku Tensei: Jobless Reincarnation Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-mushoku-tensei"
+        },
+        {
+          "kind": "fandom",
+          "slug": "mushoku-tensei"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-fate",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.fate-sn.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Fate Official Reference",
+      "summary": "The official Heaven’s Feel site provides reference material for the film trilogy within the Fate franchise.",
+      "description": "The official Heaven’s Feel site provides reference material for the film trilogy within the Fate franchise. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "animation"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.fate-sn.com/",
+          "handle": "Fate Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.fate-sn.com/",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-fate"
+        },
+        {
+          "kind": "fandom",
+          "slug": "fate"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-solo-leveling",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/solo-leveling-comic",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Solo Leveling Official Reference",
+      "summary": "Yen Press tracks the collected comic edition, giving readers a reference separate from the novel edition.",
+      "description": "Yen Press tracks the collected comic edition, giving readers a reference separate from the novel edition. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "action",
+        "manhwa"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://yenpress.com/series/solo-leveling-comic",
+          "handle": "Solo Leveling Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://yenpress.com/series/solo-leveling-comic",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-solo-leveling"
+        },
+        {
+          "kind": "fandom",
+          "slug": "solo-leveling"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-omniscient-readers-viewpoint",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Omniscient Reader's Viewpoint Official Reference",
+      "summary": "WEBTOON hosts the English edition of the comic adaptation under the title Omniscient Reader.",
+      "description": "WEBTOON hosts the English edition of the comic adaptation under the title Omniscient Reader. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "manhwa"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+          "handle": "Omniscient Reader's Viewpoint Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-omniscient-readers-viewpoint"
+        },
+        {
+          "kind": "fandom",
+          "slug": "omniscient-readers-viewpoint"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-greatest-estate-developer",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "The Greatest Estate Developer Official Reference",
+      "summary": "WEBTOON lists the English comic and introduces its civil-engineering twist on portal fantasy.",
+      "description": "WEBTOON lists the English comic and introduces its civil-engineering twist on portal fantasy. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "comedy",
+        "manhwa"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+          "handle": "The Greatest Estate Developer Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-greatest-estate-developer"
+        },
+        {
+          "kind": "fandom",
+          "slug": "greatest-estate-developer"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-a-will-eternal",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "A Will Eternal Official Reference",
+      "summary": "Wuxiaworld’s English-language title page collects the novel synopsis and chapter links.",
+      "description": "Wuxiaworld’s English-language title page collects the novel synopsis and chapter links. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "comedy",
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+          "handle": "A Will Eternal Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-a-will-eternal"
+        },
+        {
+          "kind": "fandom",
+          "slug": "a-will-eternal"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "franchise-reverend-insanity",
+    "affiliation": "official-franchise",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webnovel.com/book/7996858406002505/",
+      "checkedAt": "2026-12-10"
+    },
+    "profile": {
+      "title": "Reverend Insanity Official Reference",
+      "summary": "Webnovel’s English listing provides title and chapter references for the cultivation novel.",
+      "description": "Webnovel’s English listing provides title and chapter references for the cultivation novel. Publisher or franchise website for this title.",
+      "aliases": [],
+      "classifications": [
+        "curator"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "accounts": [
+        {
+          "platform": "website",
+          "url": "https://www.webnovel.com/book/7996858406002505/",
+          "handle": "Reverend Insanity Official Reference",
+          "primary": true,
+          "observed": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "url": "https://www.webnovel.com/book/7996858406002505/",
+          "note": "Publisher or franchise website for this title."
+        }
+      ],
+      "links": [
+        {
+          "kind": "resource",
+          "slug": "series-reverend-insanity"
+        },
+        {
+          "kind": "fandom",
+          "slug": "reverend-insanity"
+        }
+      ]
+    }
+  }
+]

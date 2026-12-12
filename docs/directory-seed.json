@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "slug": "web-development", "parent": null, "name": "Web development" },
+    { "slug": "web-standards", "parent": "web-development", "name": "Web standards" },
+    { "slug": "databases", "parent": null, "name": "Databases" }
+  ],
+  "resources": [
+    {
+      "slug": "mdn-web-docs",
+      "canonicalUrl": "https://developer.mozilla.org/en-US/",
+      "title": "MDN Web Docs",
+      "description": "Reference and learning material for HTML, CSS, JavaScript, and browser APIs.",
+      "categories": ["web-development"],
+      "claims": [
+        { "type": "Reference coverage", "value": "The reference covers HTML elements and attributes, CSS properties and selectors, and JavaScript built-in objects.", "evidenceUrl": "https://developer.mozilla.org/en-US/", "observedAt": "2026-12-02", "status": "documented" }
+      ],
+      "alternatives": [
+        { "slug": "web-dev", "reason": "Use web.dev for structured courses and practical guidance on accessibility and performance." }
+      ]
+    },
+    {
+      "slug": "web-dev",
+      "canonicalUrl": "https://web.dev/",
+      "title": "web.dev",
+      "description": "Guides and courses on building accessible and performant websites for multiple browsers.",
+      "categories": ["web-development"],
+      "claims": [
+        { "type": "Learning material", "value": "The site offers dedicated courses for HTML, CSS, and JavaScript.", "evidenceUrl": "https://web.dev/", "observedAt": "2026-12-02", "status": "documented" }
+      ],
+      "alternatives": [
+        { "slug": "mdn-web-docs", "reason": "Use MDN for detailed syntax and API reference while implementing a feature." }
+      ]
+    },
+    {
+      "slug": "nu-html-checker",
+      "canonicalUrl": "https://validator.w3.org/nu/",
+      "title": "Nu HTML Checker",
+      "description": "A W3C-hosted checker for markup in web documents.",
+      "categories": ["web-standards"],
+      "claims": [
+        { "type": "Supported input", "value": "The checker accepts a document URL and can show the document outline alongside its feedback.", "evidenceUrl": "https://validator.w3.org/nu/", "observedAt": "2026-12-02", "status": "documented" }
+      ],
+      "alternatives": []
+    },
+    {
+      "slug": "postgresql-documentation",
+      "canonicalUrl": "https://www.postgresql.org/docs/",
+      "title": "PostgreSQL documentation",
+      "description": "The PostgreSQL project's manuals, release notes, and documentation archive.",
+      "categories": ["databases"],
+      "claims": [
+        { "type": "Versioned manuals", "value": "The documentation index links to manuals for individual releases, with online and PDF editions.", "evidenceUrl": "https://www.postgresql.org/docs/", "observedAt": "2026-12-02", "status": "documented" }
+      ],
+      "alternatives": []
+    }
+  ]
+}

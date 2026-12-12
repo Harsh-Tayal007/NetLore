@@ -1,0 +1,24 @@
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 45s
+			idle 60s
+		}
+	}
+}
+
+{$NETLORE_DOMAIN} {
+	request_body {
+		max_size 20MB
+	}
+	encode zstd gzip
+	reverse_proxy web:3000 {
+		header_up -X-NetLore-Rate-Ip
+		header_up -X-Real-IP
+		transport http {
+			dial_timeout 5s
+			response_header_timeout 45s
+		}
+	}
+}

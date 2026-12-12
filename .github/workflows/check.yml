@@ -1,0 +1,43 @@
+name: NetLore checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_DB: netlore_test_control
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports: ["127.0.0.1:55437:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres -d netlore_test_control"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22.24.0"
+          cache: npm
+      - run: npm install --global --no-audit --no-fund npm@11.6.1
+      - run: npm ci
+      - run: npm run lint && npm run typecheck
+      - run: npm test
+      - run: npm run test:postgres
+        env:
+          NETLORE_TEST_ADMIN_URL: postgresql://postgres:disposable-ci-only@127.0.0.1:55437/netlore_test_control
+      - run: npm audit --audit-level=high && npm ls --omit=dev --depth=0
+      - run: npm run extension:build && npm run fetch:build
+      - run: |
+          export BETTER_AUTH_SECRET="$(node -p "require('node:crypto').randomBytes(32).toString('base64url')")"
+          npm run build:production
+        env:
+          APP_ORIGIN: https://build.netlore.example
+          BETTER_AUTH_URL: https://build.netlore.example
+          DATABASE_URL: postgresql://netlore_runtime@127.0.0.1:1/netlore_build
+          NETLORE_ISOLATED_BUILD: "1"

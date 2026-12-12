@@ -1,0 +1,1858 @@
+[
+  {
+    "slug": "manga-plus",
+    "title": "MANGA Plus by SHUEISHA",
+    "url": "https://mangaplus.shueisha.co.jp/",
+    "description": "Browse Shueisha's international manga catalog and check which official chapters the service lists.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://mangaplus.shueisha.co.jp/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "anilist",
+    "title": "AniList",
+    "url": "https://anilist.co/",
+    "description": "Track anime and manga, browse relationship links, and compare editions through community-maintained listings.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://anilist.co/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "myanimelist",
+        "reason": "Compare a second anime and manga tracking catalog."
+      }
+    ]
+  },
+  {
+    "slug": "myanimelist",
+    "title": "MyAnimeList",
+    "url": "https://myanimelist.net/",
+    "description": "Browse anime and manga entries, check seasonal anime, and track episode or chapter progress.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://play.google.com/store/apps/details?id=net.myanimelist.app",
+      "checkedAt": "2026-12-12"
+    },
+    "alternatives": [
+      {
+        "slug": "anime-planet",
+        "reason": "Use a separate community title and recommendation catalog."
+      }
+    ]
+  },
+  {
+    "slug": "anime-planet",
+    "title": "Anime-Planet",
+    "url": "https://www.anime-planet.com/",
+    "description": "Browse community anime and manga recommendations and filter titles using detailed tags.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.anime-planet.com/about",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "ann-encyclopedia",
+    "title": "Anime News Network Encyclopedia",
+    "url": "https://www.animenewsnetwork.com/encyclopedia/",
+    "description": "Look up titles, staff, studios, and related anime releases in a structured reference.",
+    "category": "anime-manga",
+    "tags": [
+      "animation"
+    ],
+    "evidence": {
+      "status": "unverified",
+      "url": "https://www.animenewsnetwork.com/encyclopedia/",
+      "checkedAt": null
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "crunchyroll-news",
+    "title": "Crunchyroll News",
+    "url": "https://www.crunchyroll.com/news",
+    "description": "Follow industry announcements and check reporting on anime adaptations and screenings.",
+    "category": "anime-manga",
+    "tags": [
+      "animation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.crunchyroll.com/news",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "seven-seas",
+    "title": "Seven Seas Entertainment",
+    "url": "https://sevenseasentertainment.com/",
+    "description": "Check a publisher’s manga and light novel catalog for English editions and volume announcements.",
+    "category": "novel-comics",
+    "tags": [
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://sevenseasentertainment.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "yen-press",
+    "title": "Yen Press",
+    "url": "https://yenpress.com/",
+    "description": "Find English-language manga, novels and collected comics by series and edition.",
+    "category": "novel-comics",
+    "tags": [
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "seven-seas",
+        "reason": "Check another English publisher’s catalog for related titles."
+      }
+    ]
+  },
+  {
+    "slug": "kodansha",
+    "title": "Kodansha US",
+    "url": "https://kodansha.us/",
+    "description": "Find official English manga editions and browse a publisher’s series and volume information.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://kodansha.us/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "viz",
+    "title": "VIZ",
+    "url": "https://www.viz.com/",
+    "description": "Browse publisher catalogs and series pages for official English manga release information.",
+    "category": "anime-manga",
+    "tags": [
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "webtoon",
+    "title": "WEBTOON",
+    "url": "https://www.webtoons.com/en/",
+    "description": "Find original and translated webcomics, with episode listings and creator credits.",
+    "category": "novel-comics",
+    "tags": [
+      "manhwa"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wuxiaworld",
+    "title": "Wuxiaworld",
+    "url": "https://www.wuxiaworld.com/",
+    "description": "Explore translated Chinese and Korean web novels by series, translator, and genre.",
+    "category": "novel-comics",
+    "tags": [
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wuxiaworld.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "qidian",
+    "title": "Qidian",
+    "url": "https://www.qidian.com/",
+    "description": "Use the Chinese-language publisher catalog to check source titles and author credits.",
+    "category": "novel-comics",
+    "tags": [
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.qidian.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wetv-animation",
+    "title": "WeTV",
+    "url": "https://wetv.vip/en",
+    "description": "Check Tencent’s international service listings for donghua title and edition information.",
+    "category": "novel-comics",
+    "tags": [
+      "animation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://wetv.vip/en",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "internet-archive",
+    "title": "Internet Archive",
+    "url": "https://archive.org/",
+    "description": "Search collections of digitized books, software, recordings and historical web material.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://archive.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wayback-machine",
+    "title": "Wayback Machine",
+    "url": "https://web.archive.org/",
+    "description": "Enter a public URL to look for its archived captures and compare dates.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://web.archive.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "loc-web-archives",
+        "reason": "Search a curated institutional archive for collection-specific material."
+      }
+    ]
+  },
+  {
+    "slug": "archive-team",
+    "title": "Archive Team Wiki",
+    "url": "https://wiki.archiveteam.org/",
+    "description": "Read volunteer project notes about web archiving efforts and discontinued services.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://wiki.archiveteam.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "software-heritage",
+    "title": "Software Heritage",
+    "url": "https://www.softwareheritage.org/",
+    "description": "Look up preserved source code and learn how persistent software identifiers support citations.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.softwareheritage.org/mission/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "loc-web-archives",
+    "title": "Library of Congress Web Archives",
+    "url": "https://www.loc.gov/programs/web-archiving/",
+    "description": "Find U.S. Library of Congress web archives by program, topic, and collection.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.loc.gov/programs/web-archiving/for-researchers/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "common-crawl",
+    "title": "Common Crawl",
+    "url": "https://commoncrawl.org/",
+    "description": "Read about public web crawl datasets and their indexes for reproducible research.",
+    "category": "preservation",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://commoncrawl.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "project-gutenberg",
+    "title": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/",
+    "description": "Find digitized books with catalog metadata and multiple reading formats.",
+    "category": "preservation",
+    "tags": [
+      "literature"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.gutenberg.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "open-library",
+    "title": "Open Library",
+    "url": "https://openlibrary.org/",
+    "description": "Compare book works and editions in a community-editable bibliography.",
+    "category": "preservation",
+    "tags": [
+      "literature"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://openlibrary.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "project-gutenberg",
+        "reason": "Look for downloadable editions of public-domain texts."
+      }
+    ]
+  },
+  {
+    "slug": "wikimedia-commons",
+    "title": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "description": "Find media with per-file provenance and license details to check before reuse.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://commons.wikimedia.org/wiki/Main_Page",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "duckduckgo",
+    "title": "DuckDuckGo",
+    "url": "https://duckduckgo.com/",
+    "description": "Look up public pages with a general-purpose search engine and category filters.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://duckduckgo.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "openalex",
+    "title": "OpenAlex",
+    "url": "https://openalex.org/",
+    "description": "Explore scholarly works, institutions, and concepts through a public research catalog.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://openalex.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "crossref-search",
+    "title": "Crossref Metadata Search",
+    "url": "https://search.crossref.org/",
+    "description": "Look up publication metadata and DOIs before citing an article or book.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://search.crossref.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "semantic-scholar",
+    "title": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "description": "Find papers and follow citation links and author pages across disciplines.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://webflow.semanticscholar.org/about",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "openalex",
+        "reason": "Check a different index of scholarly publications and authors."
+      }
+    ]
+  },
+  {
+    "slug": "arxiv",
+    "title": "arXiv",
+    "url": "https://arxiv.org/",
+    "description": "Browse preprints by subject and identify versions and submission dates before citing them.",
+    "category": "research",
+    "tags": [
+      "science"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://arxiv.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "pubmed",
+    "title": "PubMed",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/",
+    "description": "Search biomedical literature citations, abstracts and indexing terms.",
+    "category": "research",
+    "tags": [
+      "science"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wikidata",
+    "title": "Wikidata",
+    "url": "https://www.wikidata.org/",
+    "description": "Look up entity identifiers, multilingual labels, and sourced statements.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wikidata.org/wiki/Wikidata%3AIntroduction/en",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wikipedia",
+    "title": "Wikipedia",
+    "url": "https://www.wikipedia.org/",
+    "description": "Use encyclopedia entries to find background material and follow citations to primary sources.",
+    "category": "research",
+    "tags": [
+      "culture"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wikipedia.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "zotero",
+    "title": "Zotero",
+    "url": "https://www.zotero.org/",
+    "description": "Organize source references, annotate research, and produce consistent citations.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.zotero.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "our-world-in-data",
+    "title": "Our World in Data",
+    "url": "https://ourworldindata.org/",
+    "description": "Find explanatory articles and charts with source notes and downloadable data.",
+    "category": "research",
+    "tags": [
+      "science"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://ourworldindata.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "mdn-web-docs",
+    "title": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/",
+    "description": "Consult reference pages for browser APIs, CSS, HTML and JavaScript.",
+    "category": "web-standards",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://developer.mozilla.org/en-US/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "devdocs",
+        "reason": "Consult a consolidated browser and developer reference."
+      }
+    ]
+  },
+  {
+    "slug": "devdocs",
+    "title": "DevDocs",
+    "url": "https://devdocs.io/",
+    "description": "Search a single local-friendly interface across many programming-language and API references.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://devdocs.io/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "web-dev",
+    "title": "web.dev",
+    "url": "https://web.dev/",
+    "description": "Read guides on accessibility, performance, and practical web platform features.",
+    "category": "web-standards",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://web.dev/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "can-i-use",
+    "title": "Can I use",
+    "url": "https://caniuse.com/",
+    "description": "Check browser compatibility tables when choosing platform features.",
+    "category": "web-standards",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://caniuse.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "nu-html-checker",
+    "title": "Nu HTML Checker",
+    "url": "https://validator.w3.org/nu/",
+    "description": "Check HTML documents for markup problems using the W3C-hosted validator.",
+    "category": "web-standards",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://validator.w3.org/nu/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "postgresql-documentation",
+    "title": "PostgreSQL documentation",
+    "url": "https://www.postgresql.org/docs/",
+    "description": "Choose the documentation for a PostgreSQL version and look up SQL, administration, and server settings.",
+    "category": "databases",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.postgresql.org/docs/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "git-docs",
+    "title": "Git documentation",
+    "url": "https://git-scm.com/docs",
+    "description": "Use Git’s command reference to check flags and behavior for version-control tasks.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://git-scm.com/docs",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "github-docs",
+    "title": "GitHub Docs",
+    "url": "https://docs.github.com/en",
+    "description": "Look up repository workflows, permissions, issues, and project automation.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.github.com/en",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "python-docs",
+    "title": "Python documentation",
+    "url": "https://docs.python.org/3/",
+    "description": "Use the official Python tutorial, standard library reference, and language documentation.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.python.org/3/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "typescript-docs",
+    "title": "TypeScript documentation",
+    "url": "https://www.typescriptlang.org/docs/",
+    "description": "Learn the language and inspect documented compiler options and type-system behavior.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.typescriptlang.org/docs/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "node-docs",
+    "title": "Node.js documentation",
+    "url": "https://nodejs.org/en/learn",
+    "description": "Find official Node.js learning material and links to runtime documentation.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://nodejs.org/api/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "jq",
+    "title": "jq",
+    "url": "https://jqlang.org/",
+    "description": "Learn and install a command-line tool for filtering and transforming JSON.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://jqlang.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "json-schema",
+    "title": "JSON Schema",
+    "url": "https://json-schema.org/",
+    "description": "Find specifications and guides for describing and validating JSON data structures.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://json-schema.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "regex101",
+    "title": "regex101",
+    "url": "https://regex101.com/",
+    "description": "Test regular expressions against examples and review match explanations for supported engines.",
+    "category": "web-development",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://regex101.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "linux-kernel",
+    "title": "The Linux Kernel Archives",
+    "url": "https://www.kernel.org/",
+    "description": "Locate kernel releases, signatures and links to official project documentation.",
+    "category": "open-source",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.kernel.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "debian",
+    "title": "Debian",
+    "url": "https://www.debian.org/",
+    "description": "Find distribution releases, package documentation, and ways to participate.",
+    "category": "open-source",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.debian.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "fedora",
+    "title": "Fedora Linux",
+    "url": "https://fedoraproject.org/",
+    "description": "Compare Fedora editions and find release and contributor information.",
+    "category": "open-source",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://fedoraproject.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "libreoffice",
+    "title": "LibreOffice",
+    "url": "https://www.libreoffice.org/",
+    "description": "Find an open-source office suite, download options, and project documentation.",
+    "category": "open-source",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.libreoffice.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "videolan",
+    "title": "VLC media player",
+    "url": "https://www.videolan.org/vlc/",
+    "description": "Find downloads and feature information for VideoLAN’s cross-platform media player.",
+    "category": "open-source",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://images.videolan.org/vlc/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "gimp",
+    "title": "GIMP",
+    "url": "https://www.gimp.org/",
+    "description": "Find downloads and documentation for the open-source raster image editor.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.gimp.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "inkscape",
+    "title": "Inkscape",
+    "url": "https://inkscape.org/",
+    "description": "Find tools and tutorials for editing SVG and other vector artwork.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://inkscape.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "penpot",
+        "reason": "Use a browser-oriented alternative when shared interface design is the goal."
+      }
+    ]
+  },
+  {
+    "slug": "blender",
+    "title": "Blender",
+    "url": "https://www.blender.org/about/foundation/",
+    "description": "Read about the Blender Foundation’s open-source 3D project and how it is stewarded.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.blender.org/about/foundation/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "krita",
+    "title": "Krita",
+    "url": "https://krita.org/en/",
+    "description": "Explore digital painting software and browse Krita’s learning resources.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://krita.org/en/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "obs-studio",
+    "title": "OBS Studio",
+    "url": "https://obsproject.com/",
+    "description": "Find the open-source app for screen recording and streaming, with installation guidance.",
+    "category": "open-source",
+    "tags": [
+      "animation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://obsproject.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "penpot",
+    "title": "Penpot",
+    "url": "https://github.com/penpot/penpot",
+    "description": "Find the official Penpot repository, documentation links and project discussion.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://github.com/penpot/penpot",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "excalidraw",
+    "title": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "description": "Sketch diagrams on a web whiteboard and export them for notes and documentation.",
+    "category": "design",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://excalidraw.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "penpot",
+        "reason": "Use a dedicated interface design tool for more structured prototyping."
+      }
+    ]
+  },
+  {
+    "slug": "google-fonts",
+    "title": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "description": "Browse typefaces by script and style, and check the license for a selected family.",
+    "category": "design",
+    "tags": [
+      "typography"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://fonts.google.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "lucide",
+    "title": "Lucide",
+    "url": "https://lucide.dev/",
+    "description": "Browse a consistent open-source icon set and locate per-framework usage documentation.",
+    "category": "design",
+    "tags": [
+      "design"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://lucide.dev/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "openverse",
+    "title": "Openverse",
+    "url": "https://openverse.org/",
+    "description": "Search openly licensed media and follow source links to confirm terms of reuse.",
+    "category": "design",
+    "tags": [
+      "preservation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://openverse.org/about",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "w3c-wai",
+    "title": "W3C Web Accessibility Initiative",
+    "url": "https://www.w3.org/WAI/",
+    "description": "Find accessibility standards, learning materials, and guidance for web design.",
+    "category": "design",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.w3.org/WAI/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "jisho",
+    "title": "Jisho",
+    "url": "https://jisho.org/",
+    "description": "Look up Japanese words, kanji, and examples when reading titles and source notes.",
+    "category": "language",
+    "tags": [
+      "japanese"
+    ],
+    "evidence": {
+      "status": "unverified",
+      "url": "https://jisho.org/",
+      "checkedAt": null
+    },
+    "alternatives": [
+      {
+        "slug": "wiktionary",
+        "reason": "Look up broader multilingual definitions and etymologies."
+      }
+    ]
+  },
+  {
+    "slug": "tatoeba",
+    "title": "Tatoeba",
+    "url": "https://tatoeba.org/en/",
+    "description": "Search community-contributed example sentences and translations across languages.",
+    "category": "language",
+    "tags": [
+      "japanese"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://tatoeba.org/en/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "tae-kim",
+    "title": "Tae Kim’s Guide to Learning Japanese",
+    "url": "https://guidetojapanese.org/learn/",
+    "description": "Read an independent grammar guide organized around Japanese sentence patterns.",
+    "category": "language",
+    "tags": [
+      "japanese"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://guidetojapanese.org/learn/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "wiktionary",
+    "title": "Wiktionary",
+    "url": "https://www.wiktionary.org/",
+    "description": "Look up meanings, pronunciation and etymologies in language-specific dictionaries.",
+    "category": "language",
+    "tags": [
+      "literature"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wiktionary.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "anki",
+    "title": "Anki",
+    "url": "https://apps.ankiweb.net/",
+    "description": "Find the desktop spaced-repetition app for reviewing vocabulary and other study cards.",
+    "category": "language",
+    "tags": [
+      "education"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://apps.ankiweb.net/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "khan-academy",
+    "title": "Khan Academy",
+    "url": "https://www.khanacademy.org/",
+    "description": "Use free lessons and practice exercises in mathematics and other school subjects.",
+    "category": "education",
+    "tags": [
+      "education"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.khanacademy.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "mit-ocw",
+    "title": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/",
+    "description": "Browse MIT course materials, lecture notes and selected assignments.",
+    "category": "education",
+    "tags": [
+      "education"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://ocw.mit.edu/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "openstax",
+    "title": "OpenStax",
+    "url": "https://openstax.org/",
+    "description": "Find openly available textbooks and check each edition’s licensing details.",
+    "category": "education",
+    "tags": [
+      "education"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://openstax.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "freecodecamp",
+    "title": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/",
+    "description": "Follow free programming curricula and read practical articles by community contributors.",
+    "category": "education",
+    "tags": [
+      "development"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.freecodecamp.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "openlearn",
+    "title": "OpenLearn",
+    "url": "https://www.open.edu/openlearn/",
+    "description": "Find free study units and skills courses from The Open University.",
+    "category": "education",
+    "tags": [
+      "education"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.open.edu/openlearn/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "stackexchange",
+    "title": "Stack Exchange",
+    "url": "https://stackexchange.com/sites",
+    "description": "Find subject-specific question communities and check their topic and participation rules.",
+    "category": "communities",
+    "tags": [
+      "communities"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://stackexchange.com/sites",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "hacker-news",
+    "title": "Hacker News",
+    "url": "https://news.ycombinator.com/",
+    "description": "Read linked technology discussions and original commentary from participants.",
+    "category": "communities",
+    "tags": [
+      "communities"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://news.ycombinator.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "codeberg",
+    "title": "Codeberg",
+    "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+    "description": "Learn how a community-run forge hosts software repositories and read its onboarding guide.",
+    "category": "communities",
+    "tags": [
+      "open-source"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "libera-chat",
+    "title": "Libera.Chat",
+    "url": "https://libera.chat/",
+    "description": "Find IRC connection instructions and a public channel directory for free-software communities.",
+    "category": "communities",
+    "tags": [
+      "communities"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://libera.chat/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "eff-ssd",
+    "title": "EFF Surveillance Self-Defense",
+    "url": "https://ssd.eff.org/",
+    "description": "Use practical digital-security guides to match privacy steps to your circumstances.",
+    "category": "privacy",
+    "tags": [
+      "privacy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://ssd.eff.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "privacy-guides",
+    "title": "Privacy Guides",
+    "url": "https://www.privacyguides.org/",
+    "description": "Read community-authored privacy explanations and evaluate their criteria for tools.",
+    "category": "privacy",
+    "tags": [
+      "privacy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.privacyguides.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "tor-project",
+    "title": "The Tor Project",
+    "url": "https://www.torproject.org/",
+    "description": "Find verified Tor Browser downloads and explanations of what the network protects.",
+    "category": "privacy",
+    "tags": [
+      "privacy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.torproject.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "signal",
+    "title": "Signal",
+    "url": "https://signal.org/",
+    "description": "Read the official messenger’s help and security information and locate supported downloads.",
+    "category": "privacy",
+    "tags": [
+      "privacy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://signal.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "bitwarden",
+    "title": "Bitwarden",
+    "url": "https://bitwarden.com/",
+    "description": "Review the password manager’s documentation and compare available client and hosting options.",
+    "category": "privacy",
+    "tags": [
+      "privacy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://bitwarden.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "know-your-meme",
+    "title": "Know Your Meme",
+    "url": "https://knowyourmeme.com/",
+    "description": "Use community articles to find leads on meme variants and cited examples; verify origin claims separately.",
+    "category": "internet-culture",
+    "tags": [
+      "culture"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://knowyourmeme.com/about",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "web-design-museum",
+    "title": "Web Design Museum",
+    "url": "https://www.webdesignmuseum.org/",
+    "description": "Browse curated historical website examples and visual design timelines.",
+    "category": "internet-culture",
+    "tags": [
+      "culture"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webdesignmuseum.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "public-domain-review",
+    "title": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/",
+    "description": "Read curated essays and collections with references to public-domain and historical works.",
+    "category": "internet-culture",
+    "tags": [
+      "culture"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://publicdomainreview.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "linkwarden",
+    "title": "Linkwarden documentation",
+    "url": "https://docs.linkwarden.app/",
+    "description": "Read how to organize bookmarks into collections and preserve copies with a self-hostable tool.",
+    "category": "preservation",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.linkwarden.app/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "raindrop",
+        "reason": "Compare a managed bookmark organizer for a lighter setup."
+      }
+    ]
+  },
+  {
+    "slug": "raindrop",
+    "title": "Raindrop.io",
+    "url": "https://raindrop.io/",
+    "description": "Compare bookmark organization, collections, tags and search in a web-based manager.",
+    "category": "research",
+    "tags": [
+      "search"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://raindrop.io/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": [
+      {
+        "slug": "linkwarden",
+        "reason": "Compare a self-hostable manager with link preservation options."
+      }
+    ]
+  },
+  {
+    "slug": "gintama-sunrise",
+    "title": "Gintama anime official site",
+    "url": "https://www.bn-pictures.co.jp/gintama/",
+    "description": "Bandai Namco Pictures’ official anime site provides Japanese release and franchise information.",
+    "category": "anime-manga",
+    "tags": [
+      "animation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.bn-pictures.co.jp/gintama/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "renegade-qidian-credit",
+    "title": "Renegade Immortal on Qidian",
+    "url": "https://book.qidian.com/fansrank/1264634",
+    "description": "Qidian’s official title-linked support page names the work 仙逆 and credits Er Gen. Use it as a bibliographic pointer.",
+    "category": "novel-comics",
+    "tags": [
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://book.qidian.com/fansrank/1264634",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "crafting-fate",
+    "title": "Fate/stay night REMASTERED on Nintendo",
+    "url": "https://www.nintendo.com/us/store/products/fate-stay-night-remastered-switch/",
+    "description": "Nintendo’s official listing describes the released visual-novel remaster and helps distinguish it from film and TV adaptations.",
+    "category": "anime-manga",
+    "tags": [
+      "fantasy"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.nintendo.com/us/store/products/fate-stay-night-remastered-switch/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-gintama",
+    "title": "Gintama official reference",
+    "url": "https://www.viz.com/gin-tama",
+    "description": "VIZ lists Hideaki Sorachi’s manga editions and gives readers a starting point for Gin and the Yorozuya.",
+    "category": "anime-manga",
+    "tags": [
+      "comedy",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/gin-tama",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-one-piece",
+    "title": "One Piece official reference",
+    "url": "https://www.viz.com/one-piece",
+    "description": "VIZ’s series catalog helps readers find Eiichiro Oda’s manga volumes in order.",
+    "category": "anime-manga",
+    "tags": [
+      "adventure",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/one-piece",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-naruto",
+    "title": "Naruto official reference",
+    "url": "https://www.viz.com/naruto",
+    "description": "VIZ gathers official Naruto releases and an overview of the ninja series.",
+    "category": "anime-manga",
+    "tags": [
+      "action",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/naruto",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-bleach",
+    "title": "Bleach official reference",
+    "url": "https://www.viz.com/bleach",
+    "description": "VIZ’s Bleach catalog introduces Tite Kubo’s manga and lists volume editions.",
+    "category": "anime-manga",
+    "tags": [
+      "action",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/bleach",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-dragon-ball",
+    "title": "Dragon Ball official reference",
+    "url": "https://www.viz.com/dragon-ball",
+    "description": "VIZ lists official Dragon Ball releases and gives readers a point of reference when comparing editions.",
+    "category": "anime-manga",
+    "tags": [
+      "adventure",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/dragon-ball",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-jojos-bizarre-adventure",
+    "title": "JoJo's Bizarre Adventure official reference",
+    "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+    "description": "VIZ’s official series page groups editions of Hirohiko Araki’s multigenerational adventure by part.",
+    "category": "anime-manga",
+    "tags": [
+      "action",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-hunter-x-hunter",
+    "title": "Hunter x Hunter official reference",
+    "url": "https://www.viz.com/hunter-x-hunter",
+    "description": "VIZ catalogs Yoshihiro Togashi’s manga and provides an introduction to Gon’s journey.",
+    "category": "anime-manga",
+    "tags": [
+      "adventure",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/hunter-x-hunter",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-attack-on-titan",
+    "title": "Attack on Titan official reference",
+    "url": "https://kodansha.us/series/attack-on-titan/",
+    "description": "Kodansha’s English-language catalog identifies editions of Hajime Isayama’s manga.",
+    "category": "anime-manga",
+    "tags": [
+      "action",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://kodansha.us/series/attack-on-titan/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-jujutsu-kaisen",
+    "title": "Jujutsu Kaisen official reference",
+    "url": "https://www.viz.com/jujutsu-kaisen",
+    "description": "VIZ’s series page describes Gege Akutami’s manga and lists its official releases.",
+    "category": "anime-manga",
+    "tags": [
+      "fantasy",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jujutsu-kaisen",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-chainsaw-man",
+    "title": "Chainsaw Man official reference",
+    "url": "https://www.viz.com/chainsaw-man",
+    "description": "VIZ’s catalog collects official volumes of Tatsuki Fujimoto’s manga.",
+    "category": "anime-manga",
+    "tags": [
+      "action",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/chainsaw-man",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-frieren",
+    "title": "Frieren: Beyond Journey's End official reference",
+    "url": "https://www.viz.com/frieren-beyond-journeys-end",
+    "description": "VIZ’s official manga page introduces Frieren and lists English-language volumes.",
+    "category": "anime-manga",
+    "tags": [
+      "fantasy",
+      "manga"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/frieren-beyond-journeys-end",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-re-zero",
+    "title": "Re:ZERO −Starting Life in Another World− official reference",
+    "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+    "description": "Yen Press’s official digital series listing helps readers find the original light novels.",
+    "category": "novel-comics",
+    "tags": [
+      "fantasy",
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-mushoku-tensei",
+    "title": "Mushoku Tensei: Jobless Reincarnation official reference",
+    "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+    "description": "Seven Seas separates its light novel releases from adaptations and provides a volume list.",
+    "category": "novel-comics",
+    "tags": [
+      "fantasy",
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-fate",
+    "title": "Fate official reference",
+    "url": "https://www.fate-sn.com/",
+    "description": "The official Heaven’s Feel site provides reference material for the film trilogy within the Fate franchise.",
+    "category": "anime-manga",
+    "tags": [
+      "fantasy",
+      "animation"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.fate-sn.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-solo-leveling",
+    "title": "Solo Leveling official reference",
+    "url": "https://yenpress.com/series/solo-leveling-comic",
+    "description": "Yen Press tracks the collected comic edition, giving readers a reference separate from the novel edition.",
+    "category": "novel-comics",
+    "tags": [
+      "action",
+      "manhwa"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/solo-leveling-comic",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-omniscient-readers-viewpoint",
+    "title": "Omniscient Reader's Viewpoint official reference",
+    "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+    "description": "WEBTOON hosts the English edition of the comic adaptation under the title Omniscient Reader.",
+    "category": "novel-comics",
+    "tags": [
+      "fantasy",
+      "manhwa"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-greatest-estate-developer",
+    "title": "The Greatest Estate Developer official reference",
+    "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+    "description": "WEBTOON lists the English comic and introduces its civil-engineering twist on portal fantasy.",
+    "category": "novel-comics",
+    "tags": [
+      "comedy",
+      "manhwa"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-renegade-immortal",
+    "title": "Renegade Immortal official reference",
+    "url": "https://book.qidian.com/info/1264634/",
+    "description": "Qidian’s original-series listing is a proposed bibliographic reference for Er Gen’s novel. The series page awaits a direct check.",
+    "category": "novel-comics",
+    "tags": [
+      "fantasy",
+      "novels"
+    ],
+    "evidence": {
+      "status": "unverified",
+      "url": "https://book.qidian.com/info/1264634/",
+      "checkedAt": null
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-a-will-eternal",
+    "title": "A Will Eternal official reference",
+    "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+    "description": "Wuxiaworld’s English-language title page collects the novel synopsis and chapter links.",
+    "category": "novel-comics",
+    "tags": [
+      "comedy",
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "series-reverend-insanity",
+    "title": "Reverend Insanity official reference",
+    "url": "https://www.webnovel.com/book/7996858406002505/",
+    "description": "Webnovel’s English listing provides title and chapter references for the cultivation novel.",
+    "category": "novel-comics",
+    "tags": [
+      "fantasy",
+      "novels"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webnovel.com/book/7996858406002505/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  },
+  {
+    "slug": "jf-minato",
+    "title": "JF Japanese e-Learning Minato",
+    "url": "https://minato-jf.jp/",
+    "description": "Explore Japan Foundation Japanese-language courses and check the access and schedule details of each offering.",
+    "category": "language",
+    "tags": [
+      "japanese"
+    ],
+    "evidence": {
+      "status": "verified",
+      "url": "https://minato-jf.jp/",
+      "checkedAt": "2026-12-10"
+    },
+    "alternatives": []
+  }
+]

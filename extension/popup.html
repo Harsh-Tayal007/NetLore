@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetLore</title>
+<link rel="stylesheet" href="popup.css">
+<main>
+  <h1><picture><source media="(prefers-color-scheme: dark)" srcset="wordmark-dark.svg">
+    <img src="wordmark-light.svg" alt="NetLore" width="117" height="32"></picture></h1>
+  <p id="url"></p>
+  <p id="status" role="status">Connect a NetLore account to save links.</p>
+  <button id="connect" type="button">Connect account</button>
+  <button id="complete" type="button">Complete connection</button>
+  <form id="save" hidden>
+    <label>Title<input id="title" maxlength="300"></label>
+    <label>Private note<textarea name="note" rows="2" maxlength="10000"></textarea></label>
+    <label>Collection<select id="collection"><option value="">Inbox</option></select></label>
+    <label>Tags<input name="tags" maxlength="1000" placeholder="Comma separated"></label>
+    <button id="submit">Save bookmark</button>
+  </form>
+  <a id="library" target="_blank" rel="noreferrer">Open Library</a>
+</main>
+<script type="module" src="popup.js"></script>
+</html>

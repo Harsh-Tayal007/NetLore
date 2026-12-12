@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "fandom": {
+    "slug": "gintama",
+    "title": "Gintama",
+    "category": "anime-manga",
+    "aliases": [
+      "銀魂",
+      "Gin Tama",
+      "Silver Soul",
+      "Gintama Anime"
+    ],
+    "summary": "Explore the world of Gintama through its iconic moments, memes, fan creations, community resources and internet culture.",
+    "introduction": "Welcome to the Yorozuya's corner of the internet!\n\nGintama is a manga and anime series created by Hideaki Sorachi, combining samurai action, science fiction, absurd comedy, parody and emotionally powerful storytelling.\n\nThis fandom hub brings together useful resources, memorable internet moments, fan creations, community creators and documented cultural references surrounding the series.\n\nExplore the Yorozuya, iconic characters, running jokes, animation discussions and the wider online Gintama community.\n\nStory-sensitive material should be clearly marked to protect newcomers from spoilers.",
+    "tags": [
+      "gintama",
+      "anime",
+      "manga",
+      "comedy",
+      "parody",
+      "samurai",
+      "yorozuya"
+    ],
+    "appearance": {
+      "accent": "#7DD3FC",
+      "banner": "japanese-waves",
+      "icon": "text:銀",
+      "pattern": "waves"
+    }
+  },
+  "categories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "gintama",
+      "name": "Gintama"
+    },
+    {
+      "slug": "anime",
+      "name": "Anime"
+    },
+    {
+      "slug": "manga",
+      "name": "Manga"
+    },
+    {
+      "slug": "comedy",
+      "name": "Comedy"
+    },
+    {
+      "slug": "parody",
+      "name": "Parody"
+    },
+    {
+      "slug": "samurai",
+      "name": "Samurai"
+    },
+    {
+      "slug": "yorozuya",
+      "name": "Yorozuya"
+    }
+  ],
+  "directoryCategories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    },
+    {
+      "slug": "directories",
+      "name": "Directories"
+    }
+  ],
+  "resources": [
+    {
+      "schemaVersion": 1,
+      "slug": "everythingmoe",
+      "title": "EverythingMoe",
+      "canonicalUrl": "https://everythingmoe.com/",
+      "description": "A curated index of anime, manga, and other otaku-culture websites and tools.",
+      "categories": [
+        "anime-manga",
+        "directories"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "The index groups links into categories including anime, manga, databases, and tools.",
+          "evidenceUrl": "https://everythingmoe.com/",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    }
+  ],
+  "archive": [],
+  "creators": []
+}

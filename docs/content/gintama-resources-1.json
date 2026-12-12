@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "fandom": {
+    "slug": "gintama",
+    "title": "Gintama",
+    "category": "anime-manga",
+    "aliases": [
+      "銀魂",
+      "Gin Tama",
+      "Silver Soul",
+      "Gintama Anime"
+    ],
+    "summary": "Explore the world of Gintama through its iconic moments, memes, fan creations, community resources and internet culture.",
+    "introduction": "Welcome to the Yorozuya's corner of the internet!\n\nGintama is a manga and anime series created by Hideaki Sorachi, combining samurai action, science fiction, absurd comedy, parody and emotionally powerful storytelling.\n\nThis fandom hub brings together useful resources, memorable internet moments, fan creations, community creators and documented cultural references surrounding the series.\n\nExplore the Yorozuya, iconic characters, running jokes, animation discussions and the wider online Gintama community.\n\nStory-sensitive material should be clearly marked to protect newcomers from spoilers.",
+    "tags": [
+      "gintama",
+      "anime",
+      "manga",
+      "comedy",
+      "parody",
+      "samurai",
+      "yorozuya"
+    ],
+    "appearance": {
+      "accent": "#7DD3FC",
+      "banner": "japanese-waves",
+      "icon": "text:銀",
+      "pattern": "waves"
+    }
+  },
+  "categories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    }
+  ],
+  "tags": [
+    {
+      "slug": "gintama",
+      "name": "Gintama"
+    },
+    {
+      "slug": "anime",
+      "name": "Anime"
+    },
+    {
+      "slug": "manga",
+      "name": "Manga"
+    },
+    {
+      "slug": "comedy",
+      "name": "Comedy"
+    },
+    {
+      "slug": "parody",
+      "name": "Parody"
+    },
+    {
+      "slug": "samurai",
+      "name": "Samurai"
+    },
+    {
+      "slug": "yorozuya",
+      "name": "Yorozuya"
+    }
+  ],
+  "directoryCategories": [
+    {
+      "slug": "anime-manga",
+      "name": "Anime & Manga"
+    },
+    {
+      "slug": "wiki",
+      "name": "Wiki"
+    },
+    {
+      "slug": "databases",
+      "name": "Databases"
+    },
+    {
+      "slug": "communities",
+      "name": "Communities"
+    },
+    {
+      "slug": "art-animation",
+      "name": "Art & Animation"
+    },
+    {
+      "slug": "blogs",
+      "name": "Blogs"
+    }
+  ],
+  "resources": [
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-wiki",
+      "title": "Gintama Wiki",
+      "canonicalUrl": "https://gintama.fandom.com/",
+      "description": "A fan-maintained encyclopedia about the Gintama manga and anime, with articles on characters, fictional groups, and episodes.",
+      "categories": [
+        "anime-manga",
+        "wiki"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "The indexed homepage identifies the wiki as a Gintama encyclopedia.",
+          "evidenceUrl": "https://gintama.fandom.com/wiki/Main_Page",
+          "observedAt": "2026-12-04",
+          "status": "uncertain"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-mal",
+      "title": "Gintama on MyAnimeList",
+      "canonicalUrl": "https://myanimelist.net/anime/918/Gintama",
+      "description": "A MyAnimeList catalog page for the Gintama television anime.",
+      "categories": [
+        "anime-manga",
+        "databases"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "The submitted link identifies the proposed MyAnimeList entry. Confirm the page and its details during review.",
+          "evidenceUrl": "https://myanimelist.net/anime/918/Gintama",
+          "observedAt": "2026-12-04",
+          "status": "uncertain"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-reddit",
+      "title": "Gintama Reddit Community",
+      "canonicalUrl": "https://www.reddit.com/r/Gintama/",
+      "description": "A fan-run subreddit for discussion of Gintama and its manga and anime adaptations.",
+      "categories": [
+        "anime-manga",
+        "communities"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "The public subreddit hosts discussions about the manga and anime.",
+          "evidenceUrl": "https://www.reddit.com/r/Gintama/",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "gintama-anilist",
+      "title": "Gintama on AniList",
+      "canonicalUrl": "https://anilist.co/anime/918/",
+      "description": "AniList’s Gintama entry lists series information, staff, related titles, and community tracking activity.",
+      "categories": [
+        "anime-manga",
+        "databases"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "The AniList entry lists the series format, episode count, staff, and related titles.",
+          "evidenceUrl": "https://anilist.co/anime/918/",
+          "observedAt": "2026-12-04",
+          "status": "documented"
+        }
+      ],
+      "alternatives": []
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "sakuga-blog",
+      "title": "Sakuga Blog",
+      "canonicalUrl": "https://blog.sakugabooru.com/",
+      "description": "An editorial blog about Japanese animation and its production.",
+      "categories": [
+        "anime-manga",
+        "art-animation",
+        "blogs"
+      ],
+      "claims": [
+        {
+          "type": "Resource purpose",
+          "value": "Confirm the blog’s coverage and a Gintama-specific reference before approving a fandom association.",
+          "evidenceUrl": "https://blog.sakugabooru.com/",
+          "observedAt": "2026-12-04",
+          "status": "uncertain"
+        }
+      ],
+      "alternatives": []
+    }
+  ],
+  "archive": [],
+  "creators": []
+}

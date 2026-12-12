@@ -1,0 +1,124 @@
+import { spawn } from "node:child_process";
+import console from "node:console";
+import { statSync } from "node:fs";
+import process from "node:process";
+import { clearTimeout, setTimeout } from "node:timers";
+import { URL, fileURLToPath } from "node:url";
+import { Pool } from "pg";
+import { localSettings } from "./local-dev-config.mjs";
+
+const script = fileURLToPath(import.meta.url);
+const next = new URL("../node_modules/next/dist/bin/next", import.meta.url);
+const mode = process.argv[2];
+
+async function status(appPort) {
+  try {
+    const response = await globalThis.fetch(`http://127.0.0.1:${appPort}/api/health/live`, {
+      signal: globalThis.AbortSignal.timeout(4_000), redirect: "error",
+    });
+    const payload = await response.json();
+    console.log(response.ok && payload.status === "ok" ? `Next.js liveness ready on port ${appPort}.`
+      : `NetLore liveness check did not pass on port ${appPort} (HTTP ${response.status}).`);
+  } catch {
+    console.log(`NetLore liveness could not be verified on port ${appPort}.`);
+  }
+
+  try { localSettings({ worker: true }); }
+  catch (error) { console.log(`Worker startup configuration unavailable. ${error.message}`); }
+  let pool;
+  try {
+    const { migrationUrl } = localSettings({ migrate: true });
+    pool = new Pool({ connectionString: migrationUrl, max: 1, connectionTimeoutMillis: 3_000,
+      statement_timeout: 3_000, options: "-c default_transaction_read_only=on" });
+    const { rows: [row] } = await pool.query(
+      "SELECT heartbeat_state, last_seen_at FROM netlore_jobs.worker_activity ORDER BY last_seen_at DESC LIMIT 1",
+    );
+    console.log(row ? `Worker heartbeat: ${row.heartbeat_state} (last seen ${row.last_seen_at.toISOString()}).`
+      : "Worker heartbeat: offline (none recorded).");
+  } catch {
+    console.log("Worker heartbeat unavailable. Check the local migration connection and worker queue schema.");
+  } finally { await pool?.end(); }
+}
+
+async function supervise(commands) {
+  const children = new Map();
+  let stopped = false;
+  let code = 0;
+  let deadline;
+
+  function stop(exitCode) {
+    if (stopped) return;
+    stopped = true;
+    code = exitCode;
+    for (const child of children.values()) {
+      if (child.connected) child.disconnect();
+    }
+    deadline = setTimeout(() => {
+      for (const child of children.values()) {
+        if (!child.pid || child.exitCode !== null || child.signalCode !== null) continue;
+        if (process.platform === "win32") {
+          const kill = spawn("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+          kill.once("error", () => child.kill());
+        } else child.kill("SIGKILL");
+      }
+    }, 25_000);
+    deadline.unref();
+  }
+
+  const interrupt = () => stop(0);
+  process.on("SIGINT", interrupt);
+  process.on("SIGTERM", interrupt);
+  try {
+    await Promise.all(commands.map(({ label, args, env }) => new Promise((resolve) => {
+      const child = spawn(process.execPath, args, { stdio: ["inherit", "inherit", "inherit", "ipc"], env, windowsHide: true });
+      children.set(label, child);
+      child.on("error", () => {
+        console.error(`${label} could not start or communicate with the supervisor.`);
+        stop(1);
+      });
+      child.once("close", (exitCode) => {
+        children.delete(label);
+        if (!stopped) {
+          console.error(`${label} exited (status ${exitCode ?? "signal"}).`);
+          stop(exitCode || 1);
+        }
+        resolve();
+      });
+    })));
+  } finally {
+    clearTimeout(deadline);
+    process.off("SIGINT", interrupt);
+    process.off("SIGTERM", interrupt);
+  }
+  process.exitCode = code;
+}
+
+async function main() {
+  if (mode === "next-child" && process.connected) {
+    // On Windows, ChildProcess.kill would terminate the CLI before it drains its server.
+    process.once("disconnect", () => process.listenerCount("SIGTERM") ? process.emit("SIGTERM", "SIGTERM") : process.exit(0));
+    process.argv = [process.execPath, fileURLToPath(next), "dev", "--hostname", "127.0.0.1", "--port", process.argv[3]];
+    await import(next.href);
+    return;
+  }
+
+  const { appPort, workerUrl } = localSettings({ worker: mode === "worker" || mode === "all" });
+  if (mode === "status") return status(appPort);
+  if (!["app", "worker", "all"].includes(mode)) throw new Error("Choose app, worker, all, or status.");
+  const commands = [];
+  if (mode !== "worker") {
+    statSync(next);
+    commands.push({ label: "Next.js", args: [script, "next-child", String(appPort)] });
+  }
+  if (workerUrl) {
+    commands.push({ label: "Worker", args: ["--env-file-if-exists=.env.worker.local", "--import", "tsx", "worker/main.ts"],
+      env: { ...process.env, WORKER_DATABASE_URL: workerUrl } });
+  }
+  await supervise(commands);
+}
+
+try { await main(); }
+catch (error) {
+  console.error(error.code === "ENOENT" ? "Next.js is missing. Install the locked project dependencies." : error.message);
+  process.exitCode = 1;
+}

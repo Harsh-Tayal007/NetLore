@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: netlore
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    volumes: [postgres:/var/lib/postgresql/data]
+    networks: [data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d netlore"]
+      interval: 10s
+      timeout: 4s
+      retries: 5
+  web:
+    build:
+      context: ..
+      target: web
+      args:
+        APP_ORIGIN: https://${NETLORE_DOMAIN:?Set the approved domain}
+    env_file: ${NETLORE_WEB_ENV:?Set the web environment file}
+    environment:
+      NETLORE_NETWORK_TOOLS_ENABLED: "0"
+    networks: [edge, data]
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health/ready').then(r=>{process.exitCode=r.ok?0:1},()=>{process.exitCode=1})"]
+      interval: 15s
+      timeout: 8s
+      retries: 4
+  worker:
+    build:
+      context: ..
+      target: operations
+    env_file: ${NETLORE_WORKER_ENV:?Set the worker environment file}
+    networks: [data]
+    init: true
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      db:
+        condition: service_healthy
+  migrate:
+    profiles: [operator]
+    build:
+      context: ..
+      target: operations
+    env_file: ${NETLORE_MIGRATION_ENV:?Set the migration environment file}
+    command: ["node", "--import", "tsx", "scripts/migrate.ts"]
+    networks: [data]
+    security_opt: [no-new-privileges:true]
+  proxy:
+    image: caddy:2.11.9-alpine
+    profiles: [approved-ingress]
+    environment:
+      NETLORE_DOMAIN: ${NETLORE_DOMAIN:?Set the approved domain}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls:/data
+      - proxy_config:/config
+    networks: [edge]
+    restart: unless-stopped
+networks:
+  edge: {}
+  data:
+    internal: true
+volumes:
+  postgres: {}
+  tls: {}
+  proxy_config: {}
+secrets:
+  postgres_password:
+    file: ${NETLORE_POSTGRES_PASSWORD_FILE:?Set the database password file}

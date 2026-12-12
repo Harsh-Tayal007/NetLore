@@ -1,0 +1,800 @@
+[
+  {
+    "slug": "gintama",
+    "mode": "preserve",
+    "originalName": "銀魂",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/gin-tama",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Gintama",
+      "summary": "VIZ lists Hideaki Sorachi’s manga editions and gives readers a starting point for Gin and the Yorozuya.",
+      "introduction": "Start with the Yorozuya cast and Hideaki Sorachi’s manga. The publisher and anime production site help sort manga editions from screen adaptations; note when a suggested link contains story spoilers.",
+      "category": "anime-manga",
+      "aliases": [
+        "銀魂",
+        "Gin Tama",
+        "Silver Soul"
+      ],
+      "tags": [
+        "comedy",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "sky",
+        "banner": "japanese-waves",
+        "icon": "text:銀",
+        "pattern": "waves"
+      }
+    },
+    "resources": [
+      "series-gintama",
+      "gintama-sunrise"
+    ],
+    "creators": [
+      "project-viz",
+      "project-gintama-sunrise",
+      "franchise-gintama"
+    ],
+    "packs": [
+      "gintama-guide"
+    ]
+  },
+  {
+    "slug": "one-piece",
+    "mode": "draft",
+    "originalName": "ワンピース",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/one-piece",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "One Piece",
+      "summary": "VIZ’s series catalog helps readers find Eiichiro Oda’s manga volumes in order.",
+      "introduction": "Begin with Luffy and the Straw Hats in Eiichiro Oda’s manga. The official volume list is useful when comparing reading order with adaptations, which group the story differently.",
+      "category": "anime-manga",
+      "aliases": [
+        "ワンピース",
+        "Wan Pīsu"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "orange",
+        "banner": "japanese-waves",
+        "icon": "text:航",
+        "pattern": "waves"
+      }
+    },
+    "resources": [
+      "series-one-piece"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-one-piece"
+    ],
+    "packs": [
+      "one-piece-guide"
+    ]
+  },
+  {
+    "slug": "naruto",
+    "mode": "draft",
+    "originalName": "ナルト",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/naruto",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Naruto",
+      "summary": "VIZ gathers official Naruto releases and an overview of the ninja series.",
+      "introduction": "Follow Naruto’s path from a village outsider to a ninja and use the publisher listing to identify versions. Distinguish the original manga from the Shippuden anime label when adding references.",
+      "category": "anime-manga",
+      "aliases": [
+        "ナルト",
+        "Naruto Shippuden"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "amber",
+        "banner": "ink-brush",
+        "icon": "text:忍",
+        "pattern": "rings"
+      }
+    },
+    "resources": [
+      "series-naruto"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-naruto"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "bleach",
+    "mode": "draft",
+    "originalName": "ブリーチ",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/bleach",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Bleach",
+      "summary": "VIZ’s Bleach catalog introduces Tite Kubo’s manga and lists volume editions.",
+      "introduction": "Start with Ichigo Kurosaki and the Soul Reapers. Use volume and adaptation labels carefully when sharing guides to courts, factions, and characters.",
+      "category": "anime-manga",
+      "aliases": [
+        "ブリーチ",
+        "Burīchi"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "silver",
+        "banner": "ink-brush",
+        "icon": "text:霊",
+        "pattern": "lines"
+      }
+    },
+    "resources": [
+      "series-bleach"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-bleach"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "dragon-ball",
+    "mode": "draft",
+    "originalName": "ドラゴンボール",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/dragon-ball",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Dragon Ball",
+      "summary": "VIZ lists official Dragon Ball releases and gives readers a point of reference when comparing editions.",
+      "introduction": "Use the catalog to trace Goku’s story from its early adventures through the collected English releases. Name the edition or adaptation when linking chronology and reference material.",
+      "category": "anime-manga",
+      "aliases": [
+        "ドラゴンボール",
+        "Doragon Bōru"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "gold",
+        "banner": "abstract-geometry",
+        "icon": "text:龍",
+        "pattern": "rings"
+      }
+    },
+    "resources": [
+      "series-dragon-ball"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-dragon-ball"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "jojos-bizarre-adventure",
+    "mode": "draft",
+    "originalName": "ジョジョの奇妙な冒険",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jojo-s-bizarre-adventure",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "JoJo's Bizarre Adventure",
+      "summary": "VIZ’s official series page groups editions of Hirohiko Araki’s multigenerational adventure by part.",
+      "introduction": "Choose a part before opening a character guide. The series changes its setting and lead over time, so linking by part keeps recommendations useful and spoilers legible.",
+      "category": "anime-manga",
+      "aliases": [
+        "ジョジョの奇妙な冒険",
+        "JoJo no Kimyō na Bōken"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "violet",
+        "banner": "comic-halftone",
+        "icon": "text:奇",
+        "pattern": "halftone"
+      }
+    },
+    "resources": [
+      "series-jojos-bizarre-adventure"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-jojos-bizarre-adventure"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "hunter-x-hunter",
+    "mode": "draft",
+    "originalName": "ハンター×ハンター",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/hunter-x-hunter",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Hunter x Hunter",
+      "summary": "VIZ catalogs Yoshihiro Togashi’s manga and provides an introduction to Gon’s journey.",
+      "introduction": "Follow Gon’s search for his father and start with the printed volumes. Keep manga and anime descriptions labeled when comparing versions of the same arc.",
+      "category": "anime-manga",
+      "aliases": [
+        "ハンター x ハンター",
+        "Hantā Hantā"
+      ],
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "green",
+        "banner": "mountains",
+        "icon": "text:狩",
+        "pattern": "contours"
+      }
+    },
+    "resources": [
+      "series-hunter-x-hunter"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-hunter-x-hunter"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "attack-on-titan",
+    "mode": "draft",
+    "originalName": "進撃の巨人",
+    "evidence": {
+      "status": "verified",
+      "url": "https://kodansha.us/series/attack-on-titan/",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Attack on Titan",
+      "summary": "Kodansha’s English-language catalog identifies editions of Hajime Isayama’s manga.",
+      "introduction": "Start with Hajime Isayama’s manga and identify adaptations by season or episode when discussing them. Place plot revelations and final-volume material behind spoilers.",
+      "category": "anime-manga",
+      "aliases": [
+        "進撃の巨人",
+        "Shingeki no Kyojin"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "slate",
+        "banner": "mountains",
+        "icon": "text:壁",
+        "pattern": "lines"
+      }
+    },
+    "resources": [
+      "series-attack-on-titan"
+    ],
+    "creators": [
+      "project-kodansha",
+      "franchise-attack-on-titan"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "jujutsu-kaisen",
+    "mode": "draft",
+    "originalName": "呪術廻戦",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/jujutsu-kaisen",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Jujutsu Kaisen",
+      "summary": "VIZ’s series page describes Gege Akutami’s manga and lists its official releases.",
+      "introduction": "Start with Yuji Itadori and Gege Akutami’s manga. Help newcomers distinguish volume references from episode guides and flag character outcomes.",
+      "category": "anime-manga",
+      "aliases": [
+        "呪術廻戦",
+        "Jujutsu Kaisen Manga"
+      ],
+      "tags": [
+        "fantasy",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "indigo",
+        "banner": "ink-brush",
+        "icon": "text:呪",
+        "pattern": "rings"
+      }
+    },
+    "resources": [
+      "series-jujutsu-kaisen"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-jujutsu-kaisen"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "chainsaw-man",
+    "mode": "draft",
+    "originalName": "チェンソーマン",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/chainsaw-man",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Chainsaw Man",
+      "summary": "VIZ’s catalog collects official volumes of Tatsuki Fujimoto’s manga.",
+      "introduction": "Start with Tatsuki Fujimoto’s collected manga and Denji’s first adventures. Identify the work and medium before recommending related releases or commentary.",
+      "category": "anime-manga",
+      "aliases": [
+        "チェンソーマン",
+        "Chensō Man"
+      ],
+      "tags": [
+        "action",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "crimson",
+        "banner": "manga-panels",
+        "icon": "text:鋸",
+        "pattern": "crosshatch"
+      }
+    },
+    "resources": [
+      "series-chainsaw-man"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-chainsaw-man"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "frieren",
+    "mode": "draft",
+    "originalName": "葬送のフリーレン",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.viz.com/frieren-beyond-journeys-end",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Frieren: Beyond Journey's End",
+      "summary": "VIZ’s official manga page introduces Frieren and lists English-language volumes.",
+      "introduction": "Start with the manga’s premise of an elf’s journey after her party’s victory. Link the volume or adaptation when discussing release order and keep later episodes spoiler-scoped.",
+      "category": "anime-manga",
+      "aliases": [
+        "葬送のフリーレン",
+        "Sōsō no Furīren"
+      ],
+      "tags": [
+        "fantasy",
+        "manga"
+      ],
+      "appearance": {
+        "accent": "teal",
+        "banner": "celestial",
+        "icon": "text:旅",
+        "pattern": "stars"
+      }
+    },
+    "resources": [
+      "series-frieren"
+    ],
+    "creators": [
+      "project-viz",
+      "franchise-frieren"
+    ],
+    "packs": [
+      "manga-start"
+    ]
+  },
+  {
+    "slug": "re-zero",
+    "mode": "draft",
+    "originalName": "Re:ゼロから始める異世界生活",
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/re-starting-life-in-another-world?format=Digital",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Re:ZERO -Starting Life in Another World-",
+      "summary": "Yen Press’s official digital series listing helps readers find the original light novels.",
+      "introduction": "Begin with Subaru’s story in the original light novels. Identify main volumes, side material, and adaptations before comparing story order.",
+      "category": "literature",
+      "aliases": [
+        "Re:ゼロから始める異世界生活",
+        "Re Zero kara Hajimeru Isekai Seikatsu"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "appearance": {
+        "accent": "blue",
+        "banner": "celestial",
+        "icon": "text:零",
+        "pattern": "rings"
+      }
+    },
+    "resources": [
+      "series-re-zero"
+    ],
+    "creators": [
+      "project-yen-press",
+      "franchise-re-zero"
+    ],
+    "packs": [
+      "light-novel-start"
+    ]
+  },
+  {
+    "slug": "mushoku-tensei",
+    "mode": "draft",
+    "originalName": "無職転生 〜異世界行ったら本気だす〜",
+    "evidence": {
+      "status": "verified",
+      "url": "https://sevenseasentertainment.com/series/mushoku-tensei-jobless-reincarnation-light-novel/",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "summary": "Seven Seas separates its light novel releases from adaptations and provides a volume list.",
+      "introduction": "Use the official light novel list to orient yourself among volumes. Keep the novel, manga and anime editions distinct when making a reading or viewing guide.",
+      "category": "literature",
+      "aliases": [
+        "無職転生 -異世界行ったら本気だす-",
+        "Mushoku Tensei Light Novel"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "appearance": {
+        "accent": "emerald",
+        "banner": "paper-texture",
+        "icon": "text:転",
+        "pattern": "contours"
+      }
+    },
+    "resources": [
+      "series-mushoku-tensei"
+    ],
+    "creators": [
+      "project-seven-seas",
+      "franchise-mushoku-tensei"
+    ],
+    "packs": [
+      "light-novel-start"
+    ]
+  },
+  {
+    "slug": "fate",
+    "mode": "draft",
+    "originalName": "Fate/stay night",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.fate-sn.com/",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Fate",
+      "summary": "The official Heaven’s Feel site provides reference material for the film trilogy within the Fate franchise.",
+      "introduction": "Start by naming the work, adaptation, or route you mean. The Heaven’s Feel site covers the film trilogy, while the Nintendo listing identifies the visual-novel remaster.",
+      "category": "anime-manga",
+      "aliases": [
+        "Fate stay night",
+        "Feito Sutei Naito"
+      ],
+      "tags": [
+        "fantasy",
+        "animation"
+      ],
+      "appearance": {
+        "accent": "crimson",
+        "banner": "film-strip",
+        "icon": "text:契",
+        "pattern": "rings"
+      }
+    },
+    "resources": [
+      "series-fate",
+      "crafting-fate"
+    ],
+    "creators": [
+      "franchise-fate"
+    ],
+    "packs": []
+  },
+  {
+    "slug": "solo-leveling",
+    "mode": "draft",
+    "originalName": "나 혼자만 레벨업",
+    "evidence": {
+      "status": "verified",
+      "url": "https://yenpress.com/series/solo-leveling-comic",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Solo Leveling",
+      "summary": "Yen Press tracks the collected comic edition, giving readers a reference separate from the novel edition.",
+      "introduction": "Use the collected comic reference to locate volumes. Label novel, comic, and screen material separately when discussing Jinwoo’s progression or comparing editions.",
+      "category": "manhwa-manhua",
+      "aliases": [
+        "나 혼자만 레벨업",
+        "Na Honjaman Rebeleop"
+      ],
+      "tags": [
+        "action",
+        "manhwa"
+      ],
+      "appearance": {
+        "accent": "indigo",
+        "banner": "cyber-grid",
+        "icon": "text:성",
+        "pattern": "hexagons"
+      }
+    },
+    "resources": [
+      "series-solo-leveling"
+    ],
+    "creators": [
+      "project-yen-press",
+      "franchise-solo-leveling"
+    ],
+    "packs": [
+      "manhwa-start"
+    ]
+  },
+  {
+    "slug": "omniscient-readers-viewpoint",
+    "mode": "draft",
+    "originalName": "전지적 독자 시점",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/action/omniscient-reader/list?title_no=2154",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Omniscient Reader's Viewpoint",
+      "summary": "WEBTOON hosts the English edition of the comic adaptation under the title Omniscient Reader.",
+      "introduction": "Start with the official English comic listing. Mark whether a link discusses the novel or its comic adaptation, and keep major narrative reversals out of newcomer recommendations.",
+      "category": "manhwa-manhua",
+      "aliases": [
+        "전지적 독자 시점",
+        "Jeonjijeok Dokja Sijeom"
+      ],
+      "tags": [
+        "fantasy",
+        "manhwa"
+      ],
+      "appearance": {
+        "accent": "lavender",
+        "banner": "paper-texture",
+        "icon": "text:독",
+        "pattern": "dots"
+      }
+    },
+    "resources": [
+      "series-omniscient-readers-viewpoint"
+    ],
+    "creators": [
+      "project-webtoon",
+      "franchise-omniscient-readers-viewpoint"
+    ],
+    "packs": [
+      "manhwa-start"
+    ]
+  },
+  {
+    "slug": "greatest-estate-developer",
+    "mode": "draft",
+    "originalName": "역대급 영지 설계사",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "The Greatest Estate Developer",
+      "summary": "WEBTOON lists the English comic and introduces its civil-engineering twist on portal fantasy.",
+      "introduction": "Start with WEBTOON’s English edition and its civil-engineering premise. Keep references focused on the comic unless a separate source identifies the original prose work.",
+      "category": "manhwa-manhua",
+      "aliases": [
+        "역대급 영지 설계사",
+        "Yeokdaegeup Yeongji Seolgyesa"
+      ],
+      "tags": [
+        "comedy",
+        "manhwa"
+      ],
+      "appearance": {
+        "accent": "amber",
+        "banner": "abstract-geometry",
+        "icon": "text:설",
+        "pattern": "isometric-grid"
+      }
+    },
+    "resources": [
+      "series-greatest-estate-developer"
+    ],
+    "creators": [
+      "project-webtoon",
+      "franchise-greatest-estate-developer"
+    ],
+    "packs": [
+      "manhwa-start"
+    ]
+  },
+  {
+    "slug": "renegade-immortal",
+    "mode": "draft",
+    "originalName": "仙逆",
+    "evidence": {
+      "status": "verified",
+      "url": "https://book.qidian.com/fansrank/1264634",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Renegade Immortal",
+      "summary": "Explore sources and reading references for the cultivation story credited to Er Gen.",
+      "introduction": "Use the Qidian credit to identify the original title and author. The full title page is a separate candidate awaiting direct verification. Label any prospective adaptation link and verify its publisher or distributor separately.",
+      "category": "literature",
+      "aliases": [
+        "仙逆",
+        "Xian Ni"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "appearance": {
+        "accent": "slate",
+        "banner": "mountains",
+        "icon": "text:逆",
+        "pattern": "contours"
+      }
+    },
+    "resources": [
+      "renegade-qidian-credit",
+      "series-renegade-immortal"
+    ],
+    "creators": [],
+    "packs": [
+      "donghua-start"
+    ]
+  },
+  {
+    "slug": "a-will-eternal",
+    "mode": "draft",
+    "originalName": "一念永恒",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wuxiaworld.com/novel/a-will-eternal",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "A Will Eternal",
+      "summary": "Wuxiaworld’s English-language title page collects the novel synopsis and chapter links.",
+      "introduction": "Start with the official English-language prose listing. Keep translation or chapter references distinct from any links about an animated adaptation.",
+      "category": "literature",
+      "aliases": [
+        "一念永恒",
+        "Yi Nian Yong Heng"
+      ],
+      "tags": [
+        "comedy",
+        "novels"
+      ],
+      "appearance": {
+        "accent": "gold",
+        "banner": "ink-brush",
+        "icon": "text:念",
+        "pattern": "waves"
+      }
+    },
+    "resources": [
+      "series-a-will-eternal"
+    ],
+    "creators": [
+      "project-wuxiaworld",
+      "franchise-a-will-eternal"
+    ],
+    "packs": [
+      "donghua-start"
+    ]
+  },
+  {
+    "slug": "reverend-insanity",
+    "mode": "draft",
+    "originalName": "蛊真人",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webnovel.com/book/7996858406002505/",
+      "checkedAt": "2026-12-10"
+    },
+    "draft": {
+      "title": "Reverend Insanity",
+      "summary": "Webnovel’s English listing provides title and chapter references for the cultivation novel.",
+      "introduction": "Use the listed chapter catalog as a reference for the novel’s title and reading material. Keep claims about publication status, related editions, and adaptations tied to their own sources.",
+      "category": "literature",
+      "aliases": [
+        "蛊真人",
+        "Gu Zhen Ren"
+      ],
+      "tags": [
+        "fantasy",
+        "novels"
+      ],
+      "appearance": {
+        "accent": "rose",
+        "banner": "ink-brush",
+        "icon": "text:蛊",
+        "pattern": "crosshatch"
+      }
+    },
+    "resources": [
+      "series-reverend-insanity"
+    ],
+    "creators": [
+      "franchise-reverend-insanity"
+    ],
+    "packs": [
+      "donghua-start"
+    ]
+  }
+]

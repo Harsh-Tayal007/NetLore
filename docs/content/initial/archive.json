@@ -1,0 +1,994 @@
+[
+  {
+    "slug": "first-website",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The first website at CERN",
+      "summary": "CERN documents the original website and the setting in which the Web was created.",
+      "sources": [
+        {
+          "url": "https://home.cern/science/computing/the-birth-of-the-web/where-web-was-born",
+          "context": "CERN’s history identifies the first website and links to preserved material.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "1990",
+          "detail": "CERN’s history identifies the first website and links to preserved material.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "web-public-domain",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://home.cern/30-years-free-and-open-web",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "CERN makes the Web software public",
+      "summary": "CERN’s history describes the early Web and the decision to make its software available without royalties.",
+      "sources": [
+        {
+          "url": "https://home.cern/30-years-free-and-open-web",
+          "context": "CERN released the World Wide Web software into the public domain.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "day",
+          "date": "1993-04-30",
+          "detail": "CERN released the World Wide Web software into the public domain.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "trojan-room-coffee-pot",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.cl.cam.ac.uk/coffee/coffee.html",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The Trojan Room coffee pot",
+      "summary": "Cambridge researchers documented a camera used to check a coffee pot remotely, an early example of a networked camera used for a shared practical purpose.",
+      "sources": [
+        {
+          "url": "https://www.cl.cam.ac.uk/coffee/coffee.html",
+          "context": "The university’s account describes the camera and explains its original purpose.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The university’s account describes the camera and explains its original purpose.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "gutenberg-first-ebook",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.gutenberg.org/ebooks/1",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Project Gutenberg’s first eBook",
+      "summary": "Project Gutenberg catalogs the U.S. Declaration of Independence as ebook number 1, an artifact of early volunteer digitization.",
+      "sources": [
+        {
+          "url": "https://www.gutenberg.org/ebooks/1",
+          "context": "The current catalog identifies the text as Project Gutenberg ebook number 1.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The current catalog identifies the text as Project Gutenberg ebook number 1.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "internet-archive-founding",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://archive.org/about/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Internet Archive’s founding",
+      "summary": "Internet Archive’s account explains how its web preservation mission developed into a wider digital library.",
+      "sources": [
+        {
+          "url": "https://archive.org/about/",
+          "context": "Internet Archive describes its preservation mission.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "Internet Archive describes its preservation mission.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "wayback-machine",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://web.archive.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The Wayback Machine",
+      "summary": "The Wayback Machine provides a searchable timeline of captured public URLs and illustrates how web history is reconstructed from dated snapshots.",
+      "sources": [
+        {
+          "url": "https://web.archive.org/",
+          "context": "The public interface documents a way to browse captures by address and date.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The public interface documents a way to browse captures by address and date.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "creativecommons-history",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://creativecommons.org/history/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Creative Commons licenses",
+      "summary": "Creative Commons chronicles how its licenses gave creators a standard way to describe sharing and reuse conditions.",
+      "sources": [
+        {
+          "url": "https://creativecommons.org/history/",
+          "context": "The organization’s timeline describes its licensing work.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The organization’s timeline describes its licensing work.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "wikipedia-begins",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://wikimediafoundation.org/wikipedia20/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Wikipedia’s first year",
+      "summary": "The Wikimedia Foundation’s anniversary material gives context for the start of collaborative encyclopedia editing and the project’s evolution.",
+      "sources": [
+        {
+          "url": "https://wikimediafoundation.org/wikipedia20/",
+          "context": "Wikipedia launched as a collaborative encyclopedia.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2001",
+          "detail": "Wikipedia launched as a collaborative encyclopedia.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "wikimedia-commons",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://commons.wikimedia.org/wiki/Commons%3AWelcome?uselang=en-gb",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Wikimedia Commons and reusable media",
+      "summary": "The Commons welcome page documents the repository’s role in making freely licensed and public-domain media findable.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/Commons%3AWelcome?uselang=en-gb",
+          "context": "Wikimedia Commons describes its reuse, attribution and licensing model.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "openstreetmap-community",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.openstreetmap.org/about",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The OpenStreetMap mapping project",
+      "summary": "OpenStreetMap describes volunteer mapping, open geodata, and the community behind a globally editable map.",
+      "sources": [
+        {
+          "url": "https://www.openstreetmap.org/about",
+          "context": "The project explains how contributors gather and maintain open map data.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The project explains how contributors gather and maintain open map data.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "github-launch",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://github.blog/news-insights/we-launched/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "GitHub’s public launch announcement",
+      "summary": "GitHub’s launch post is a contemporaneous record of a web-based collaboration service built around Git.",
+      "sources": [
+        {
+          "url": "https://github.blog/news-insights/we-launched/",
+          "context": "GitHub published its launch announcement.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "month",
+          "date": "2008-04",
+          "detail": "GitHub published its launch announcement.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "github-arctic-vault",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://archiveprogram.github.com/arctic-vault/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The GitHub Arctic Code Vault",
+      "summary": "GitHub’s Archive Program documents a long-term preservation copy of public source code and explains its storage medium and location.",
+      "sources": [
+        {
+          "url": "https://archiveprogram.github.com/arctic-vault/",
+          "context": "The project describes the deposited snapshot and storage method.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The project describes the deposited snapshot and storage method.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "software-heritage",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.softwareheritage.org/mission/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Software Heritage and persistent source citations",
+      "summary": "Software Heritage documents its goal of collecting, preserving and sharing publicly available source code for future reference.",
+      "sources": [
+        {
+          "url": "https://www.softwareheritage.org/mission/",
+          "context": "Software Heritage defines the scope of its preservation project.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "geocities-gif-index",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://blog.archive.org/2016/11/01/gifcities-the-geocities-animated-gif-search-engine/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The GeoCities GIF collection",
+      "summary": "GifCities indexes animated GIFs from preserved GeoCities pages, offering a way to study the visual vocabulary of personal homepages.",
+      "sources": [
+        {
+          "url": "https://blog.archive.org/2016/11/01/gifcities-the-geocities-animated-gif-search-engine/",
+          "context": "Internet Archive’s project gives access to an index of surviving GIFs.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "flash-end-of-life",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Adobe Flash Player reaches end of life",
+      "summary": "Adobe’s end-of-life notice records the end of Flash Player support and the separate date on which the player began blocking Flash content.",
+      "sources": [
+        {
+          "url": "https://www.adobe.com/products/flashplayer/end-of-life.html",
+          "context": "Adobe ended Flash Player support.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "day",
+          "date": "2020-12-31",
+          "detail": "Adobe ended Flash Player support.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "flashpoint-preservation",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://flashpointarchive.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Flashpoint’s browser game preservation",
+      "summary": "Flashpoint documents a preservation effort for browser games and animations that depended on older web technologies.",
+      "sources": [
+        {
+          "url": "https://flashpointarchive.org/",
+          "context": "The project explains its preservation scope and collection.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The project explains its preservation scope and collection.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "firefox-first-release",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://blog.mozilla.org/press/2004/11/mozilla-foundation-releases-the-highly-anticipated-mozilla-firefox-1-0-web-browser/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Firefox 1.0 release announcement",
+      "summary": "Mozilla’s announcement documents the first major Firefox release and the browser features it emphasized.",
+      "sources": [
+        {
+          "url": "https://blog.mozilla.org/press/2004/11/mozilla-foundation-releases-the-highly-anticipated-mozilla-firefox-1-0-web-browser/",
+          "context": "Mozilla announced Firefox 1.0.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "day",
+          "date": "2004-11-09",
+          "detail": "Mozilla announced Firefox 1.0.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "chrome-comic",
+    "kind": "iconic",
+    "evidence": {
+      "status": "verified",
+      "url": "https://googleblog.blogspot.com/2008/09/fresh-take-on-browser.html",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Google’s introductory Chrome comic",
+      "summary": "Google’s launch post describes using a comic to introduce Chrome’s browser architecture to readers.",
+      "sources": [
+        {
+          "url": "https://googleblog.blogspot.com/2008/09/fresh-take-on-browser.html",
+          "context": "Google introduced Chrome and linked its explanatory comic.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "month",
+          "date": "2008-09",
+          "detail": "Google introduced Chrome and linked its explanatory comic.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "unicode-emoji",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.unicode.org/versions/Unicode6.0.0/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Emoji enter the Unicode standard",
+      "summary": "The Unicode 6.0 release documentation records emoji becoming part of an interoperable character standard.",
+      "sources": [
+        {
+          "url": "https://www.unicode.org/versions/Unicode6.0.0/",
+          "context": "Unicode 6.0 included an initial set of emoji characters.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2010",
+          "detail": "Unicode 6.0 included an initial set of emoji characters.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "rss-advisory-board",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.rssboard.org/rss-specification",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "RSS 2.0 and web syndication",
+      "summary": "The RSS specification describes a simple feed format widely associated with subscribing to frequently updated websites.",
+      "sources": [
+        {
+          "url": "https://www.rssboard.org/rss-specification",
+          "context": "The RSS Advisory Board maintains a published RSS 2.0 specification.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The RSS Advisory Board maintains a published RSS 2.0 specification.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "stackoverflow-archive",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://stackoverflow.blog/2009/06/04/stack-overflow-creative-commons-data-dump/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Stack Overflow and public Q&A data",
+      "summary": "Stack Overflow’s post documents the project offering a public data dump, making a landmark programming discussion corpus available for reuse under stated terms.",
+      "sources": [
+        {
+          "url": "https://stackoverflow.blog/2009/06/04/stack-overflow-creative-commons-data-dump/",
+          "context": "Stack Overflow announced a Creative Commons data dump.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "month",
+          "date": "2009-06",
+          "detail": "Stack Overflow announced a Creative Commons data dump.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "reddit-place",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://redditinc.com/news/april-fools-on-reddit-is-no-joke-bringing-back-r-place",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Reddit’s shared r/place canvas",
+      "summary": "Reddit’s project article documents the return of a collaborative pixel canvas where participants coordinated to build and defend images.",
+      "sources": [
+        {
+          "url": "https://redditinc.com/news/april-fools-on-reddit-is-no-joke-bringing-back-r-place",
+          "context": "Reddit announced the return of r/place.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2022",
+          "detail": "Reddit announced the return of r/place.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "rickroll",
+    "kind": "meme",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wordorigins.org/big-list-entries/rickroll",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Rickrolling as a surprise link",
+      "summary": "A historical word reference traces the name for a link prank built around Rick Astley’s music video. It provides documented uses without settling the first instance.",
+      "sources": [
+        {
+          "url": "https://www.wordorigins.org/big-list-entries/rickroll",
+          "context": "Wordorigins documents examples of the term.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "Wordorigins documents examples of the term.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "nyan-cat",
+    "kind": "meme",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.cbsnews.com/news/nyan-cats-creator-talks-to-bnet-about-marketing-merchandising-and-pirates/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Nyan Cat in web remix culture",
+      "summary": "A contemporary interview with Chris Torres discusses the animated image and its early reuse. The animated image and the audio remix have distinct provenance.",
+      "sources": [
+        {
+          "url": "https://www.cbsnews.com/news/nyan-cats-creator-talks-to-bnet-about-marketing-merchandising-and-pirates/",
+          "context": "CBS News published an interview with the creator of the original animated graphic.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2011",
+          "detail": "CBS News published an interview with the creator of the original animated graphic.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "all-your-base",
+    "kind": "meme",
+    "evidence": {
+      "status": "verified",
+      "url": "https://arstechnica.com/gaming/2021/02/get-ready-to-feel-old-the-all-your-base-music-video-turns-20-today/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "All Your Base Are Belong to Us",
+      "summary": "Ars Technica traces the circulation of a translated game line in an early web music video. The date describes the documented video’s era rather than the first posting of the phrase.",
+      "sources": [
+        {
+          "url": "https://arstechnica.com/gaming/2021/02/get-ready-to-feel-old-the-all-your-base-music-video-turns-20-today/",
+          "context": "Ars Technica documents the music video as a 2001 artifact.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2001",
+          "detail": "Ars Technica documents the music video as a 2001 artifact.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "distracted-boyfriend",
+    "kind": "meme",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wired.com/story/distracted-boyfriend-meme-photographer-interview/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The distracted boyfriend image format",
+      "summary": "WIRED’s interview with the photographer documents how a stock image became widely reused with labels for competing priorities.",
+      "sources": [
+        {
+          "url": "https://www.wired.com/story/distracted-boyfriend-meme-photographer-interview/",
+          "context": "WIRED interviewed the photographer about the image and its circulation.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "year",
+          "date": "2017",
+          "detail": "WIRED interviewed the photographer about the image and its circulation.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "the-dress",
+    "kind": "meme",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.theguardian.com/technology/2015/feb/27/the-dress-question-of-color-captivates-the-internet",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "The Dress and online color perception",
+      "summary": "The Guardian’s contemporaneous coverage records the debate provoked by a photograph of a dress, which appeared different colors to different viewers.",
+      "sources": [
+        {
+          "url": "https://www.theguardian.com/technology/2015/feb/27/the-dress-question-of-color-captivates-the-internet",
+          "context": "The Guardian reported on the online discussion.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "day",
+          "date": "2015-02-27",
+          "detail": "The Guardian reported on the online discussion.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "web-design-museum",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.webdesignmuseum.org/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Historic homepages in Web Design Museum",
+      "summary": "The museum’s catalog provides a source for comparing older web design, typography, interface conventions, and page layouts.",
+      "sources": [
+        {
+          "url": "https://www.webdesignmuseum.org/",
+          "context": "The catalog presents dated historical website examples.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The catalog presents dated historical website examples.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "codeberg-community",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Codeberg’s community forge",
+      "summary": "Codeberg describes a nonprofit-led repository hosting project serving free and open-source contributors.",
+      "sources": [
+        {
+          "url": "https://docs.codeberg.org/getting-started/what-is-codeberg/",
+          "context": "The project’s documentation describes its governance and intended users.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [
+        {
+          "precision": "unknown",
+          "date": null,
+          "detail": "The project’s documentation describes its governance and intended users.",
+          "source": 1
+        }
+      ],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  },
+  {
+    "slug": "wikipedia-wikidata",
+    "kind": "trend",
+    "evidence": {
+      "status": "verified",
+      "url": "https://www.wikidata.org/wiki/Wikidata%3AIntroduction/en",
+      "checkedAt": "2026-12-10"
+    },
+    "document": {
+      "title": "Wikidata and linked reference data",
+      "summary": "The Wikidata introduction describes a collaborative data project that stores structured facts and supports reuse across Wikimedia projects.",
+      "sources": [
+        {
+          "url": "https://www.wikidata.org/wiki/Wikidata%3AIntroduction/en",
+          "context": "The official introduction explains how statements and references support reuse.",
+          "observed": "2026-12-10",
+          "availability": "unknown"
+        }
+      ],
+      "events": [],
+      "origin": {
+        "status": "unknown",
+        "justification": "This source documents the subject. Establish any earlier history separately.",
+        "source": null
+      }
+    }
+  }
+]

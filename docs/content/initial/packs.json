@@ -1,0 +1,572 @@
+[
+  {
+    "slug": "anime-intro",
+    "draft": {
+      "title": "Getting into anime",
+      "description": "Compare series entries, season and staff information, and release reporting before picking what to watch. Use the reference sites in order from title lookup to industry news.",
+      "banner": "orbit",
+      "fandom": null,
+      "tags": [
+        "animation",
+        "manga"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "anilist"
+        },
+        {
+          "kind": "resource",
+          "slug": "crunchyroll-news"
+        },
+        {
+          "kind": "resource",
+          "slug": "gintama-sunrise"
+        },
+        {
+          "kind": "resource",
+          "slug": "crafting-fate"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-attack-on-titan"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "manga-start",
+    "draft": {
+      "title": "Getting into manga",
+      "description": "Start with official chapter sampling and publisher catalogs. Compare the Japanese series context with an English edition before buying or borrowing.",
+      "banner": "atlas",
+      "fandom": null,
+      "tags": [
+        "manga",
+        "literature"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "manga-plus"
+        },
+        {
+          "kind": "resource",
+          "slug": "viz"
+        },
+        {
+          "kind": "resource",
+          "slug": "kodansha"
+        },
+        {
+          "kind": "fandom",
+          "slug": "naruto"
+        },
+        {
+          "kind": "fandom",
+          "slug": "bleach"
+        },
+        {
+          "kind": "fandom",
+          "slug": "dragon-ball"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jojos-bizarre-adventure"
+        },
+        {
+          "kind": "fandom",
+          "slug": "hunter-x-hunter"
+        },
+        {
+          "kind": "fandom",
+          "slug": "attack-on-titan"
+        },
+        {
+          "kind": "fandom",
+          "slug": "jujutsu-kaisen"
+        },
+        {
+          "kind": "fandom",
+          "slug": "chainsaw-man"
+        },
+        {
+          "kind": "fandom",
+          "slug": "frieren"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "manhwa-start",
+    "draft": {
+      "title": "Getting into manhwa",
+      "description": "Try the official WEBTOON reading format, then compare collected editions where available. These three fantasy series use different approaches to progression, storytelling, and comedy.",
+      "banner": "signal",
+      "fandom": null,
+      "tags": [
+        "manhwa",
+        "fantasy"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "webtoon"
+        },
+        {
+          "kind": "fandom",
+          "slug": "omniscient-readers-viewpoint"
+        },
+        {
+          "kind": "fandom",
+          "slug": "greatest-estate-developer"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-solo-leveling"
+        },
+        {
+          "kind": "fandom",
+          "slug": "solo-leveling"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "donghua-start",
+    "draft": {
+      "title": "Chinese animation and web fiction",
+      "description": "Use an official streaming catalog to look for animation releases. Check the source fiction separately before drawing a connection between titles or editions.",
+      "banner": "orbit",
+      "fandom": null,
+      "tags": [
+        "animation",
+        "novels"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "wetv-animation"
+        },
+        {
+          "kind": "fandom",
+          "slug": "renegade-immortal"
+        },
+        {
+          "kind": "resource",
+          "slug": "renegade-qidian-credit"
+        },
+        {
+          "kind": "resource",
+          "slug": "qidian"
+        },
+        {
+          "kind": "fandom",
+          "slug": "a-will-eternal"
+        },
+        {
+          "kind": "fandom",
+          "slug": "reverend-insanity"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "light-novel-start",
+    "draft": {
+      "title": "Getting into light novels",
+      "description": "Start with two English publisher catalogs. Compare series and first volumes, keeping light novels separate from manga adaptations and visual novels.",
+      "banner": "atlas",
+      "fandom": null,
+      "tags": [
+        "novels",
+        "fantasy"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "yen-press"
+        },
+        {
+          "kind": "resource",
+          "slug": "seven-seas"
+        },
+        {
+          "kind": "fandom",
+          "slug": "re-zero"
+        },
+        {
+          "kind": "fandom",
+          "slug": "mushoku-tensei"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-re-zero"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-mushoku-tensei"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "gintama-guide",
+    "draft": {
+      "title": "Gintama fandom starter pack",
+      "description": "Use the published fandom hub for orientation. Compare the official English manga catalog with the Japanese anime site before exploring community links.",
+      "banner": "signal",
+      "fandom": "gintama",
+      "tags": [
+        "comedy",
+        "manga",
+        "animation"
+      ],
+      "items": [
+        {
+          "kind": "fandom",
+          "slug": "gintama"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-gintama"
+        },
+        {
+          "kind": "resource",
+          "slug": "gintama-sunrise"
+        },
+        {
+          "kind": "creator",
+          "slug": "franchise-gintama"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "one-piece-guide",
+    "draft": {
+      "title": "One Piece fandom starter pack",
+      "description": "Start with the fandom and official manga series page. Use the publisher catalog and chapter index to orient yourself without relying on spoilers or unofficial reading sites.",
+      "banner": "orbit",
+      "fandom": "one-piece",
+      "tags": [
+        "adventure",
+        "manga"
+      ],
+      "items": [
+        {
+          "kind": "fandom",
+          "slug": "one-piece"
+        },
+        {
+          "kind": "resource",
+          "slug": "series-one-piece"
+        },
+        {
+          "kind": "creator",
+          "slug": "franchise-one-piece"
+        },
+        {
+          "kind": "resource",
+          "slug": "manga-plus"
+        },
+        {
+          "kind": "resource",
+          "slug": "viz"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "web-preservation",
+    "draft": {
+      "title": "Internet preservation toolkit",
+      "description": "Start with one URL in Wayback, broaden to curated text and web collections, and use dedicated sources for crawl research and code preservation history.",
+      "banner": "atlas",
+      "fandom": null,
+      "tags": [
+        "preservation",
+        "research"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "wayback-machine"
+        },
+        {
+          "kind": "resource",
+          "slug": "internet-archive"
+        },
+        {
+          "kind": "resource",
+          "slug": "common-crawl"
+        },
+        {
+          "kind": "resource",
+          "slug": "project-gutenberg"
+        },
+        {
+          "kind": "resource",
+          "slug": "archive-team"
+        },
+        {
+          "kind": "archive",
+          "slug": "github-arctic-vault"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "useful-free-web",
+    "draft": {
+      "title": "Useful free websites",
+      "description": "Use these public tools to check compatibility and markup, sketch a concept, and find learning material. Some sites also offer paid services separately.",
+      "banner": "signal",
+      "fandom": null,
+      "tags": [
+        "development",
+        "education"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "can-i-use"
+        },
+        {
+          "kind": "resource",
+          "slug": "nu-html-checker"
+        },
+        {
+          "kind": "resource",
+          "slug": "excalidraw"
+        },
+        {
+          "kind": "resource",
+          "slug": "project-gutenberg"
+        },
+        {
+          "kind": "resource",
+          "slug": "openlearn"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "developer-essentials",
+    "draft": {
+      "title": "Developer essentials",
+      "description": "Read the relevant Web API reference first, compare browser support, validate output, then consult language and database documentation where applicable.",
+      "banner": "orbit",
+      "fandom": null,
+      "tags": [
+        "development",
+        "search"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "mdn-web-docs"
+        },
+        {
+          "kind": "resource",
+          "slug": "can-i-use"
+        },
+        {
+          "kind": "resource",
+          "slug": "nu-html-checker"
+        },
+        {
+          "kind": "resource",
+          "slug": "typescript-docs"
+        },
+        {
+          "kind": "resource",
+          "slug": "postgresql-documentation"
+        },
+        {
+          "kind": "resource",
+          "slug": "jq"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "open-source-start",
+    "draft": {
+      "title": "Open-source discovery",
+      "description": "Start with a community forge, then compare official project release, documentation, and contribution pages.",
+      "banner": "atlas",
+      "fandom": null,
+      "tags": [
+        "open-source",
+        "development"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "codeberg"
+        },
+        {
+          "kind": "resource",
+          "slug": "debian"
+        },
+        {
+          "kind": "resource",
+          "slug": "gimp"
+        },
+        {
+          "kind": "resource",
+          "slug": "inkscape"
+        },
+        {
+          "kind": "resource",
+          "slug": "linux-kernel"
+        },
+        {
+          "kind": "creator",
+          "slug": "project-debian"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "japanese-study",
+    "draft": {
+      "title": "Japanese language learning",
+      "description": "Study a grammar point, look up its vocabulary, read example sentences, and turn a small selection into review cards.",
+      "banner": "signal",
+      "fandom": null,
+      "tags": [
+        "japanese",
+        "education"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "tae-kim"
+        },
+        {
+          "kind": "resource",
+          "slug": "jf-minato"
+        },
+        {
+          "kind": "resource",
+          "slug": "tatoeba"
+        },
+        {
+          "kind": "resource",
+          "slug": "anki"
+        },
+        {
+          "kind": "resource",
+          "slug": "wiktionary"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "culture-research",
+    "draft": {
+      "title": "Internet culture research",
+      "description": "Start with archived snapshots and contemporaneous accounts before citing an origin. Historic interfaces and published meme research provide additional context.",
+      "banner": "orbit",
+      "fandom": null,
+      "tags": [
+        "culture",
+        "research"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "wayback-machine"
+        },
+        {
+          "kind": "resource",
+          "slug": "web-design-museum"
+        },
+        {
+          "kind": "archive",
+          "slug": "the-dress"
+        },
+        {
+          "kind": "archive",
+          "slug": "distracted-boyfriend"
+        },
+        {
+          "kind": "archive",
+          "slug": "all-your-base"
+        },
+        {
+          "kind": "resource",
+          "slug": "zotero"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bookmark-organization",
+    "draft": {
+      "title": "Bookmark organization",
+      "description": "Compare a web bookmark manager with a self-hostable collection tool, keep citation-heavy material in Zotero, and use Wayback to investigate missing references.",
+      "banner": "atlas",
+      "fandom": null,
+      "tags": [
+        "search",
+        "preservation"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "raindrop"
+        },
+        {
+          "kind": "resource",
+          "slug": "linkwarden"
+        },
+        {
+          "kind": "resource",
+          "slug": "zotero"
+        },
+        {
+          "kind": "resource",
+          "slug": "wayback-machine"
+        }
+      ]
+    }
+  },
+  {
+    "slug": "online-privacy",
+    "draft": {
+      "title": "Online privacy essentials",
+      "description": "Begin with threat modeling, then compare practical tools for passwords, messaging and browsing. Choose only what fits your needs.",
+      "banner": "signal",
+      "fandom": null,
+      "tags": [
+        "privacy",
+        "education"
+      ],
+      "items": [
+        {
+          "kind": "resource",
+          "slug": "eff-ssd"
+        },
+        {
+          "kind": "resource",
+          "slug": "privacy-guides"
+        },
+        {
+          "kind": "resource",
+          "slug": "bitwarden"
+        },
+        {
+          "kind": "resource",
+          "slug": "signal"
+        },
+        {
+          "kind": "resource",
+          "slug": "tor-project"
+        }
+      ]
+    }
+  }
+]
