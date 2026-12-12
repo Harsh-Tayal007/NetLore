@@ -28,7 +28,8 @@ function FilterForm({ filters, tags }: { filters: ReturnType<typeof readFandomFi
   return <form action="/fandoms" role="search" className="fandom-filter-form">
     {filters.category && <input type="hidden" name="category" value={filters.category} />}
     <label className="grid gap-1"><span>Search fandoms</span><input name="q" className="input" type="search" placeholder="Name, alias, or tag"
-      maxLength={120} defaultValue={filters.query} aria-invalid={filters.invalidQuery || undefined} /></label>
+      maxLength={120} defaultValue={filters.query} aria-invalid={filters.invalidQuery || undefined}
+      aria-describedby={filters.invalidQuery ? "fandom-query-error" : undefined} /></label>
     <label className="grid gap-1"><span>Tag</span><select className="input" name="tag" defaultValue={filters.tag ?? ""}>
       <option value="">All tags</option>
       {filters.tag && !tags.some(({ slug }) => slug === filters.tag) && <option value={filters.tag}>{filters.tag}</option>}
@@ -81,7 +82,7 @@ async function Explore({ filters }: { filters: ReturnType<typeof readFandomFilte
       <FandomFilterSheet><FilterForm key={formKey} filters={filters} tags={page?.tags ?? []} /></FandomFilterSheet>
       {reset && <Link href="/fandoms" className="button button--ghost">Reset filters</Link>}
     </div>
-    {invalidQuery && <p className="text-bad" role="status">Enter up to 120 characters.</p>}
+    {invalidQuery && <p id="fandom-query-error" className="text-bad" role="status">Enter up to 120 characters.</p>}
     {page && page.categories.length > 0 && <nav className="fandom-category-strip" aria-label="Fandom categories">
       <Link className="directory-tab" href={fandomHref(query, undefined, undefined, tag)} aria-current={!category ? "page" : undefined}>All categories</Link>
       {page.categories.map(({ slug, name }) => <Link key={slug} className="directory-tab" prefetch={false} href={fandomHref(query, slug, undefined, tag)}

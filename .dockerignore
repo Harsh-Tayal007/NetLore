@@ -21,5 +21,7 @@
 !vendor/
 !vendor/**
 **/.env*
+**/editorial-catalog*.json
+**/catalog-import-receipt*.json
 **/*.log
 **/*.dump

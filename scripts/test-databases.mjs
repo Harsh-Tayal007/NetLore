@@ -26,9 +26,11 @@ try {
   for (const file of suites) {
     if (!all.includes(file) || !/^[a-z]+\.db\.test\.ts$/.test(file)) throw new Error("Unknown database suite.");
     const database = `netlore_test_${file.split(".")[0]}`;
-    await admin.query(`CREATE DATABASE ${database} OWNER netlore_migrator`);
-    await admin.query(`REVOKE CONNECT ON DATABASE ${database} FROM PUBLIC`);
-    await admin.query(`GRANT CONNECT ON DATABASE ${database} TO netlore_runtime, netlore_worker`);
+    for (const name of file === "catalog.db.test.ts" ? [database, database + "_target"] : [database]) {
+      await admin.query(`CREATE DATABASE ${name} OWNER netlore_migrator`);
+      await admin.query(`REVOKE CONNECT ON DATABASE ${name} FROM PUBLIC`);
+      await admin.query(`GRANT CONNECT ON DATABASE ${name} TO netlore_runtime, netlore_worker`);
+    }
     const [TEST_DATABASE_URL, TEST_RUNTIME_DATABASE_URL, TEST_WORKER_DATABASE_URL] = roles.map((role, index) => {
       const target = new URL(adminUrl);
       target.username = role;

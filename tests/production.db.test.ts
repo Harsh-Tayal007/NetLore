@@ -42,8 +42,9 @@ test("a previous schema upgrades once under concurrent migrators and readiness h
   expect(await migrationStatus(ddl)).toMatchObject({ current: false, applied: 40 });
   const applied = await Promise.all([migrate(ddl), migrate(ddl)]);
   expect(applied.flat()).toEqual(["041_production_readiness.sql", "042_staff_editorial_import.sql", "043_trusted_editorial_studio.sql",
-    "044_editorial_publication_eligibility.sql", "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql"]);
-  expect(await migrationStatus(ddl)).toEqual({ current: true, applied: 46, expected: 46 });
+    "044_editorial_publication_eligibility.sql", "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql",
+    "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql"]);
+  expect(await migrationStatus(ddl)).toEqual({ current: true, applied: 48, expected: 48 });
   expect((await runtime.query("SELECT enabled FROM public.feature_flag WHERE key = 'local_registration'")).rows[0])
     .toEqual({ enabled: true });
   expect(await databaseReady(runtime)).toBe(true);
@@ -51,6 +52,9 @@ test("a previous schema upgrades once under concurrent migrators and readiness h
   await ddl.query(`INSERT INTO netlore_jobs.worker_heartbeat(worker_id, started_at, last_seen_at, version)
     VALUES (gen_random_uuid(), now(), now(), '0.0.0-test')`);
   expect(await databaseReady(runtime, true)).toBe(true);
+  await ddl.query("UPDATE netlore_jobs.worker_heartbeat SET terminal_state='stopped'");
+  expect(await databaseReady(runtime, true)).toBe(false);
+  await ddl.query("UPDATE netlore_jobs.worker_heartbeat SET terminal_state=NULL");
   await ddl.query(`UPDATE netlore_jobs.worker_heartbeat SET started_at = now() - interval '10 minutes',
     last_seen_at = now() - interval '5 minutes'`);
   expect(await databaseReady(runtime, true)).toBe(false);

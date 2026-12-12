@@ -1,5 +1,15 @@
 # NetLore work status
 
+## D1–D10 final QA and private staging handoff · December 13, 2026
+
+**Ready for private staging configuration. Target rehearsal, owner QA and public launch approval pending.**
+
+- **D1/D9:** Fixed the Fandom search error's accessible association. Cleaned up test discovery so Vitest and the Node cache test each run under their own runner. Updated stale assertions for accessible search field IDs and the supplied Stepper palette. Lint, strict TypeScript, 228 Vitest cases, the Node cache test, eight disposable PostgreSQL suites (54 cases including native backup/restore), npm advisory check (zero advisories) and one isolated Webpack production build passed. The first runs identified stale assertions and test timeouts. The amended suites passed on rerun.
+- **D2:** The local check found one reporting worker, one prior startup that stopped reporting within a second, and older offline rows. Migration 047 adds terminal state and excludes stopped/failed workers from readiness. The worker holds a direct PostgreSQL session lock. The startup guard reuses a healthy app in `dev:all`; disposable checks verified duplicate worker refusal, shutdown and refusal to take an unrelated port.
+- **D3/D7:** Migration 046 and Trusted publishing remain active locally. Public totals are 113 Resources, 20 Fandoms, 30 Archive entries and zero Creators, Packs or Lost & Found records. There is one Creator draft, zero Pack drafts, five published and zero pending Fandom resource links, and two published Resource alternatives. The [catalog transfer](docs/editorial-catalog-transfer.md) validates a public-only snapshot, plans and applies bounded draft batches, preserves existing target records, and waits for published dependencies. Verified between two disposable databases. No working data or production catalog changed.
+- **D4/D6/D8:** Checked the initial Git history, ignored private/generated paths, README script names and portable configuration. Added private security reporting and issue guidance. Local HTTP checks covered 24 routes including both health endpoints. Docker and Caddy executables were unavailable, so Compose execution remains pending. Preflight rightly failed on local HTTPS/auth, contact, backup directory and migration history (46/48). [Staging options](docs/staging-options.md) · [Commands and environment](docs/production-deployment.md)
+- **D10:** Next gate is private staging configuration and rehearsal. Run the route-specific owner walkthrough, verify clean staff provisioning, TLS and cookies, backup restore and erasure replay, alerts, legal/licensing approval and email before opening registration. Keep the Linux fetch gate off until separately verified. [Owner QA](docs/release-qa.md)
+
 ## Final interaction polish and local baseline · December 12, 2026
 
 **Technically verified. PENDING OWNER QA. Public launch blocked.**

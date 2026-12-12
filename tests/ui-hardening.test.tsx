@@ -17,11 +17,11 @@ function* presentationFiles(directory: string): Generator<string> {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) yield* presentationFiles(path);
-    else if (/\.(?:tsx|css)$/.test(entry.name) && entry.name !== "tokens.css") yield path;
+    else if (/\.(?:tsx|css)$/.test(entry.name) && !["tokens.css", "react-bits-stepper.tsx"].includes(entry.name)) yield path;
   }
 }
 
-test("presentation colors use the shared tokens", () => {
+test("application-owned presentation colors use shared tokens outside the supplied Stepper palette", () => {
   const source = fileURLToPath(new URL("../src/", import.meta.url));
   const directPaint = /(?<![\w-])#(?:[a-f\d]{8}|[a-f\d]{6}|[a-f\d]{4}|[a-f\d]{3})(?![\w-])|\b(?:rgba?|hsla?)\(\s*\d/i;
   const matches: string[] = [];
@@ -66,10 +66,15 @@ test("a shortened host retains its complete accessible label", () => {
 
 test("an invalid directory search references its visible error", () => {
   const markup = renderToStaticMarkup(<PublicSearchForm invalidQuery />);
-  expect(markup).toContain('for="public-search-query"');
+  const labelId = markup.match(/<label for="([^"]+)"/)?.[1];
+  const input = markup.match(/<input\b[^>]*>/)?.[0];
+  const errorId = input?.match(/aria-describedby="([^"]+)"/)?.[1];
+  expect(labelId).toBeTruthy();
+  expect(errorId).toBeTruthy();
+  expect(input).toContain(`id="${labelId}"`);
   expect(markup).toContain('aria-invalid="true"');
-  expect(markup).toContain('aria-describedby="public-query-error"');
-  expect(markup).toContain('id="public-query-error"');
+  expect(markup).toContain(`id="${errorId}"`);
+  expect(markup).toContain("Enter up to 120 characters.");
 });
 
 test("collection previews keep the primary link and render up to three preview links", () => {

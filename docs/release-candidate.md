@@ -1,6 +1,6 @@
 # NetLore 1.0.0-rc.1
 
-**Release candidate ready for owner review. Public launch blocked.** This is the current release decision. [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md) · [Staging and environment](production-deployment.md)
+**Release candidate ready for private staging configuration. Public launch blocked.** [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md) · [Staging and environment](production-deployment.md)
 
 ## Candidate scope
 
@@ -8,7 +8,7 @@
 - Archive, documented trends and ratios, Hall of Fame, Rewind, Graveyard and Lost & Found.
 - Private Library with nested collections and the desktop Folder, Mutuals, Identity Memory, reminders, private search and My Orbit.
 - Published graph and search, opt-in recommendations, PNG and revocable collection sharing, Chromium extension, PWA and browser-local Tools Hub.
-- Node 22.24.0 production baseline, npm 11.6.1, PostgreSQL 16 or newer, reference staging PostgreSQL 17.12, and migrations through `046_bookmark_share_snapshots.sql`. Production requires the HTTPS origin, dedicated database roles, generated auth secret and approved operator configuration described in the deployment guide.
+- Node 22.24.0 production baseline, npm 11.6.1, PostgreSQL 16 or newer, reference staging PostgreSQL 17.12, and migrations through `048_catalog_category_transfer.sql`. Production requires the HTTPS origin, dedicated database roles, generated auth secret and approved operator configuration described in the deployment guide.
 
 Production registration stays closed. Public email delivery and recovery require a production delivery path and a real inbox test. Offline use offers a generic fallback. Network monitoring and inspection remain deferred pending the Linux isolation gate. The standalone Markdown editor and annual recap ideas remain deferred.
 
@@ -16,11 +16,11 @@ Production registration stays closed. Public email delivery and recovery require
 
 | Gate | Result |
 | --- | --- |
-| Repository preparation | Package and lockfile identify the prerelease. The initial local baseline has owner authorization after index review. Release tagging and distribution remain separate. |
+| Repository preparation | Package and lockfile identify the prerelease. Local commits are authorized. GitHub visibility, licensing, release tagging and distribution remain owner gates. |
 | Local technical verification | **PASS.** See the verification record below and the 7A–7F results in [WORK_STATUS.md](../WORK_STATUS.md). |
 | Owner acceptance | **PENDING.** Prior approvals for 4E, 4F and Phase 4.5 and the recorded desktop header, More sheet and Folder behavior remain in evidence. Other manual review stays open. |
 | Staging rehearsal | **PENDING.** Prior isolated PostgreSQL/Webpack HTTP and native restore rehearsal passed. Docker is unavailable on this machine. Compose execution, hosted CI, target credentials and editorial policy rehearsal still need the approved host and source revision. |
-| Production preflight | **FAIL with local settings, December 12, 2026.** Node 22.24.0 and 45/45 migration checks passed. The production HTTPS and authentication configuration, public operator contact, and restricted production backup path still need to be configured. Worker and extension checks remain pending in the target environment. |
+| Production preflight | **FAIL with local settings.** Node 22.24.0 and the worker role URL syntax passed. Local remains on migration 046 of 048. The target HTTPS/authentication configuration, operator contact, restricted backup path, live worker and extension if enabled are still pending. |
 | Operations and legal | **PENDING.** Confirm TLS and proxy integrity, target capacity, external alerts, encrypted off-host restore and retention, legal approval and contact ownership. Test real email delivery before opening registration. |
 | Public launch authorization | **PENDING.** The owner must explicitly approve the release after reviewing these gates. |
 
@@ -37,6 +37,10 @@ The working catalog has one Creator draft and no pending Resource proposals, Sta
 An earlier loopback rehearsal found all 162 records then published in the search catalog and sitemap. Sample records appeared in public lists and sharing metadata and returned PNG share cards. The signed-out home returned recommendations and the public Gintama graph included approved links. The Creator draft was excluded from sitemap and returned 404 for direct public access and sharing. Live Creator and Starter Pack publication still awaits editorial review.
 
 ## Verification and capacity
+
+The December 13 release pass covers the existing navigation and application shell, authorization and data boundaries, worker lifecycle and a draft-only catalog transfer. Source inspection identified missing worker singleton enforcement, no persisted graceful stop, and an unlinked Fandom search error for screen readers. The check harness also mixed Node and Vitest test discovery and expected old static search field IDs. The fixes retain the Glass styles and existing publishing policy. Browser, installed extension and target-environment QA remain open. [Owner walkthrough](release-qa.md) · [Catalog transfer](editorial-catalog-transfer.md) · [Private staging options](staging-options.md)
+
+Final lint, strict TypeScript, 228 Vitest tests and one Node cache guard test passed. Eight disposable PostgreSQL suites passed 54 checks in total, including clean schema upgrades, worker lifecycle and backup/restore with erasure replay. The native build passed one isolated Webpack build under Node 22.24.0. The locked dependency check reported zero npm advisories. Compose execution on the approved host remains open.
 
 | Scope | Current disposition |
 | --- | --- |

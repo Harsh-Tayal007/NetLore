@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { Pool } from "pg";
+import { Pool, type PoolClient } from "pg";
 import { version } from "../package.json";
 import { databaseUrl } from "../src/modules/platform/auth/config";
 import { connectQueue, workerRole } from "./queue";
@@ -34,7 +34,7 @@ async function main() {
   const pool = new Pool({
     connectionString,
     application_name: "netlore-worker",
-    max: workerConcurrency + 1,
+    max: workerConcurrency + 2,
     connectionTimeoutMillis: 5_000,
     statement_timeout: 10_000,
   });
@@ -44,11 +44,21 @@ async function main() {
   process.once("SIGINT", shutdown);
   process.once("SIGTERM", shutdown);
   if (process.connected) process.once("disconnect", shutdown);
+  let lock: PoolClient | undefined;
+  let lockLost = false;
+  const loseLock = () => { lockLost = true; shutdown(); };
+  const worker = randomUUID();
+  let started = false;
   try {
-    const { rows: [identity] } = await pool.query<{ allowed: boolean }>(`
+    lock = await pool.connect();
+    lock.on("error", loseLock);
+    lock.on("end", loseLock);
+    const { rows: [identity] } = await lock.query<{ allowed: boolean; lifecycle: boolean }>(`
       SELECT current_user = $1 AND session_user = $1 AND NOT r.rolsuper AND NOT r.rolcreaterole
         AND NOT r.rolcreatedb AND NOT r.rolreplication AND NOT r.rolbypassrls
-        AND NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid) AS allowed
+        AND NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid) AS allowed,
+        CASE WHEN to_regprocedure('netlore_jobs.end_worker(uuid,boolean)') IS NULL THEN false
+          ELSE has_function_privilege('netlore_jobs.end_worker(uuid,boolean)', 'EXECUTE') END AS lifecycle
       FROM pg_catalog.pg_roles r WHERE r.rolname = current_user
     `, [workerRole]);
     if (!identity?.allowed) {
@@ -56,20 +66,50 @@ async function main() {
       process.exitCode = 1;
       return;
     }
-    const worker = randomUUID();
+    if (!identity.lifecycle) {
+      report("error", "worker.lifecycle_unavailable");
+      process.exitCode = 1;
+      return;
+    }
+    const { rows: [lease] } = await lock.query<{ acquired: boolean }>(
+      "SELECT pg_try_advisory_lock(1432678297, 243947) AS acquired",
+    );
+    if (!lease.acquired) {
+      report("info", "worker.already_running");
+      if (process.connected) process.send?.({ type: "worker.already_running" });
+      return;
+    }
     const queue = connectQueue(pool, worker, version);
     const token = process.env.NETLORE_FETCH_TOKEN ?? "";
     const monitor = process.platform === "linux" && process.env.NETLORE_FETCH_EGRESS_VERIFIED === "1" && /^[a-f0-9]{64}$/.test(token)
       ? connectMonitor(pool, worker, token, process.env.NETLORE_NETWORK_TOOLS_ENABLED === "1") : undefined;
     if (stop.signal.aborted) return;
     await queue.heartbeat();
+    started = true;
     report("info", "worker.started");
     await runWorker(queue, stop.signal, (event) => report("error", event), monitor);
-    report("info", "worker.stopped");
+    if (lockLost) {
+      report("error", "worker.instance_lock_lost");
+      process.exitCode = 1;
+    }
   } catch (error) {
     report("error", `worker.${databaseFailure(error)}`);
     process.exitCode = 1;
   } finally {
+    if (started) {
+      try {
+        await pool.query("SELECT netlore_jobs.end_worker($1,$2)", [worker, Boolean(process.exitCode)]);
+        if (!process.exitCode) report("info", "worker.stopped");
+      } catch {
+        report("error", "worker.shutdown_state_unavailable");
+        process.exitCode = 1;
+      }
+    }
+    if (lock) {
+      lock.off("error", loseLock);
+      lock.off("end", loseLock);
+      lock.release(true);
+    }
     process.off("SIGINT", shutdown);
     process.off("SIGTERM", shutdown);
     process.off("disconnect", shutdown);

@@ -13,7 +13,7 @@ BEGIN
 END;
 $$;
 GRANT USAGE ON SCHEMA netlore_jobs TO netlore_worker;
-GRANT EXECUTE ON FUNCTION netlore_jobs.record_heartbeat(uuid, text), netlore_jobs.schedule_due(),
+GRANT EXECUTE ON FUNCTION netlore_jobs.record_heartbeat(uuid, text), netlore_jobs.end_worker(uuid, boolean), netlore_jobs.schedule_due(),
     netlore_jobs.claim(uuid), netlore_jobs.run_claim(uuid, uuid, uuid), netlore_jobs.fail_claim(uuid, uuid, uuid),
     netlore_jobs.set_monitor_ready(uuid, boolean), netlore_jobs.schedule_monitor(uuid), netlore_jobs.claim_monitor(uuid),
     netlore_jobs.finish_monitor(uuid, uuid, uuid, integer, integer, text),

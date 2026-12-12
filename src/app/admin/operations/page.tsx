@@ -30,6 +30,8 @@ const workerStatus = {
   recent: { status: "available", label: "Reporting" },
   stale: { status: "review", label: "Heartbeat stale" },
   offline: { status: "unavailable", label: "Offline" },
+  stopped: { status: "unknown", label: "Stopped cleanly" },
+  failed: { status: "unavailable", label: "Worker failed" },
 } as const;
 const jobStatus = {
   queued: { status: "unknown", label: "Queued" },
@@ -56,7 +58,7 @@ export default async function Operations({ searchParams }: { searchParams: Promi
     inspectionsConfigured ? networkToolsReady(pool).catch(() => null) : false,
     searchParams,
   ]);
-  const worker = snapshot?.workers[0];
+  const worker = snapshot?.workers.find(({ state }) => state === "recent") ?? snapshot?.workers[0];
   const recentMaintenance = snapshot?.recentJobs.find((job) => job.kind === "recover_expired_leases");
   const queueMetrics = snapshot ? [
     { label: "Queued", count: snapshot.queue.queued }, { label: "Running", count: snapshot.queue.running },

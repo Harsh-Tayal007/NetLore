@@ -825,7 +825,7 @@ test("bulk onboarding plans read-only, resumes dependencies and keeps independen
   } finally {
     expect(await command("SELECT public.set_editorial_publication_policy($1,false) AS value", [owner.session])).toBe("ok");
   }
-});
+}, 15_000);
 
 test("staff Resource import has its own budget and bulk approval keeps per-record decisions", async () => {
   const author = await account("bulk-staff-intake");

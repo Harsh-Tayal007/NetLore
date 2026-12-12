@@ -10,7 +10,7 @@ export type OperationsSnapshot = {
   lastCheckAt: string | null;
   lastSuccessAt: string | null;
   lastDelivery: { at: string; created: number } | null;
-  workers: { id: string; lastSeenAt: string; version: string; state: "recent" | "stale" | "offline" }[];
+  workers: { id: string; lastSeenAt: string; version: string; state: "recent" | "stale" | "offline" | "stopped" | "failed" }[];
   deadJobs: { id: string; kind: JobKind; attempts: number; maxAttempts: number; errorCode: "lease_expired" | "handler_failed"; finishedAt: string }[];
   recentJobs: { id: string; kind: JobKind; state: "queued" | "running" | "expired" | "done" | "dead"; queuedAt: string; runAt: string }[];
 };

@@ -35,7 +35,12 @@ Private Library and Mutuals data use owner-scoped policies. Public discovery rea
 
 Install Node.js 22.14+ on 22.x, npm 11.6.1 and PostgreSQL 16+. The production security baseline is Node 22.24+ on 22.x.
 
+For a fresh checkout, set `$source` to an approved private repository URL or the path of a local Git repository.
+
 ```powershell
+$source = Read-Host 'Approved Git source URL or local repository path'
+git clone -- "$source" netlore-checkout
+Set-Location netlore-checkout
 npm ci
 npm run setup:local
 ```
@@ -67,8 +72,10 @@ npm run owner:bootstrap -- 'your_profile_handle'
 | Safe cache preview | `npm run clean:cache` and the [cleanup guide](docs/local-storage.md) |
 | Worker and monitoring | [Background worker](docs/background-worker.md) and [network isolation](docs/fetch-isolation.md) |
 | Chromium extension | [Unpacked extension setup](docs/browser-extension.md) |
-| Editorial data | [Content import](docs/content-import.md) and [Content Studio guide](docs/content/initial/README.md) |
-| Production build and preflight | `npm run build:production`, `npm run production:check`, and [deployment](docs/production-deployment.md) |
+| Editorial data | [Content Studio](docs/content/initial/README.md) and [public catalog transfer](docs/editorial-catalog-transfer.md) |
+| Production build and preflight | `npm run build:production`, `npm run production:check`, and [private staging setup](docs/production-deployment.md) |
+
+The [staging comparison](docs/staging-options.md) covers the existing Compose stack, Railway and Vercel with Neon. Keep repositories and staging private pending licensing and release approval.
 
 ## Project layout
 

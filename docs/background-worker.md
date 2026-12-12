@@ -34,7 +34,7 @@ SELECT kind, state, attempts, last_error_code FROM netlore_jobs.job ORDER BY run
 ```
 
 - Expect a recent heartbeat and a completed `recover_expired_leases` job. The heartbeat advances every 30 seconds while connected. A heartbeat records process activity independently of job success.
-- After stopping the process, its last-seen time stops advancing. It becomes stale after 90 seconds and offline after 180 seconds.
+- Migration 047 makes a clean stop or recorded fatal exit visible immediately. If a process loses database access before reporting its exit, its last heartbeat becomes stale after 90 seconds and offline after 180 seconds. A database session lock allows only one updated worker per database. Use a direct connection. Refresh grants after migration 047 and stop any older worker before starting the updated binary.
 - The isolated regression command is `npm run test:worker-db`. Use a fresh loopback test database and set `TEST_WORKER_DATABASE_URL` to its worker login in addition to the two existing test URLs. It tests recovery and fencing without terminating your local worker.
 
 Schedulers coalesce missed ticks under row locks. Claims lease jobs for 60 seconds, and two jobs can run concurrently per worker process. The sweep handles up to 50 expired leases per execution. Failed attempts use bounded exponential backoff with jitter. Exhausted attempts remain inspectable as dead jobs. This checkpoint retains queue history for inspection.

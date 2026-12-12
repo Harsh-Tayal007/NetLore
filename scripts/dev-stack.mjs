@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import console from "node:console";
 import { statSync } from "node:fs";
+import { createServer } from "node:net";
 import process from "node:process";
 import { clearTimeout, setTimeout } from "node:timers";
 import { URL, fileURLToPath } from "node:url";
@@ -11,17 +12,29 @@ const script = fileURLToPath(import.meta.url);
 const next = new URL("../node_modules/next/dist/bin/next", import.meta.url);
 const mode = process.argv[2];
 
-async function status(appPort) {
+async function appLive(appPort) {
   try {
     const response = await globalThis.fetch(`http://127.0.0.1:${appPort}/api/health/live`, {
       signal: globalThis.AbortSignal.timeout(4_000), redirect: "error",
     });
-    const payload = await response.json();
-    console.log(response.ok && payload.status === "ok" ? `Next.js liveness ready on port ${appPort}.`
-      : `NetLore liveness check did not pass on port ${appPort} (HTTP ${response.status}).`);
-  } catch {
-    console.log(`NetLore liveness could not be verified on port ${appPort}.`);
-  }
+    return response.ok && response.headers.get("cache-control") === "no-store" && (await response.json()).status === "ok";
+  } catch { return false; }
+}
+
+async function requireFreePort(port) {
+  await new Promise((resolve, reject) => {
+    const socket = createServer();
+    socket.once("error", reject);
+    socket.listen(port, "127.0.0.1", () => socket.close(resolve));
+  }).catch((error) => {
+    if (error.code === "EADDRINUSE") throw new Error(`Port ${port} is in use and NetLore liveness could not be verified.`);
+    throw error;
+  });
+}
+
+async function status(appPort) {
+  console.log(await appLive(appPort) ? `Next.js liveness ready on port ${appPort}.`
+    : `NetLore liveness could not be verified on port ${appPort}.`);
 
   try { localSettings({ worker: true }); }
   catch (error) { console.log(`Worker startup configuration unavailable. ${error.message}`); }
@@ -31,7 +44,7 @@ async function status(appPort) {
     pool = new Pool({ connectionString: migrationUrl, max: 1, connectionTimeoutMillis: 3_000,
       statement_timeout: 3_000, options: "-c default_transaction_read_only=on" });
     const { rows: [row] } = await pool.query(
-      "SELECT heartbeat_state, last_seen_at FROM netlore_jobs.worker_activity ORDER BY last_seen_at DESC LIMIT 1",
+      "SELECT heartbeat_state, last_seen_at FROM netlore_jobs.worker_activity ORDER BY (heartbeat_state = 'recent') DESC, last_seen_at DESC LIMIT 1",
     );
     console.log(row ? `Worker heartbeat: ${row.heartbeat_state} (last seen ${row.last_seen_at.toISOString()}).`
       : "Worker heartbeat: offline (none recorded).");
@@ -72,13 +85,17 @@ async function supervise(commands) {
     await Promise.all(commands.map(({ label, args, env }) => new Promise((resolve) => {
       const child = spawn(process.execPath, args, { stdio: ["inherit", "inherit", "inherit", "ipc"], env, windowsHide: true });
       children.set(label, child);
+      let alreadyRunning = false;
+      if (label === "Worker") child.on("message", (message) => {
+        alreadyRunning ||= message?.type === "worker.already_running";
+      });
       child.on("error", () => {
         console.error(`${label} could not start or communicate with the supervisor.`);
         stop(1);
       });
       child.once("close", (exitCode) => {
         children.delete(label);
-        if (!stopped) {
+        if (!stopped && !(alreadyRunning && exitCode === 0)) {
           console.error(`${label} exited (status ${exitCode ?? "signal"}).`);
           stop(exitCode || 1);
         }
@@ -107,8 +124,13 @@ async function main() {
   if (!["app", "worker", "all"].includes(mode)) throw new Error("Choose app, worker, all, or status.");
   const commands = [];
   if (mode !== "worker") {
-    statSync(next);
-    commands.push({ label: "Next.js", args: [script, "next-child", String(appPort)] });
+    if (mode === "all" && await appLive(appPort)) {
+      console.log(`Reusing the existing app on port ${appPort}.`);
+    } else {
+      await requireFreePort(appPort);
+      statSync(next);
+      commands.push({ label: "Next.js", args: [script, "next-child", String(appPort)] });
+    }
   }
   if (workerUrl) {
     commands.push({ label: "Worker", args: ["--env-file-if-exists=.env.worker.local", "--import", "tsx", "worker/main.ts"],

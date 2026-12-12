@@ -78,7 +78,7 @@ beforeAll(async () => {
   const publicBefore = await readPublicResource(db, "mdn-web-docs");
   const historyBefore = await ddl.query("SELECT id,action FROM public.audit_event ORDER BY id").then(({ rows }) => rows);
   expect(await migrate(ddl)).toEqual(["043_trusted_editorial_studio.sql", "044_editorial_publication_eligibility.sql",
-    "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql"]);
+    "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql"]);
   expect(await readPublicResource(db, "mdn-web-docs")).toEqual(publicBefore);
   expect(await ddl.query("SELECT id,action FROM public.audit_event ORDER BY id").then(({ rows }) => rows)).toEqual(historyBefore);
   expect(await reviewDetail(runtime, editor.session, earlier.id)).toMatchObject({ canPublish: true, publicationStatus: "ok", payload: oldPayload });

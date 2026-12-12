@@ -214,12 +214,13 @@ test("the worker loop schedules and finishes real maintenance and drains on shut
 });
 
 test("the configured worker entry starts, records a heartbeat, and exits on supervisor disconnect", async () => {
-  const child = fork("worker/main.ts", {
+  const spawnWorker = () => fork("worker/main.ts", {
     execArgv: ["--import", "tsx"],
     env: { ...process.env, WORKER_DATABASE_URL: process.env.TEST_WORKER_DATABASE_URL,
       NETLORE_FETCH_EGRESS_VERIFIED: "0", NETLORE_NETWORK_TOOLS_ENABLED: "0" },
     silent: true,
   });
+  const child = spawnWorker();
   const exit = once(child, "exit", { signal: AbortSignal.timeout(8_000) });
   const events: string[] = [];
   child.stdout?.setEncoding("utf8").on("data", (output: string) => events.push(output));
@@ -232,12 +233,21 @@ test("the configured worker entry starts, records a heartbeat, and exits on supe
     expect(started).toBe(true);
     const { rows: [row] } = await ddl.query("SELECT heartbeat_state FROM netlore_jobs.worker_activity");
     expect(row.heartbeat_state).toBe("recent");
+    const duplicate = spawnWorker();
+    const [[message], [code]] = await Promise.all([
+      once(duplicate, "message", { signal: AbortSignal.timeout(4_000) }),
+      once(duplicate, "exit", { signal: AbortSignal.timeout(4_000) }),
+    ]);
+    expect(message).toEqual({ type: "worker.already_running" });
+    expect(code).toBe(0);
+    expect((await ddl.query("SELECT worker_id FROM netlore_jobs.worker_activity")).rowCount).toBe(1);
   } finally {
     if (child.connected) child.disconnect();
     try { expect(await exit).toEqual([0, null]); }
     finally { if (child.exitCode === null && !child.signalCode) child.kill(); }
   }
   expect(events.join("")).toContain('"event":"worker.stopped"');
+  expect((await ddl.query("SELECT heartbeat_state FROM netlore_jobs.worker_activity")).rows).toEqual([{ heartbeat_state: "stopped" }]);
 }, 10_000);
 
 async function monitoredResource(label: string, state = "published", approved = true) {

@@ -1,9 +1,9 @@
 import { Pool } from "pg";
 import { databaseUrl, migrationRole, runtimeRole } from "../../src/modules/platform/auth/config";
 
-export async function emptyTestDatabase() {
-  const ddlUrl = databaseUrl(process.env.TEST_DATABASE_URL, migrationRole);
-  const runtimeUrl = databaseUrl(process.env.TEST_RUNTIME_DATABASE_URL, runtimeRole);
+export async function emptyTestDatabase(ddlValue = process.env.TEST_DATABASE_URL, runtimeValue = process.env.TEST_RUNTIME_DATABASE_URL) {
+  const ddlUrl = databaseUrl(ddlValue, migrationRole);
+  const runtimeUrl = databaseUrl(runtimeValue, runtimeRole);
   const first = new URL(ddlUrl);
   const second = new URL(runtimeUrl);
   if (first.host !== second.host || first.pathname !== second.pathname || first.search || second.search ||

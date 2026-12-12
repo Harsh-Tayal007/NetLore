@@ -39,9 +39,13 @@ services:
       context: ..
       target: operations
     env_file: ${NETLORE_WORKER_ENV:?Set the worker environment file}
+    environment:
+      NETLORE_FETCH_EGRESS_VERIFIED: "0"
+      NETLORE_NETWORK_TOOLS_ENABLED: "0"
     networks: [data]
     init: true
     restart: unless-stopped
+    stop_grace_period: 30s
     security_opt: [no-new-privileges:true]
     depends_on:
       db:

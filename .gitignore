@@ -3,6 +3,8 @@ node_modules/
 .next-production/
 # Generated builds, disposable clusters, portable tools, and local editorial receipts.
 out/
+editorial-catalog*.json
+catalog-import-receipt*.json
 coverage/
 .cache/
 .turbo/
