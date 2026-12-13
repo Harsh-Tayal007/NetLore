@@ -1,6 +1,6 @@
 # NetLore 1.0.0-rc.1
 
-**Release candidate ready for private staging configuration. Public launch blocked.** [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md) · [Staging and environment](production-deployment.md)
+**Ready for an owner-authorized GitHub push and private staging configuration. Public launch blocked.** [GitHub and staging handoff](github-handoff.md) · [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
 
 ## Candidate scope
 
@@ -20,19 +20,21 @@ Production registration stays closed. Public email delivery and recovery require
 | Local technical verification | **PASS.** See the verification record below and the 7A–7F results in [WORK_STATUS.md](../WORK_STATUS.md). |
 | Owner acceptance | **PENDING.** Prior approvals for 4E, 4F and Phase 4.5 and the recorded desktop header, More sheet and Folder behavior remain in evidence. Other manual review stays open. |
 | Staging rehearsal | **PENDING.** Prior isolated PostgreSQL/Webpack HTTP and native restore rehearsal passed. Docker is unavailable on this machine. Compose execution, hosted CI, target credentials and editorial policy rehearsal still need the approved host and source revision. |
-| Production preflight | **FAIL with local settings.** Node 22.24.0 and the worker role URL syntax passed. Local remains on migration 046 of 048. The target HTTPS/authentication configuration, operator contact, restricted backup path, live worker and extension if enabled are still pending. |
+| Production preflight | The working database now has 48 matching migration checksums and the worker login can record lifecycle state. Target HTTPS/authentication, operator contact, backup storage, live worker and extension if enabled still need staging verification. |
 | Operations and legal | **PENDING.** Confirm TLS and proxy integrity, target capacity, external alerts, encrypted off-host restore and retention, legal approval and contact ownership. Test real email delivery before opening registration. |
 | Public launch authorization | **PENDING.** The owner must explicitly approve the release after reviewing these gates. |
 
 ## Public content
 
-Read-only counts from the working local database on December 12, 2026. Migration 046 is recorded and Trusted publishing is active.
+Read-only counts from the working local database on December 13, 2026. Migration 048 is recorded and Trusted publishing is active.
 
 | Resources | Fandoms | Creators | Starter Packs | Archive entries | Lost & Found |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 113 | 20 | 0 | 0 | 30 | 0 |
 
 The working catalog has one Creator draft and no pending Resource proposals, Starter Pack drafts or proposed Fandom links. Read-only manifest comparison found 20 missing Fandom links with public endpoints and one blocked link, 11 missing alternatives with public endpoints and one blocked alternative, 50 Creator candidates whose referenced records are published (including the existing draft), and 12 packs whose listed items are published. The other three packs still need the Gintama, One Piece and Debian Creator records. MyAnimeList is now published. MDN still needs an editorial revision for the DevDocs alternative. The live plan in **Content Studio → Dependencies** applies the current validation and policy to these candidates. Use its authenticated workflow for draft imports and review. [Initial editorial guide](content/initial/README.md)
+
+The current manifest has a Foundation import receipt and no Dependency receipt. The earlier Dependency receipt predates the current manifest. Start with **Process all eligible dependencies**, then review the resulting drafts and links before repeating for the three unlocked packs. [Current owner sequence](content/initial/README.md#complete-the-current-local-intake)
 
 An earlier loopback rehearsal found all 162 records then published in the search catalog and sitemap. Sample records appeared in public lists and sharing metadata and returned PNG share cards. The signed-out home returned recommendations and the public Gintama graph included approved links. The Creator draft was excluded from sitemap and returned 404 for direct public access and sharing. Live Creator and Starter Pack publication still awaits editorial review.
 
@@ -45,7 +47,7 @@ Final lint, strict TypeScript, 228 Vitest tests and one Node cache guard test pa
 | Scope | Current disposition |
 | --- | --- |
 | Phases 0–2 | Identity, private Library and public editorial workflows are present. Hosted email and recovery, legal sign-off and the production authorization checks are open. |
-| Phase 3 | The local worker login and queue grants work. The last heartbeat was December 5 and there was no worker process during the December 12 check. Start it with `dev:worker` or `dev:all`. Outbound fetch, public network checks and external uptime monitoring retain their separate configuration and verification gates. |
+| Phase 3 | The local worker login and queue grants work. Two processes were reporting at acceptance, including a worker started before the upgrade. One database session held the worker lock. Stop the pre-upgrade worker from its original terminal. Outbound fetch, public network checks and external uptime monitoring retain their separate configuration and verification gates. |
 | Phases 4–5 and Content Studio | Archive, Fandoms, Creators, Packs, Mutuals and publication tooling are present. The remaining editorial dependencies are listed above. Owner interaction QA remains open. |
 | Phase 6 | Publishing and revocation for explicit collection snapshots use schema 046. Owner walkthroughs for sharing, Chromium permissions and production origin, PWA installation/offline/privacy, and the public graph remain open. Markdown editing and optional annual recap ideas remain deferred. |
 | Phase 7 | Staging, target infrastructure, tested recovery and alerts, legal approval, owner QA and release authorization remain launch blockers. |

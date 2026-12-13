@@ -25,7 +25,7 @@
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit --project tsconfig.build.json",
-    "test": "vitest run tests --exclude **/*.db.test.ts --maxWorkers=4 && node --test scripts/clean-cache.test.mjs",
+    "test": "vitest run tests --exclude \"**/*.db.test.ts\" --maxWorkers=4 && node --test scripts/clean-cache.test.mjs",
     "fetch:build": "tsc --project fetch-service/tsconfig.json",
     "test:fetch": "vitest run tests/fetch-service.test.ts",
     "worker:grant": "node --env-file-if-exists=.env.migrate.local --import tsx scripts/grant-worker.ts",

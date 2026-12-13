@@ -92,8 +92,11 @@ After a source check, review the specific claim before publishing. Three candida
 4. Return to fandom resource associations and directory alternatives after the referenced targets publish. Use the existing association and revision review queues.
 5. Create the ordered **Starter Packs** after their dependencies publish. Use the supported local banner presets and confirm publication when ready. Continue in small batches, leaving unverified resources and Archive leads outside the publication queue.
 
-### Remaining named dependencies
+### Complete the current local intake
 
-- Prepare **MyAnimeList** using **Process all eligible dependencies**. After its separate publication, rerun the action to prepare **AniList → MyAnimeList** and **MyAnimeList → Anime-Planet** for review.
-- Open `/admin/resources/mdn-web-docs` and choose **Propose an edit**. On **Alternatives and submit**, keep `web-dev` and add `devdocs` with the reason “Consult a consolidated browser and developer reference.” The working revision was checked with that addition as its only change.
-- Rerun the Starter Packs import after the corresponding Creators publish. **Gintama guide** needs `franchise-gintama`, **One Piece guide** needs `franchise-one-piece`, and **Open-source start** needs `project-debian`.
+The December 13 working database has MyAnimeList published and a draft for **MDN Web Docs** in the Creator module. Its staff import records show a foundation run for the current manifest and a dependency run for the older manifest. The saved plan predates the current catalog.
+
+1. Open `/admin/content?view=dependencies` as Owner or Admin. Choose **Process all eligible dependencies → Confirm draft import**. Use the live preview for the exact selection. The working catalog has public endpoints for 49 missing Creators, 12 Starter Packs, 20 Fandom links and 10 Resource-alternative revisions suitable for the automated base check. The importer applies its normal taxonomy, duplicate and review-history checks.
+2. Choose **Review imported drafts**. Review and publish the eligible Creators and Starter Packs, including the existing MDN Creator draft, in selections of up to 25. Select **Resource alternatives** to review revisions and enter the required review reason. Open proposed Fandom associations in their Fandom editors for approval. Trusted publishing keeps the normal confirmation and audit rules.
+3. Rerun the dependency action after publishing the corresponding Creators. **Gintama guide**, **One Piece guide** and **Open-source start** need `franchise-gintama`, `franchise-one-piece` and `project-debian`, respectively.
+4. Open `/discover/submit?resource=mdn-web-docs`. Keep `web-dev` and add `devdocs` with the reason “Consult a consolidated browser and developer reference.” Submit the revision for review. Leave the Renegade Immortal association and Jisho → Wiktionary blocked until their source records are eligible and published.

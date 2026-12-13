@@ -44,10 +44,13 @@ async function status(appPort) {
     pool = new Pool({ connectionString: migrationUrl, max: 1, connectionTimeoutMillis: 3_000,
       statement_timeout: 3_000, options: "-c default_transaction_read_only=on" });
     const { rows: [row] } = await pool.query(
-      "SELECT heartbeat_state, last_seen_at FROM netlore_jobs.worker_activity ORDER BY (heartbeat_state = 'recent') DESC, last_seen_at DESC LIMIT 1",
+      `SELECT heartbeat_state, last_seen_at,
+        (count(*) FILTER (WHERE heartbeat_state = 'recent') OVER ())::int AS recent
+        FROM netlore_jobs.worker_activity ORDER BY (heartbeat_state = 'recent') DESC, last_seen_at DESC LIMIT 1`,
     );
     console.log(row ? `Worker heartbeat: ${row.heartbeat_state} (last seen ${row.last_seen_at.toISOString()}).`
       : "Worker heartbeat: offline (none recorded).");
+    if (row?.recent > 1) console.warn(`${row.recent} workers reported recently. Check for a worker left running from before the upgrade.`);
   } catch {
     console.log("Worker heartbeat unavailable. Check the local migration connection and worker queue schema.");
   } finally { await pool?.end(); }

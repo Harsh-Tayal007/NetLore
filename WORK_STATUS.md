@@ -1,5 +1,15 @@
 # NetLore work status
 
+## S1–S2 local acceptance and GitHub handoff · December 13, 2026
+
+**Ready for an owner-authorized GitHub push and private staging. Owner visual QA, hosted CI and target rehearsal pending.**
+
+- **Database and worker:** All 48 applied migration checksums match. The dedicated worker role can record heartbeats and clean stops. Two local processes were reporting, including one started before the upgrade, while exactly one held the database lock. Operations and `dev:status` now warn on multiple recent reports. Stop the older process in its original terminal. The disposable rehearsal reused the healthy app, rejected a duplicate worker before it reported, and verified clean stop and stale/offline states.
+- **Content:** 113 published Resources, 20 Fandoms, 30 Archive entries, zero Creators or Starter Packs. One MDN Creator draft exists. There are five approved and zero pending Fandom resource links, and two approved Resource alternatives. No Dependency receipt exists for the current manifest. The older receipt and saved plan predate current publications. Next action is **Content Studio → Dependencies → Process all eligible dependencies**, then explicitly review and publish eligible drafts and approve proposed links. [Owner sequence](docs/content/initial/README.md#complete-the-current-local-intake)
+- **Verification:** Lint, strict TypeScript, 16 focused Vitest and 29 disposable PostgreSQL tests passed. Unit discovery excluded all database suites. One isolated Webpack build passed. GitHub and Compose YAML were checked locally. No working migration, publication, remote push or deployment ran.
+- **Handoff:** CI uses one least-privilege job for main pushes and pull requests targeting main. Superseded same-ref runs are cancelled. The staged and historical audit covers private data, credentials and generated files. [Private GitHub and staging checklist](docs/github-handoff.md)
+- **Remaining gates:** Confirm hover, Dock, Folder, Stepper and share revocation on owner devices. Rehearse private staging with clean roles, real TLS, transactional email, backup recovery, external alerts and rollback. Keep isolated fetch gated.
+
 ## D1–D10 final QA and private staging handoff · December 13, 2026
 
 **Ready for private staging configuration. Target rehearsal, owner QA and public launch approval pending.**

@@ -94,12 +94,4 @@ Owner browser and accessibility review, approved staging, operations and legal s
 
 NetLore's project license awaits the owner's decision. Third-party notices and supplied artwork provenance are documented separately. Keep repositories containing these source files private until publication and licensing are approved. [Third-party components](docs/THIRD_PARTY_COMPONENTS.md) · [Branding](docs/branding.md)
 
-After creating the approved private GitHub repository, connect the existing local history:
-
-```powershell
-git remote -v
-git remote add origin 'https://github.com/<owner>/<private-repository>.git'
-git push -u origin main
-```
-
-If `origin` already exists, verify its URL before pushing.
+See the [private GitHub and staging handoff](docs/github-handoff.md) for the first push, hosted checks and staging prerequisites.

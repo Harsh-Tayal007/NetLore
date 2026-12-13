@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { fork } from "node:child_process";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 import { Pool } from "pg";
 import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
@@ -213,7 +214,7 @@ test("the worker loop schedules and finishes real maintenance and drains on shut
   }
 });
 
-test("the configured worker entry starts, records a heartbeat, and exits on supervisor disconnect", async () => {
+test("dev:all reuses a healthy app and a locked worker, which records a clean stop", async () => {
   const spawnWorker = () => fork("worker/main.ts", {
     execArgv: ["--import", "tsx"],
     env: { ...process.env, WORKER_DATABASE_URL: process.env.TEST_WORKER_DATABASE_URL,
@@ -224,6 +225,12 @@ test("the configured worker entry starts, records a heartbeat, and exits on supe
   const exit = once(child, "exit", { signal: AbortSignal.timeout(8_000) });
   const events: string[] = [];
   child.stdout?.setEncoding("utf8").on("data", (output: string) => events.push(output));
+  let healthChecks = 0;
+  const server = createServer((request, response) => {
+    if (request.url === "/api/health/live") healthChecks++;
+    response.writeHead(200, { "Cache-Control": "no-store", "Content-Type": "application/json" });
+    response.end('{"status":"ok"}');
+  });
   let started = false;
   try {
     for (let attempt = 0; attempt < 80 && !started; attempt++) {
@@ -233,15 +240,29 @@ test("the configured worker entry starts, records a heartbeat, and exits on supe
     expect(started).toBe(true);
     const { rows: [row] } = await ddl.query("SELECT heartbeat_state FROM netlore_jobs.worker_activity");
     expect(row.heartbeat_state).toBe("recent");
-    const duplicate = spawnWorker();
-    const [[message], [code]] = await Promise.all([
-      once(duplicate, "message", { signal: AbortSignal.timeout(4_000) }),
-      once(duplicate, "exit", { signal: AbortSignal.timeout(4_000) }),
-    ]);
-    expect(message).toEqual({ type: "worker.already_running" });
-    expect(code).toBe(0);
+    server.listen(0, "127.0.0.1");
+    await once(server, "listening");
+    const address = server.address();
+    if (!address || typeof address === "string") throw new Error("Expected a loopback health server.");
+    const origin = "http://127.0.0.1:" + address.port;
+    const supervisor = fork("scripts/dev-stack.mjs", ["all"], {
+      execArgv: [], silent: true,
+      env: { ...process.env, NODE_ENV: "development", DATABASE_URL: process.env.TEST_RUNTIME_DATABASE_URL,
+        WORKER_DATABASE_URL: process.env.TEST_WORKER_DATABASE_URL, APP_ORIGIN: origin, BETTER_AUTH_URL: origin,
+        BETTER_AUTH_SECRET: "disposable-worker-supervisor-fixture", NETLORE_FETCH_EGRESS_VERIFIED: "0",
+        NETLORE_NETWORK_TOOLS_ENABLED: "0" },
+    });
+    const reuse: string[] = [];
+    supervisor.stdout?.setEncoding("utf8").on("data", (output: string) => reuse.push(output));
+    try {
+      expect(await once(supervisor, "close", { signal: AbortSignal.timeout(5_000) })).toEqual([0, null]);
+    } finally { if (supervisor.exitCode === null && !supervisor.signalCode) supervisor.kill(); }
+    expect(reuse.join("")).toContain("Reusing the existing app");
+    expect(reuse.join("")).toContain('"event":"worker.already_running"');
+    expect(healthChecks).toBe(1);
     expect((await ddl.query("SELECT worker_id FROM netlore_jobs.worker_activity")).rowCount).toBe(1);
   } finally {
+    server.close();
     if (child.connected) child.disconnect();
     try { expect(await exit).toEqual([0, null]); }
     finally { if (child.exitCode === null && !child.signalCode) child.kill(); }

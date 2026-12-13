@@ -58,7 +58,8 @@ export default async function Operations({ searchParams }: { searchParams: Promi
     inspectionsConfigured ? networkToolsReady(pool).catch(() => null) : false,
     searchParams,
   ]);
-  const worker = snapshot?.workers.find(({ state }) => state === "recent") ?? snapshot?.workers[0];
+  const reporting = snapshot?.workers.filter(({ state }) => state === "recent") ?? [];
+  const worker = reporting[0] ?? snapshot?.workers[0];
   const recentMaintenance = snapshot?.recentJobs.find((job) => job.kind === "recover_expired_leases");
   const queueMetrics = snapshot ? [
     { label: "Queued", count: snapshot.queue.queued }, { label: "Running", count: snapshot.queue.running },
@@ -74,8 +75,10 @@ export default async function Operations({ searchParams }: { searchParams: Promi
       <SectionHeader title="Service health" />
       <dl className="divide-y divide-rule">
         <ServiceHealthRow name="Database" status={dbReady ? "available" : "unavailable"} label={dbReady ? "Ready" : "Unavailable"} />
-        <ServiceHealthRow name="Worker heartbeat" {...(worker ? workerStatus[worker.state]
-          : { status: "unknown", label: snapshot ? "No heartbeat recorded" : "Unavailable" })} />
+        <ServiceHealthRow name="Worker heartbeat" {...(reporting.length > 1
+          ? { status: "review", label: `${reporting.length} workers reported recently` }
+          : worker ? workerStatus[worker.state]
+            : { status: "unknown", label: snapshot ? "No heartbeat recorded" : "Unavailable" })} />
         <ServiceHealthRow name="Isolated fetch" status={snapshot?.fetchReady ? "available" : "unknown"}
           label={snapshot ? snapshot.fetchReady ? "Ready" : "No verified worker" : "Unavailable"} />
         <ServiceHealthRow name="Network tools" status={inspectionsReady ? "available" : "unknown"}
@@ -83,6 +86,7 @@ export default async function Operations({ searchParams }: { searchParams: Promi
             : inspectionsReady ? "Ready" : "Awaiting verified inspection worker"} />
         <ServiceHealthRow name="External uptime monitor" status="unknown" label="Unconfigured" />
       </dl>
+      {reporting.length > 1 && <p className="text-meta text-ink-muted">Check for a worker left running from before the upgrade.</p>}
     </Card>
     {!snapshot ? <EmptyState message="Operational data is temporarily unavailable." /> : <>
       <Card as="section" className="space-y-3" aria-labelledby="operations-queue">
