@@ -43,8 +43,8 @@ test("a previous schema upgrades once under concurrent migrators and readiness h
   const applied = await Promise.all([migrate(ddl), migrate(ddl)]);
   expect(applied.flat()).toEqual(["041_production_readiness.sql", "042_staff_editorial_import.sql", "043_trusted_editorial_studio.sql",
     "044_editorial_publication_eligibility.sql", "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql",
-    "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql"]);
-  expect(await migrationStatus(ddl)).toEqual({ current: true, applied: 48, expected: 48 });
+    "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql", "049_reject_unchanged_resource_edits.sql"]);
+  expect(await migrationStatus(ddl)).toEqual({ current: true, applied: 49, expected: 49 });
   expect((await runtime.query("SELECT enabled FROM public.feature_flag WHERE key = 'local_registration'")).rows[0])
     .toEqual({ enabled: true });
   expect(await databaseReady(runtime)).toBe(true);

@@ -32,6 +32,23 @@ export async function listFandomManagement(pool: Pool, session: string, query: s
   );
   return rows[0]?.data ?? null;
 }
+// Page by community so a large catalog cannot trigger an unbounded staff scan.
+export async function pendingFandomAssociations(pool: Pool, session: string, after?: string) {
+  const page = await listFandomManagement(pool, session, "", undefined, undefined, after);
+  if (!page) return null;
+  const slugs = page.rows.slice(0, 25).map((row) => row.slug);
+  const { rows } = await pool.query<{ slug: string; title: string; pending: number; approvable: number }>(`
+    WITH communities AS MATERIALIZED (
+      SELECT public.fandom_staff($1, slug, NULL, false) AS data FROM unnest($2::text[]) AS slug
+    )
+    SELECT data->>'slug' AS slug, data->>'title' AS title, count(*)::int AS pending,
+      (count(*) FILTER (WHERE (link->>'canApprove')::boolean))::int AS approvable
+    FROM communities CROSS JOIN LATERAL jsonb_array_elements(data->'links') AS link
+    WHERE NOT (link->>'approved')::boolean
+    GROUP BY 1,2 ORDER BY 1`, [session, slugs]);
+  return { rows, count: rows.reduce((sum, row) => sum + row.pending, 0), next: page.rows.length > 25 ? slugs[24] : undefined };
+}
+
 export type StaffFandom = StaffTerms & StaffRow & {
   head: number; published: number | null; canPublish: boolean; canManage: boolean;
   summary: string; introduction: string; category: string; aliases: string[]; draftTags: string[]; moderators: string[]; appearance: FandomAppearance;

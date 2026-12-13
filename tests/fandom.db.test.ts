@@ -14,7 +14,7 @@ import { readFandomFilters } from "../src/modules/fandoms/input";
 import { changeFandomFollow, fandomPaths, fandomStaff, fandomsForRecord, listFandoms, readFandom,
   readFandomFollows } from "../src/modules/fandoms/repository";
 import { fandomManagementAccess, loadFandomFeed, loadFollowedCards, revealFandomCard } from "../src/modules/fandoms/repository";
-import { listFandomManagement } from "../src/modules/fandoms/repository";
+import { listFandomManagement, pendingFandomAssociations } from "../src/modules/fandoms/repository";
 import { changeCreator, creatorPaths, creatorStaff, listCreators, readCreator } from "../src/modules/creators/repository";
 import { bootstrapOwner, platformContext } from "../src/modules/platform/access";
 import { createAuth } from "../src/modules/platform/auth/auth";
@@ -780,8 +780,16 @@ test("bulk onboarding plans read-only, resumes dependencies and keeps independen
   expect((await runBulkContent(pool, author.session, batch, depend)).counts.created).toBe(1);
   const resumed = await runBulkContent(pool, owner.session, batch, depend);
   expect(resumed.counts.created).toBe(0);
-  expect(resumed.rows).toContainEqual(expect.objectContaining({ module: "associations", state: "draft",
-    href: "/admin/fandoms/" + fandom, detail: "Approve this proposed association in the fandom editor." }));
+  const proposed = resumed.rows.find((row) => row.module === "associations")!;
+  expect(proposed).toMatchObject({ state: "draft", href: "/admin/fandoms/" + fandom, association: { fandom, resource } });
+  const queued = async () => (await pendingFandomAssociations(pool, author.session))?.rows.find((row) => row.slug === fandom);
+  expect(await pendingFandomAssociations(pool, scoped.session)).toBeNull();
+  expect(await queued()).toMatchObject({ pending: 1, approvable: 0 });
+  const restricted = await loadBulkReview(pool, author.session, proposed);
+  expect(restricted?.eligible).toBe(false);
+  const original = proposed.id + "|" + restricted!.token;
+  expect(await reviewBulkSelection(pool, author.session, resumed.rows, [original])).toMatchObject([{ status: "ineligible" }]);
+  expect((await loadBulkReview(pool, owner.session, proposed))?.eligible).toBe(true);
   expect(resumed.rows).toContainEqual(expect.objectContaining({ module: "alternatives", state: "draft", href: expect.stringMatching(/^\/admin\/reviews\//) }));
   expect(await readPublicResource(db, resource)).toMatchObject({ revision: 1, alternatives: [] });
   expect(await mutatePack(pool, author.session, "publish", pack, 1, {})).toBe("self_review");
@@ -815,7 +823,14 @@ test("bulk onboarding plans read-only, resumes dependencies and keeps independen
     expect(await command("SELECT public.decide_archive($1,$2,2,'publish') AS value", [author.session, archive])).toBe("ok");
     const association = (await fandomStaff(pool, author.session, fandom, null, false))!.links.find((ref) => ref.slug === resource)!;
     expect(association.canApprove).toBe(true);
-    expect(await mutate(author, "approve", fandom, 2, { kind: "resource", id: association.id, token: association.token })).toBe("ok");
+    expect(await queued()).toMatchObject({ pending: 1, approvable: 1 });
+    expect(await reviewBulkSelection(pool, author.session, resumed.rows, [original])).toMatchObject([{ status: "changed" }]);
+    const current = await loadBulkReview(pool, author.session, proposed);
+    expect(current).toMatchObject({ eligible: true, token: "2:" + association.token });
+    const choice = proposed.id + "|" + current!.token;
+    expect(await reviewBulkSelection(pool, author.session, resumed.rows, [choice])).toMatchObject([{ status: "ok" }]);
+    expect(await queued()).toBeUndefined();
+    expect(await reviewBulkSelection(pool, author.session, resumed.rows, [choice])).toMatchObject([{ status: "changed" }]);
     const associations = await runBulkContent(pool, owner.session, batch, { selection: "associations" });
     expect(associations.rows).toContainEqual(expect.objectContaining({ module: "associations", state: "reused" }));
     const inventory = await pool.query<{ data: { slug: string; state: string }[] }>(

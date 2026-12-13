@@ -55,6 +55,18 @@ test("only the Owner sees the policy change action while Admins can publish", ()
   expect(owner).toContain("Change policy");
 });
 
+test("pending Fandom links offer explicit approval in the association queue", () => {
+  const html = renderToStaticMarkup(<PublishBatchForm associations batch="fixture" page={1} pending={1} published={0} blocked={0} rows={[
+    { id: "associations/demo:reference", value: "associations/demo:reference|1:token", title: "Demo · Reference",
+      href: "/admin/fandoms/demo#fandom-associations", module: "Associations", icon: "chat", eligible: true,
+      detail: "Ready to approve.", evidence: [], context: [] },
+  ]} />);
+  expect(html).toContain("1 pending review · 0 blocked");
+  expect(html).toContain("Approve selected");
+  expect(html).toContain("Ready to approve");
+  expect(html).not.toContain("0 published");
+});
+
 test("a blocked review page shows the recorded reason and disables publication", () => {
   const detail = "The base revision changed. Open the record and prepare an updated proposal.";
   const html = renderToStaticMarkup(<PublishBatchForm batch="fixture" page={1} pending={1} published={2} blocked={1} rows={[

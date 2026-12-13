@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { reportReviewInput, revertInput, reviewInput } from "../../modules/editorial/input";
-import { editorialResult } from "../../modules/editorial/repository";
+import { editorialResult, reviewDetail } from "../../modules/editorial/repository";
 import { staffSession } from "./session";
 
 async function actionStaff() {
@@ -19,8 +19,15 @@ export async function reviewResource(form: FormData) {
   const id = z.uuid().safeParse(form.get("id"));
   if (!id.success) redirect("/admin/reviews?outcome=invalid");
   const staff = await actionStaff();
-  const input = reviewInput.safeParse({ id: id.data, base: form.get("base"), decision: form.get("decision"), reason: form.get("reason") ?? "" });
-  if (input.success && input.data.decision === "approve" && form.get("confirm") !== "yes") redirect(`/admin/reviews/${id.data}?outcome=invalid`);
+  const decision = form.get("decision");
+  const base = form.get("base");
+  if (decision === "approve" && form.get("confirm") !== "yes") redirect(`/admin/reviews/${id.data}?outcome=invalid`);
+  let reason = form.get("reason") ?? "";
+  if (staff && decision === "approve" && base === "1" && typeof reason === "string" && !reason.trim()) {
+    const draft = await reviewDetail(staff.settings.pool, staff.sessionId, id.data);
+    reason = draft?.automaticReason ?? "";
+  }
+  const input = reviewInput.safeParse({ id: id.data, base, decision, reason });
   const outcome = !staff ? "denied" : input.success ? await editorialResult(staff.settings.pool,
     "SELECT public.editorial_review($1,$2,$3,$4,$5) AS result", [staff.sessionId, id.data, input.data.base, input.data.decision, input.data.reason]) : "invalid";
   if (outcome === "published") {

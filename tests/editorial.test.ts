@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "vitest";
 import { parseProposal, reportInput, reviewInput, validateProposal, voteInput } from "../src/modules/editorial/input";
+import { publicationReasonPolicy } from "../src/modules/editorial/repository";
 
 const today = "2026-12-02";
 
@@ -12,6 +13,20 @@ function proposal() {
   })) form.set(key, value);
   return form;
 }
+
+test("only a routine first alternatives addition gets an automatic revision reason", () => {
+  const base = parseProposal(proposal(), today)!.record;
+  const payload = { ...base, alternatives: [{ slug: "web-dev", reason: "Related documentation" }] };
+  const draft = { base, payload, baseRevision: 1, currentRevision: 1, highRisk: false, revertRevision: null };
+  const policy = publicationReasonPolicy(draft);
+  expect(policy.reasonRequired).toBe(false);
+  expect(reviewInput.safeParse({ id: randomUUID(), base: "1", decision: "approve", reason: policy.automaticReason }).success).toBe(true);
+  for (const change of [{ base: null }, { base: payload }, { payload: base }, { highRisk: true }, { revertRevision: 1 },
+    { currentRevision: 2 }, { currentRevision: 2, baseRevision: 2 }, { payload: { ...payload, title: "Changed" } },
+    { payload: { ...payload, claims: [] } }]) {
+    expect(publicationReasonPolicy({ ...draft, ...change })).toEqual({ reasonRequired: true, automaticReason: "" });
+  }
+});
 
 test("a proposal validates sources, strict references, and matching resource revision", () => {
   const form = proposal();

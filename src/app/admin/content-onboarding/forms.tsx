@@ -100,9 +100,9 @@ export function ImportBatchForm({ batch, selections, value }: {
   </div>;
 }
 
-export function PublishBatchForm({ batch, rows, page, nextPage, previous, published, pending, blocked }: {
+export function PublishBatchForm({ batch, rows, page, nextPage, previous, published, pending, blocked, associations = false }: {
   batch: string; rows: ReviewRow[]; page: number; nextPage?: string; previous?: string;
-  published: number; pending: number; blocked: number;
+  published: number; pending: number; blocked: number; associations?: boolean;
 }) {
   const [selected, setSelected] = useState<ReviewRow[]>([]);
   const [reviewed, setReviewed] = useState<ReviewRow[]>([]);
@@ -163,7 +163,7 @@ export function PublishBatchForm({ batch, rows, page, nextPage, previous, publis
     finally { lock.current = false; setBusy(false); }
   }
   return <div className="space-y-3">
-    <p className="text-meta text-ink-muted">{published} published · {pending} pending review · {blocked} blocked</p>
+    <p className="text-meta text-ink-muted">{!associations && `${published} published · `}{pending} pending review · {blocked} blocked</p>
     <div className="studio-review-toolbar">
       <button className="button" type="button" disabled={choices.length === publicationBatchLimit || !available.some((row) => !values.has(row.value))}
         onClick={() => add(available)}>
@@ -174,13 +174,13 @@ export function PublishBatchForm({ batch, rows, page, nextPage, previous, publis
         publishTrigger.current = event.currentTarget;
         start();
       }}>
-        Publish selected
+        {associations ? "Approve selected" : "Publish selected"}
       </button>
       <p className="text-meta" role="status">{choices.length} of {publicationBatchLimit} selected across pages · {available.length} eligible on this page</p>
     </div>
-    {!pending && <p>No pending drafts match these filters.</p>}
+    {!pending && <p>{associations ? "No pending imported associations match these filters." : "No pending drafts match these filters."}</p>}
     {!!blocked && blocked === pending && <div className="staff-notice" data-tone="warning">
-      <p className="font-semibold">No drafts match the publication requirements.</p>
+      <p className="font-semibold">{associations ? "No selected links are eligible for approval." : "No drafts match the publication requirements."}</p>
       <ul className="list-disc pl-5">{[...new Set(rows.map(({ detail }) => detail))].map((detail) => <li key={detail}>{detail}</li>)}</ul>
     </div>}
     <ul className="divide-y divide-rule">
@@ -191,7 +191,7 @@ export function PublishBatchForm({ batch, rows, page, nextPage, previous, publis
             onChange={(event) => event.target.checked ? add([row]) : setSelected(choices.filter(({ id }) => id !== row.id))} />
           <span className="min-w-0 wrap-anywhere">
             <strong className="block">{row.title}</strong>
-            <span className="studio-review-module"><Icon name={row.icon} size={14} />{row.module} · {row.eligible ? "Ready to publish" : "Blocked"}</span>
+            <span className="studio-review-module"><Icon name={row.icon} size={14} />{row.module} · {row.eligible ? associations ? "Ready to approve" : "Ready to publish" : "Blocked"}</span>
             {!row.eligible && <span className="block text-meta text-ink-muted">{row.detail}</span>}
           </span>
         </label>
@@ -234,22 +234,23 @@ export function PublishBatchForm({ batch, rows, page, nextPage, previous, publis
           onCloseAutoFocus={(event) => { event.preventDefault(); (publishTrigger.current?.isConnected ? publishTrigger.current :
             document.getElementById("content-review-heading"))?.focus(); }}>
           <header className="flex items-start justify-between gap-2">
-            <Dialog.Title className="text-section">Publish {reviewed.length === 1 ? "draft" : "drafts"}</Dialog.Title>
+            <Dialog.Title className="text-section">{associations ? "Approve Fandom associations" : reviewed.length === 1 ? "Publish draft" : "Publish drafts"}</Dialog.Title>
             <Dialog.Close asChild><IconButton icon="close" label="Close publication dialog" disabled={busy} /></Dialog.Close>
           </header>
           <Dialog.Description>Review selected records and confirm what will become public.</Dialog.Description>
           <EditorialStepper step={step} onStepChange={setStep} orientation="horizontal" frame={false} linear disableStepIndicators
-            nextButtonText={busy ? "Working…" : step === 3 ? "Publish" : "Continue"} completeButtonText="Finish"
+            nextButtonText={busy ? "Working…" : step === 3 ? associations ? "Approve" : "Publish" : "Continue"} completeButtonText="Finish"
             backButtonProps={{ disabled: busy || step === 4 }} nextButtonProps={{ disabled: busy || step === 2 && !eligible.length ||
               step === 3 && (!confirmed || reasonRequired && !reason.trim()), onClick: (event) => { event.preventDefault(); void next(); } }}>
-            <Step title="Select"><p>{reviewed.length} selected for publication.</p>
+            <Step title="Select"><p>{reviewed.length} selected for {associations ? "approval" : "publication"}.</p>
               <ul className="list-disc pl-5">{reviewed.map((row) => <li key={row.id}>{row.title} · {row.module}</li>)}</ul></Step>
             <Step title="Validate"><p>{eligible.length} validated · {(validated?.length ?? 0) - eligible.length} excluded</p>
               <ul className="list-disc pl-5">{validated?.map((row) => <li key={row.value}>{row.title} · {row.eligible ? "Eligible" : row.detail}</li>)}</ul></Step>
-            <Step title="Confirm"><p>These {eligible.length} drafts will become public after NetLore rechecks them.</p>
+            <Step title="Confirm"><p>{associations ? `Show the selected links on their fandom pages after rechecking eligibility (${eligible.length}).`
+              : `These ${eligible.length} drafts will become public after NetLore rechecks them.`}</p>
               <label className="flex items-center gap-2"><input type="checkbox" checked={confirmed}
-                onChange={(event) => confirm(event.target.checked)} />Confirm publication</label>
-              <PublicationNote required={reasonRequired} value={reason} onChange={setReason} /></Step>
+                onChange={(event) => confirm(event.target.checked)} />{associations ? "Confirm approval" : "Confirm publication"}</label>
+              {!associations && <PublicationNote required={reasonRequired} value={reason} onChange={setReason} />}</Step>
             <Step title="Results"><Receipt result={receipt} /><div className="flex flex-wrap gap-3">
               <Link className="link" href="/admin/content?view=published">View published content</Link>
               <Link className="link" href="/admin/content?view=dependencies">Check dependencies</Link>

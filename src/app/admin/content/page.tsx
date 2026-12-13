@@ -100,7 +100,7 @@ export default async function ContentStudio({ searchParams }: PageProps<"/admin/
     const draft = await loadBulkReview(pool, staff.sessionId, { ...row, state: "draft" }).catch(() => null);
     const moduleIcon: IconName = modules.find(([key]) => key === row.module)?.[3] ?? "docs";
     return { id: row.id, value: row.id + "|" + (draft?.token ?? ""), title: draft?.title ?? row.title,
-      module: moduleLabels[row.module], icon: moduleIcon,
+      module: moduleLabels[row.module], icon: row.module === "associations" ? "chat" as const : moduleIcon,
       href: draft?.href ?? row.href ?? "/admin/reviews", eligible: draft?.eligible ?? false,
       detail: draft?.detail ?? row.detail ?? "Eligibility could not be verified. Reload or open individual review.", evidence: draft?.evidence ?? [],
       context: draft?.context ?? [] };
@@ -132,7 +132,7 @@ export default async function ContentStudio({ searchParams }: PageProps<"/admin/
     { title: "Resolve dependencies", detail: readyToResolve ? `${readyToResolve} dependents are ready to import.`
       : dependenciesComplete ? "Eligible dependents have been processed." : "Inspect the published targets required by each waiting record.",
       href: path + "?view=dependencies", action: "Open dependencies", complete: dependenciesComplete, breakdown: toResolve },
-    { title: "Review dependent drafts", detail: "Publish eligible records and review proposed associations in their fandom editors.",
+    { title: "Review dependent drafts", detail: "Publish eligible records and approve imported associations in Review.",
       href: path + "?view=review&module=dependencies", action: "Review dependent drafts",
       complete: dependenciesComplete && total(dependentDrafts) === 0, breakdown: dependentDrafts },
     { title: "Verify public integration", detail: "Check Discover, search, and linked community pages after publication.",
@@ -255,7 +255,7 @@ export default async function ContentStudio({ searchParams }: PageProps<"/admin/
       </div>}
       {view === "review" && <section aria-labelledby="content-review-heading" className="space-y-3">
         <h2 className="text-subhead font-semibold" id="content-review-heading" tabIndex={-1}>{moduleLabels[selection]} review</h2>
-        <PublishBatchForm key={`${href(1)}:${trusted}`} batch={report.batch} page={currentPage}
+        <PublishBatchForm key={`${href(1)}:${trusted}`} batch={report.batch} page={currentPage} associations={selection === "associations"}
           published={matches.filter(({ module, state }) => modules.some(([key]) => key === module) &&
             (state === "published" || state === "reused")).length}
           pending={reviewRows.length} blocked={reviewRows.filter(({ eligible }) => !eligible).length}

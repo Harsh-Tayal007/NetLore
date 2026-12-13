@@ -8,7 +8,7 @@ import type { currentStaff } from "../session";
 import { WorkflowStatus } from "../staff-panels";
 
 const states = z.enum(["pending", "published", "rejected"]);
-export type ReviewQuery = { state?: string; after?: string; outcome?: string };
+export type ReviewQuery = { state?: string; after?: string; outcome?: string; fandomAfter?: string };
 type ReviewFilter = { state: z.infer<typeof states>; after: string | null };
 
 export function reviewFilter(query: ReviewQuery, defaultState?: string): ReviewFilter {
@@ -31,9 +31,10 @@ export async function ReviewQueue({ staff, filter, selected }: {
 }) {
   const rows = await editorialQueue(staff.settings.pool, staff.sessionId, "reviews", filter.state, filter.after).catch(() => null);
   return <Card as="section" aria-labelledby="proposal-queue-heading" className={`space-y-2 ${selected ? "staff-queue-selected" : ""}`}>
-    <SectionHeader id="proposal-queue-heading" title="Proposals" />
+    <SectionHeader id="proposal-queue-heading" title="Resource proposals" />
+    {selected && <Link className="link" href="/admin/reviews#pending-associations">Pending Fandom associations</Link>}
     <QueueNavigation path="/admin/reviews" selection={filter.state} states={states.options} />
-    {rows === null ? <p>The review queue is unavailable.</p> : !rows.length ? <p>No {filter.state} proposals.</p>
+    {rows === null ? <p>The review queue is unavailable.</p> : !rows.length ? <p>No {filter.state} Resource proposals.</p>
       : <ul className="staff-queue-list divide-y divide-rule">
         {rows.slice(0, 25).map((row) => <li key={row.id}>
           <Link href={reviewQueueHref(filter, row.id)} prefetch={false} className="staff-queue-link"

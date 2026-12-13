@@ -1,5 +1,28 @@
 # NetLore work status
 
+## Reject accidental Resource copies · December 13, 2026
+
+- Migration 049 and the review page let Trusted Owners and Admins reject their own unclaimed, unreviewed, unchanged edits with an audited reason. Compares the full proposal with its original published base even when stale. Independent mode, publication, claim, revert and high-risk restrictions remain intact.
+- Owner completed cleanup. Read-only verification found all 49 migration checksums current, all three accidental copies rejected with reasons and MDN revision 2 live with DevDocs and web.dev. Trusted publishing remains active. The five catalog modules have 228 published records and no pending proposals, Fandom links or drafts.
+- Passed 13 focused unit tests, 12 disposable PostgreSQL checks across editorial, sharing and production including restore, focused lint, strict TypeScript and an isolated Webpack build. Check [NetLore checks](https://github.com/Harsh-Tayal007/NetLore/actions/workflows/check.yml) for the hosted result on main. Broader owner QA and private staging remain pending.
+
+## Resource proposal navigation · December 13, 2026
+
+- Fixed Continue activating Submit for review as the evidence step changed. The controls have distinct keys and Continue cancels native activation. Five focused tests, targeted lint and strict TypeScript passed. No build for this form correction. PENDING OWNER QA.
+- Read-only comparison found two pending MDN edits and one web.dev edit identical to their published snapshots. The subsequent DevDocs edit was published separately.
+
+## Pending Fandom approvals · December 13, 2026
+
+- PENDING OWNER QA. Read-only check found 17 pending Resource links, no pending Archive links and no pending Resource proposals. Review queue previously counted proposals only. Overview and Review queue now surface pending links by fandom, with direct links from Fandom management.
+- Content Studio → Review → Associations now validates imported Resource links against the current policy, fandom revision and link token. Inspect, select eligible links, confirm approval and verify the count falls. Individual Resource and Archive approvals stay in the fandom editor. No live approvals, migrations or policy changes.
+- Passed 22 workspace/Stepper tests, 6 contrast tests, 14 disposable Fandom PostgreSQL tests, strict TypeScript, lint, npm dependency check and isolated Webpack build. No browser QA.
+
+## First Resource alternatives · December 13, 2026
+
+- Local correction, pending owner QA. All eight pending proposals only add an alternative to revision 1. Individual and batch review now supply an audit reason when the note is blank for this routine change. Other revisions, protected decisions and rejections retain their reason requirements.
+- Read-only inventory showed 228 published records including 50 Creators and 15 Starter Packs. No drafts were published or migrated. Four focused unit tests, six disposable editorial PostgreSQL tests, strict TypeScript and lint passed. No production build or browser run for this correction.
+- Reload Content Studio → Review → Resource alternatives, reselect and validate. Confirmation should enable Publish without a typed note. Verify a mixed batch with an ordinary revision still requests a reason.
+
 ## S3 hosted CI and private staging preparation · December 13, 2026
 
 - Private GitHub main is connected. Hosted checks exposed the missing npm 11 WASI lock entry, Docker bridge addresses rejected by the loopback seed guard and a stale test expecting Editor publication. Repaired the lock, switched CI to native disposable loopback PostgreSQL with restore, and asserted Editor denial before Admin approval. Use the [hosted check for the selected SHA](https://github.com/Harsh-Tayal007/NetLore/actions/workflows/check.yml) as the release gate.

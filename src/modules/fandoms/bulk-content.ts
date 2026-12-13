@@ -20,8 +20,9 @@ type State = "ready" | "created" | "draft" | "published" | "reused" | "pending" 
 type Row = {
   id: string; module: BulkModule; slug: string; title: string; state: State; detail?: string; source?: string;
   sourceStatus?: "verified" | "unverified"; href?: string;
+  association?: { fandom: string; resource: string };
 };
-type Work = Omit<Row, "state" | "detail"> & { run: () => Promise<Pick<Row, "state" | "detail" | "href">> };
+type Work = Omit<Row, "state" | "detail"> & { run: () => Promise<Pick<Row, "state" | "detail" | "href" | "association">> };
 type Term = Preparation["taxonomy"]["directory"][number];
 type Options = { selection: BulkSelection | "eligible-dependencies"; apply?: boolean; limit?: number; query?: string; offset?: number;
   staffBatch?: string; ids?: readonly string[] };
@@ -267,7 +268,8 @@ async function bulkWork(db: PoolClient, session: string, batch: Preparation, app
       if (!found) return { state: "conflict", detail: "The published fandom no longer resolves." };
       const link = found.links.find((link) => link.kind === "resource" && link.slug === reference);
       if (link) return link.approved ? { state: "reused" }
-        : { state: "draft", detail: "Approve this proposed association in the fandom editor." };
+        : { state: "draft", association: { fandom: row.slug, resource: reference },
+          detail: "Review this proposed link in Content Studio or the fandom editor." };
       return change(() => mutateFandom(db, session, { operation: "propose", slug: row.slug, expected: found.head,
         payload: { kind: "resource", reference, spoiler: false } }));
     }, { href: "/admin/fandoms/" + row.slug, evidence: batch.resources.find((r) => r.slug === slug)?.evidence });

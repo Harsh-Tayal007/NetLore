@@ -8,10 +8,22 @@ import { submitProposal } from "../../editorial-actions";
 const field = "min-h-touch w-full rounded-control border border-control-border bg-surface px-3";
 const blankClaim = { type: "", value: "", evidenceUrl: "", observedAt: "", status: "documented" };
 const blankAlternative = { slug: "", reason: "" };
+const labels = ["Resource details", "Source evidence", "Alternatives and submit"];
 type Draft = {
   id: string; revision: number; slug: string; title: string; canonicalUrl: string; description: string; categories: string;
   claims: typeof blankClaim[]; alternatives: typeof blankAlternative[];
 };
+
+// Keep the clicked navigation button from becoming a submitter during the same click.
+export function ProposalStepAction({ step, pending, move }: { step: number; pending: boolean; move: (next: number) => void }) {
+  if (step === labels.length - 1) {
+    return <button key="submit" className="button button--primary" type="submit">{pending ? "Submitting…" : "Submit for review"}</button>;
+  }
+  return <button key="continue" className="button button--primary" type="button" onClick={(event) => {
+    event.preventDefault();
+    move(step + 1);
+  }}>Continue</button>;
+}
 
 export function ProposalForm({ record, requestKey, categorySlugs }: { record: Draft | null; requestKey: string; categorySlugs: string[] }) {
   const [state, action, pending] = useActionState(submitProposal, { outcome: "" });
@@ -23,7 +35,6 @@ export function ProposalForm({ record, requestKey, categorySlugs }: { record: Dr
   const activeStep = useRef<HTMLDivElement>(null);
   const stepTitle = useRef<HTMLHeadingElement>(null);
   const claims = draft.claims.length ? draft.claims : [blankClaim];
-  const labels = ["Resource details", "Source evidence", "Alternatives and submit"];
   useEffect(() => { if (moved || state.issue) stepTitle.current?.focus(); }, [moved, step, state.issue]);
   function move(next: number) {
     if (next > step) {
@@ -98,8 +109,7 @@ export function ProposalForm({ record, requestKey, categorySlugs }: { record: Dr
       </div>
       <div className="flex flex-wrap gap-2">
         {step > 0 && <button className="button" type="button" onClick={() => move(step - 1)}>Back</button>}
-        {step < labels.length - 1 ? <button className="button button--primary" type="button" onClick={() => move(step + 1)}>Continue</button>
-          : <button className="button button--primary" type="submit">{pending ? "Submitting…" : "Submit for review"}</button>}
+        <ProposalStepAction step={step} pending={pending} move={move} />
       </div>
     </fieldset>
   </form>;

@@ -54,7 +54,8 @@ beforeAll(async () => {
   const before = await createCollectionShare(db,owner,{ collection:legacy, origin, title:"Legacy share", records:["resource:postgresql-documentation"] });
   if (typeof before === "string") throw new Error("Expected legacy fixture.");
   const previous = await readCollectionShare(pool,before.token);
-  expect(await migrate(ddl)).toEqual(["046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql"]);
+  expect(await migrate(ddl)).toEqual(["046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql",
+    "049_reject_unchanged_resource_edits.sql"]);
   expect(await readCollectionShare(pool,before.token)).toEqual(previous);
 },20000);
 

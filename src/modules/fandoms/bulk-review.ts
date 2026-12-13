@@ -2,7 +2,7 @@ import type { Pool } from "pg";
 import { staffArchiveEntry } from "../archive/repository";
 import { changeCreator, creatorHasUnavailableLinks, creatorStaff, type CreatorDraft } from "../creators/repository";
 import { directoryUrl } from "../directory/input";
-import { editorialNoteInput, resourcePublicationNeedsReason } from "../editorial/input";
+import { editorialNoteInput } from "../editorial/input";
 import { publicationReason } from "../editorial/messages";
 import { editorialResult, reviewDetail } from "../editorial/repository";
 import { mutatePack, packHasUnavailableRecords, staffPacks, type StaffPack } from "../starter-packs/repository";
@@ -24,6 +24,23 @@ function source(text: string, href?: string): Evidence {
 export async function loadBulkReview(pool: Pool, session: string, row: ManifestRow): Promise<ReviewItem | null> {
   const { module, slug, title, href } = row;
   if (!href || row.state !== "draft") return null;
+  if (module === "associations" && row.association) {
+    const { fandom, resource } = row.association;
+    const community = await fandomStaff(pool, session, fandom, null, false);
+    const link = community?.links.find((item) => item.kind === "resource" && item.slug === resource);
+    if (!community || !link || link.approved) return null;
+    const published = community.state === "published" && community.published !== null;
+    return {
+      token: `${community.head}:${link.token}`, title: `${community.title} · ${link.title}`,
+      href: href + "#fandom-associations", eligible: published && community.canManage && link.canApprove,
+      detail: !published ? "The fandom must be published first." : !community.canManage ? "Owner or Admin access required."
+        : !link.canApprove ? "A different reviewer must approve this link under the current policy." : "Ready to approve.",
+      evidence: [source(link.title ?? resource, row.source)],
+      context: [source(`Fandom · ${community.title}`), source(link.spoiler ? "Spoiler disclosure enabled" : "Visible without a spoiler disclosure")],
+      publish: () => mutateFandom(pool, session, { operation: "approve", slug: fandom, expected: community.head,
+        payload: { kind: link.kind, id: link.id, token: link.token } }),
+    };
+  }
   if (module === "resources" || module === "alternatives") {
     const id = /^\/admin\/reviews\/([a-f0-9-]{36})$/.exec(href)?.[1];
     const draft = id ? await reviewDetail(pool, session, id) : null;
@@ -32,7 +49,7 @@ export async function loadBulkReview(pool: Pool, session: string, row: ManifestR
       await editorialResult(pool, "SELECT public.editorial_studio_resource_check($1,$2) AS result", [session, id]);
     const eligible = check === "ok";
     return { token: id, title: draft.payload.title, href, eligible,
-      reasonRequired: resourcePublicationNeedsReason(draft),
+      reasonRequired: draft.reasonRequired,
       detail: publicationReason(check),
       evidence: draft.payload.claims.slice(0, 3).map((claim) => source(claim.value, claim.evidenceUrl)),
       context: [source(draft.payload.description), source("Canonical URL", draft.payload.canonicalUrl),
@@ -42,7 +59,7 @@ export async function loadBulkReview(pool: Pool, session: string, row: ManifestR
             .filter((field) => JSON.stringify(draft.base?.[field]) !== JSON.stringify(draft.payload[field])).join(", "))] : []),
         ...draft.decisions.slice(-3).map((item) => source(item.decision + " · " + item.reviewer + " · " + item.reason))],
       publish: (reason) => editorialResult(pool, "SELECT public.editorial_review($1,$2,$3,'approve',$4) AS result",
-        [session, id, draft.baseRevision, reason]) };
+        [session, id, draft.baseRevision, reason || draft.automaticReason]) };
   }
   if (module === "archive") {
     const entry = await staffArchiveEntry(pool, session, slug, null);
@@ -102,7 +119,8 @@ export async function reviewBulkSelection(pool: Pool, session: string, rows: Man
     try {
       const draft = await loadBulkReview(pool, session, row);
       const status = !draft || draft.token !== token ? "changed" : !draft.eligible ? "ineligible" : await draft.publish(parsed.data);
-      results.push({ id, title: draft?.title ?? row.title, status, detail: status === "ineligible" ? draft?.detail : undefined });
+      results.push({ id, title: draft?.title ?? row.title, status, detail: status === "ineligible" ? draft?.detail
+        : status === "ok" && row.module === "associations" ? "Association approved" : undefined });
     } catch {
       results.push({ id, title: row.title, status: "unavailable" });
     }

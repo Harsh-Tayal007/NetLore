@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
 import { EmptyState } from "../../../components/ui/empty-state";
@@ -25,7 +26,10 @@ export default async function AdminFandoms({ searchParams }: PageProps<"/admin/f
     mode ? null : listFandomManagement(staff.settings.pool, staff.sessionId, search, state, category, after).catch(() => null),
   ]);
   return data && (mode || list) ? <div className="space-y-4">
-    {!mode && canManage && <BatchReviewLink module="fandoms" />}
+    {!mode && <div className="flex flex-wrap gap-2">
+      {canManage && <BatchReviewLink module="fandoms" />}
+      <Link className="button" href="/admin/reviews#pending-associations">Pending associations</Link>
+    </div>}
     <FandomManagementIndex data={{ ...data, rows: list?.rows ?? [] }} canCreate canManage={canManage}
       mode={mode} count={list?.count} search={search} state={state} category={category} after={after} outcome={query.outcome} />
   </div>

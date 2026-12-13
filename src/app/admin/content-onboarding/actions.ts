@@ -177,7 +177,8 @@ export async function publishManifestSelection(_previous: OnboardingResult, form
         progress = ` · ${revised.counts.draft} intake drafts left · ${unlocked} newly eligible for import`;
       }
     }
-    return { message: `${published} published of ${details.length} confirmed` + progress, details };
+    const verb = details.every(({ id }) => id.startsWith("associations/")) ? "approved" : "published";
+    return { message: `${published} ${verb} of ${details.length} confirmed` + progress, details };
   } catch {
     return { message: "Review could not start. Refresh the queue and try again." };
   }

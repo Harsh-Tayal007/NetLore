@@ -84,6 +84,11 @@ export async function updateFandom(form: FormData) {
       revalidatePath("/account/fandoms");
     }
     if (publication || association) revalidatePath("/fandoms/" + slug);
+    if (association || operation === "propose") {
+      revalidatePath("/admin");
+      revalidatePath("/admin/reviews");
+      revalidatePath("/admin/content");
+    }
     if (operation === "tag_alias") revalidatePath("/fandoms");
     if (publication || (association && payload.kind === "resource")) revalidatePath("/resources/[slug]", "page");
     if (publication || (association && payload.kind === "archive")) revalidatePath("/archive/[slug]", "page");

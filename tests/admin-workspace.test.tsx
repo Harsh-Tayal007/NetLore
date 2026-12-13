@@ -1,6 +1,7 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, expect, test, vi } from "vitest";
 import Overview from "../src/app/admin/page";
+import Reviews from "../src/app/admin/reviews/page";
 import Operations from "../src/app/admin/operations/page";
 import ProposalReview from "../src/app/admin/reviews/[id]/page";
 import { ReviewQueue, reviewFilter, reviewQueueHref } from "../src/app/admin/reviews/review-queue";
@@ -8,7 +9,8 @@ import { AuditTimeline } from "../src/app/admin/staff-panels";
 import { staffGroups, staffLinks } from "../src/app/admin/staff-links";
 import type { currentStaff } from "../src/app/admin/session";
 
-const boundary = vi.hoisted(() => ({ staff: vi.fn(), snapshot: vi.fn(), queue: vi.fn(), detail: vi.fn(), operations: vi.fn() }));
+const boundary = vi.hoisted(() => ({ staff: vi.fn(), snapshot: vi.fn(), queue: vi.fn(), links: vi.fn(), detail: vi.fn(), operations: vi.fn() }));
+vi.mock("../src/modules/fandoms/repository", () => ({ pendingFandomAssociations: boundary.links }));
 vi.mock("server-only", () => ({}));
 vi.mock("../src/app/admin/session", () => ({ currentStaff: boundary.staff, staffSession: vi.fn() }));
 vi.mock("../src/modules/platform/access", async (load) => ({
@@ -34,6 +36,7 @@ beforeEach(() => {
   vi.resetAllMocks();
   boundary.staff.mockResolvedValue(ready);
   boundary.queue.mockResolvedValue([]);
+  boundary.links.mockResolvedValue({ count: 0, rows: [], next: null });
 });
 
 test("staff menu groups expose the same protected routes for each role", () => {
@@ -102,7 +105,9 @@ test("operations shows the same inspection readiness gate as the network tools",
 
 test("overview preserves measured zero and scopes activity to the authorized snapshot", async () => {
   const editor = renderToStaticMarkup(await Overview({ searchParams: Promise.resolve({}) }));
-  expect(editor).toContain("Pending proposals");
+  expect(editor).toContain("Pending Resource proposals");
+  expect(editor).toContain("Pending Fandom links");
+  expect(editor).toContain("Your review queues are clear.");
   expect(editor).toMatch(/>0<\/p>/);
   expect(editor).toContain("Unconfigured");
   expect(editor).not.toContain("Recent activity");
@@ -114,6 +119,19 @@ test("overview preserves measured zero and scopes activity to the authorized sna
   expect(boundary.snapshot).toHaveBeenCalledOnce();
   expect(owner).toContain("Staff role granted");
   expect(owner).not.toContain("alice");
+});
+
+test("pending Fandom links remain visible with no Resource proposals and only managers see bulk approval", async () => {
+  boundary.links.mockResolvedValue({ count: 1, rows: [{ slug: "example", title: "Example", pending: 1, approvable: 1 }], next: null });
+  const props = { searchParams: Promise.resolve({}) };
+  expect(renderToStaticMarkup(await Overview(props))).not.toContain("Your review queues are clear.");
+  const renderReviews = async () => new Response(await renderToReadableStream(await Reviews(props))).text();
+  const editor = await renderReviews();
+  expect(editor).toMatch(/Pending Fandom associations(?:<!-- -->)? · 1<\/h2>/);
+  expect(editor).toContain("/admin/fandoms/example#fandom-associations");
+  expect(editor).not.toContain("/admin/content?view=review&amp;module=associations");
+  boundary.staff.mockResolvedValue({ ...ready, role: "owner" });
+  expect(await renderReviews()).toContain("/admin/content?view=review&amp;module=associations");
 });
 
 test("queue links preserve validated filters and current proposal", async () => {
@@ -148,6 +166,15 @@ test("proposal decisions still depend on the existing capability and revision st
   boundary.detail.mockResolvedValue({ ...detail, currentRevision: 1, canReview: false });
   const readOnly = await ProposalReview({ params, searchParams: Promise.resolve({}) });
   expect(renderToStaticMarkup(readOnly?.props.children[1])).not.toContain("Review reason");
+  expect(renderToStaticMarkup(readOnly?.props.children[1])).not.toContain(">Reject</button>");
+
+  boundary.detail.mockResolvedValue({ ...detail, canReview: false, canPublish: false, canRejectUnchanged: true });
+  const unchanged = await ProposalReview({ params, searchParams: Promise.resolve({}) });
+  const cleanup = renderToStaticMarkup(unchanged?.props.children[1]);
+  expect(cleanup).toContain(">Reject</button>");
+  expect(cleanup).toContain("matches its base revision");
+  expect(cleanup).not.toContain("Claim proposal");
+  expect(cleanup).not.toContain("Publish Resource");
 });
 
 test("full audit details keep the source and suppress raw account IDs", () => {

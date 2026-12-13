@@ -9,9 +9,6 @@ export const editorialReasons = {
 const privateText = (max: number) => z.string().trim().max(max).refine((value) => !value.includes("\0") && !/[\uD800-\uDFFF]/u.test(value));
 export const editorialNoteInput = privateText(500);
 
-export function resourcePublicationNeedsReason(proposal: { baseRevision: number | null; highRisk: boolean; revertRevision: number | null }) {
-  return proposal.baseRevision !== null || proposal.highRisk || proposal.revertRevision !== null;
-}
 export const revisionNumber = z.string().regex(/^[1-9]\d{0,9}$/).transform(Number).pipe(z.int().max(2_147_483_647));
 const scopeInput = z.object({ target: z.uuid(), base: revisionNumber });
 export const revertInput = scopeInput.extend({ key: z.uuid(), revert: revisionNumber, slug: directorySlug });

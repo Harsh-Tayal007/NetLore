@@ -9,6 +9,7 @@ import { parseDirectorySeed } from "../src/modules/directory/seed-input";
 import { publishDirectorySeed } from "../src/modules/directory/seed";
 import type { Snapshot } from "../src/modules/editorial/input";
 import { editorialQueue, editorialViewer, reviewDetail } from "../src/modules/editorial/repository";
+import { loadBulkReview, reviewBulkSelection, type ManifestRow } from "../src/modules/fandoms/bulk-review";
 import { bootstrapOwner } from "../src/modules/platform/access";
 import { createAuth } from "../src/modules/platform/auth/auth";
 import { emptyTestDatabase } from "./support/postgres";
@@ -78,7 +79,8 @@ beforeAll(async () => {
   const publicBefore = await readPublicResource(db, "mdn-web-docs");
   const historyBefore = await ddl.query("SELECT id,action FROM public.audit_event ORDER BY id").then(({ rows }) => rows);
   expect(await migrate(ddl)).toEqual(["043_trusted_editorial_studio.sql", "044_editorial_publication_eligibility.sql",
-    "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql"]);
+    "045_publication_confirmation.sql", "046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql",
+    "049_reject_unchanged_resource_edits.sql"]);
   expect(await readPublicResource(db, "mdn-web-docs")).toEqual(publicBefore);
   expect(await ddl.query("SELECT id,action FROM public.audit_event ORDER BY id").then(({ rows }) => rows)).toEqual(historyBefore);
   expect(await reviewDetail(runtime, editor.session, earlier.id)).toMatchObject({ canPublish: true, publicationStatus: "ok", payload: oldPayload });
@@ -236,7 +238,46 @@ test("concurrent votes keep one row per verified voter and reports stay private 
   await expect(runtime.query("SELECT user_id FROM resource_vote")).rejects.toMatchObject({ code: "42501" });
 });
 
+test("Trusted Owners and Admins can reject their unchanged edits, including stale copies, with an audit reason", async () => {
+  const admin = await account("cleanup-admin", { staff: "admin" });
+  const author = await account("cleanup-owner");
+  await ddl.query("INSERT INTO public.role_assignment(user_id,role) VALUES ($1,'owner')", [author.id]);
+  const policy = (enabled: boolean) => result("SELECT public.set_editorial_publication_policy($1,$2) AS result", [owner.session, enabled]);
+  const snapshot = record("duplicate-cleanup");
+  const initial = await submit(admin, snapshot);
+  expect(await review(owner, initial.id, null)).toBe("published");
+  const base = (await readPublicResource(db, snapshot.slug))!;
+  const duplicate = await submit(admin, snapshot, base);
+  const other = await submit(author, snapshot, base);
+  const changed = await submit(author, { ...snapshot, title: "Updated title" }, base);
+  expect(await review(admin, duplicate.id, 1, "reject")).toBe("self_review");
+  expect(await policy(true)).toBe("ok");
+  try {
+    expect(await review(author, changed.id, 1, "reject")).toBe("self_review");
+    await expect(ddl.query("INSERT INTO resource_review(submission_id,reviewer_id,decision,reason) VALUES($1,$2,'reject','Changed')",
+      [changed.id, author.id])).rejects.toMatchObject({ code: "23514", constraint: "resource_review_no_self_review" });
+    expect(await review(admin, duplicate.id, 1, "claim")).toBe("self_review");
+    expect(await review(editor, duplicate.id, 1, "claim")).toBe("ok");
+    expect(await review(admin, duplicate.id, 1, "reject")).toBe("self_review");
+    expect(await review(editor, duplicate.id, 1, "release")).toBe("ok");
+    expect(await reviewDetail(runtime, admin.session, duplicate.id)).toMatchObject({ canRejectUnchanged: true, canReview: false });
+    expect(await review(admin, duplicate.id, 1, "reject", " ")).toBe("reason_required");
+    expect(await review(admin, duplicate.id, 2, "reject")).toBe("conflict");
+    expect(await review(admin, duplicate.id, 1, "reject", "Accidental copy")).toBe("ok");
+    expect(await reviewDetail(runtime, admin.session, duplicate.id)).toMatchObject({ state: "rejected", canRejectUnchanged: false,
+      decisions: [{ decision: "reject", reason: "Accidental copy" }] });
+    expect((await ddl.query("SELECT value FROM audit_event WHERE action='resource.review' AND target_id=$1 AND actor_id=$2",
+      [duplicate.id, admin.id])).rows).toEqual([{ value: "reject" }]);
+    expect(await review(author, changed.id, 1)).toBe("published");
+    expect(await reviewDetail(runtime, author.session, other.id)).toMatchObject({ canRejectUnchanged: true, canPublish: false });
+    expect(await review(author, other.id, 1, "reject")).toBe("ok");
+    expect(await readPublicResource(db, snapshot.slug)).toMatchObject({ revision: 2, title: "Updated title" });
+  } finally { expect(await policy(false)).toBe("ok"); }
+});
+
 test("trusted publishing is owner-controlled and retains sensitive Resource review", async () => {
+  const policyEnables = async () => (await ddl.query("SELECT 1 FROM public.audit_event WHERE action='editorial.policy' AND value='true'")).rows.length;
+  const before = await policyEnables();
   const admin = await account("trusted-publisher", { staff: "admin" });
   const draftOwner = await account("second-owner");
   await ddl.query("INSERT INTO public.role_assignment(user_id,role) VALUES ($1,'owner')", [draftOwner.id]);
@@ -265,10 +306,25 @@ test("trusted publishing is owner-controlled and retains sensitive Resource revi
       expect(await review(actor, risky, 1)).toBe("self_review");
       expect(await review(editor, risky, 1, "approve", null)).toBe("reason_required");
     }
+    const payload = record("first-alternative");
+    const initial = await submit(draftOwner, { ...payload, alternatives: [] });
+    expect(await review(draftOwner, initial.id, null, "approve", null)).toBe("published");
+    const resource = await readPublicResource(db, payload.slug);
+    const revision = await submit(draftOwner, payload, resource!);
+    const row: ManifestRow = { module: "alternatives", slug: payload.slug, title: payload.title,
+      id: "alternatives/" + payload.slug, state: "draft", href: "/admin/reviews/" + revision.id };
+    const detail = await reviewDetail(runtime, draftOwner.session, revision.id);
+    expect(detail).toMatchObject({ reasonRequired: false, baseRevision: 1, canPublish: true });
+    expect(await loadBulkReview(runtime, draftOwner.session, row)).toMatchObject({ eligible: true, reasonRequired: false });
+    expect(await review(draftOwner, revision.id, 1, "approve", null)).toBe("reason_required");
+    expect(await reviewBulkSelection(runtime, draftOwner.session, [row], [row.id + "|" + revision.id], ""))
+      .toMatchObject([{ status: "published" }]);
+    expect((await reviewDetail(runtime, draftOwner.session, revision.id))?.decisions[0]?.reason)
+      .toBe("First publication of resource alternatives by authorized staff.");
     const { id } = await submit(admin, record("revoked-admin-draft"));
     await ddl.query("DELETE FROM public.role_assignment WHERE user_id=$1 AND role='admin'", [admin.id]);
     expect(await review(admin, id, null)).toBe("denied");
     expect(await readPublicResource(db, "revoked-admin-draft")).toBeNull();
-    expect((await ddl.query("SELECT 1 FROM public.audit_event WHERE action='editorial.policy' AND value='true'")).rowCount).toBe(1);
+    expect(await policyEnables()).toBe(before + 1);
   } finally { expect(await policy(owner, false)).toBe("ok"); }
 });

@@ -9,7 +9,6 @@ import { Timeline } from "../../../../components/ui/timeline";
 import { directoryUrl } from "../../../../modules/directory/input";
 import type { Snapshot } from "../../../../modules/editorial/input";
 import { editorialMessage, publicationReason } from "../../../../modules/editorial/messages";
-import { resourcePublicationNeedsReason } from "../../../../modules/editorial/input";
 import { reviewDetail } from "../../../../modules/editorial/repository";
 import { reviewResource } from "../../editorial-actions";
 import { currentStaff } from "../../session";
@@ -78,7 +77,9 @@ export default async function ProposalReview({ params, searchParams }: { params:
           {item.base && <div><dt>Changed fields</dt><dd>{changed.length ? changed.join(", ") : "None"}</dd></div>}
         </dl>
         {item.highRisk && <StaffNotice tone="warning">Two independent approvals are required.</StaffNotice>}
-        {stale && <StaffNotice tone="warning">The base revision is stale. The proposer must submit a new proposal.</StaffNotice>}
+        {item.canRejectUnchanged
+          ? <StaffNotice>This proposal matches its base revision. You can reject it without changing the published resource.</StaffNotice>
+          : stale && <StaffNotice tone="warning">The base revision is stale. The proposer must submit a new proposal.</StaffNotice>}
         {!stale && !item.canPublish && item.state === "pending" && item.publicationStatus &&
           <StaffNotice>{publicationReason(item.publicationStatus, item.highRisk)}</StaffNotice>}
         {status && <StaffNotice announce>{status}</StaffNotice>}
@@ -87,16 +88,16 @@ export default async function ProposalReview({ params, searchParams }: { params:
         {item.base && <Card as="section" variant="subtle" className="space-y-3"><SectionHeader title="Base revision" /><RecordFields record={item.base} /></Card>}
         <Card as="section" className="space-y-3"><SectionHeader title="Proposed revision" /><RecordFields record={item.payload} /></Card>
       </div>
-      {(item.canReview || item.canPublish) && <Card as="section" className="space-y-3">
+      {(item.canReview || item.canPublish || item.canRejectUnchanged) && <Card as="section" className="space-y-3">
         <SectionHeader title="Review decision" action={<InfoTip topic="staff.review-queue" />} />
         {item.canReview && !stale && <form action={reviewResource}>
           <input type="hidden" name="id" value={item.id} /><input type="hidden" name="base" value={item.baseRevision ?? ""} /><input type="hidden" name="reason" value="" />
           <StaffSubmit name="decision" value={item.assignedToMe ? "release" : "claim"}>{item.assignedToMe ? "Release proposal" : "Claim proposal"}</StaffSubmit>
         </form>}
-        <ReviewDecisionForm id={item.id} base={item.baseRevision} stale={stale} canPublish={item.canPublish} canReject={item.canReview}
-          highRisk={item.highRisk} reasonRequired={resourcePublicationNeedsReason(item)} />
+        <ReviewDecisionForm id={item.id} base={item.baseRevision} stale={stale} canPublish={item.canPublish} canReject={item.canReview || !!item.canRejectUnchanged}
+          highRisk={item.highRisk} reasonRequired={item.reasonRequired} />
       </Card>}
-      {!item.canReview && !item.canPublish && !item.publicationStatus && item.state === "pending" && <StaffNotice>
+      {!item.canReview && !item.canPublish && !item.canRejectUnchanged && !item.publicationStatus && item.state === "pending" && <StaffNotice>
         {item.assigned && !item.assignedToMe ? "Another reviewer has claimed this item." : "Check the publishing policy and the permissions for this proposal."}
       </StaffNotice>}
       {item.decisions.length > 0 && <Card as="section" className="space-y-3">
