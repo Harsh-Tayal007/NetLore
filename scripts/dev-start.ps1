@@ -59,11 +59,17 @@ try {
     }
     Write-Output "Local PostgreSQL ready on loopback port $($settings.port)."
     if ($Mode -eq 'status') { exit 0 }
+    if ($Mode -in 'services','all') {
+        & $node.Source --import tsx scripts/dev-database.mjs $Mode $pidFile[2]
+        $schemaStatus = $LASTEXITCODE
+        if ($schemaStatus -ne 0 -and $Mode -eq 'all') { throw 'Managed startup stopped before launching services.' }
+    }
     if ($Mode -eq 'services') {
         & $node.Source scripts/dev-stack.mjs status
+        if ($schemaStatus -ne 0) { exit $schemaStatus }
         exit $LASTEXITCODE
     }
-    if ($Migrate) {
+    if ($Migrate -and $Mode -ne 'all') {
         & $npm.Source run db:migrate
         if ($LASTEXITCODE -ne 0) { throw 'Local database migration failed.' }
     }

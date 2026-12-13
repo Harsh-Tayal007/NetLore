@@ -74,7 +74,7 @@ export default async function Operations({ searchParams }: { searchParams: Promi
     <Card as="section" variant="raised" className="space-y-3">
       <SectionHeader title="Service health" />
       <dl className="divide-y divide-rule">
-        <ServiceHealthRow name="Database" status={dbReady ? "available" : "unavailable"} label={dbReady ? "Ready" : "Unavailable"} />
+        <ServiceHealthRow name="Database readiness" status={dbReady ? "available" : "unavailable"} label={dbReady ? "Readiness check passed" : "Unavailable"} />
         <ServiceHealthRow name="Worker heartbeat" {...(reporting.length > 1
           ? { status: "review", label: `${reporting.length} workers reported recently` }
           : worker ? workerStatus[worker.state]
@@ -86,7 +86,10 @@ export default async function Operations({ searchParams }: { searchParams: Promi
             : inspectionsReady ? "Ready" : "Awaiting verified inspection worker"} />
         <ServiceHealthRow name="External uptime monitor" status="unknown" label="Unconfigured" />
       </dl>
-      {reporting.length > 1 && <p className="text-meta text-ink-muted">Check for a worker left running from before the upgrade.</p>}
+      <p className="text-meta text-ink-muted">Readiness checks the minimum schema. Verify all migration checksums with
+        <code> npm run {process.env.NODE_ENV === "development" ? "dev:status" : "production:check"}</code> in the operator terminal.</p>
+      {reporting.length > 1 && <p className="text-meta text-ink-muted">Multiple workers reported within 90 seconds.
+        Check for a pre-upgrade worker before stopping it from its own terminal. A recent heartbeat alone does not identify the lock holder.</p>}
     </Card>
     {!snapshot ? <EmptyState message="Operational data is temporarily unavailable." /> : <>
       <Card as="section" className="space-y-3" aria-labelledby="operations-queue">

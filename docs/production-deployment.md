@@ -22,6 +22,38 @@ The image uses Node 22.24.0 and npm 11.6.1. Recheck current security releases be
 
 For the reference candidate use `NETLORE_NETWORK_TOOLS_ENABLED=0` and skip the fetch configuration. Use `0` or `1` for the readiness switch; set it to `1` when rehearsing worker-dependent features. Test exact production values with `npm run production:check` in a restricted operator environment holding both role URLs. `PASS` covers the named check, `FAIL` exits nonzero, `PENDING` requires evidence from the owner or target, and `DEFERRED` identifies an optional feature left off. A successful command leaves the release decision with the owner.
 
+## Private Linux host
+
+Start with 2 vCPU, 4 GiB RAM and 50 GiB persistent SSD for a small private trial. Prefer 4 vCPU and 8 GiB for on-host builds. These are sizing estimates. Measure build memory, disk growth and latency on the actual host. Install Docker Engine with Compose v2. Restrict administration to trusted operators. Keep PostgreSQL and ports 3000 and 5432 off the public network. Use an access-controlled network for staging. Caddy alone does not restrict the site to invited testers.
+
+Create `/etc/netlore` with mode 0700 and operator-only files with mode 0600. Use these file contents, replacing every placeholder, with distinct URL-safe passwords. Keep the PostgreSQL administrator password alone in `postgres.password`.
+
+```dotenv
+# staging.compose.env
+NETLORE_DOMAIN=<staging-hostname>
+NETLORE_WEB_ENV=/etc/netlore/web.env
+NETLORE_WORKER_ENV=/etc/netlore/worker.env
+NETLORE_MIGRATION_ENV=/etc/netlore/migrate.env
+NETLORE_POSTGRES_PASSWORD_FILE=/etc/netlore/postgres.password
+
+# web.env
+APP_ORIGIN=https://<staging-hostname>
+BETTER_AUTH_URL=https://<staging-hostname>
+BETTER_AUTH_SECRET=<new-random-secret>
+DATABASE_URL=postgresql://netlore_runtime:<runtime-password>@db:5432/netlore
+NETLORE_CONTACT_EMAIL=<operator-email>
+NETLORE_REQUIRE_WORKER=1
+LOCAL_AUTH_ENABLED=false
+
+# worker.env
+WORKER_DATABASE_URL=postgresql://netlore_worker:<worker-password>@db:5432/netlore
+
+# migrate.env
+MIGRATION_DATABASE_URL=postgresql://netlore_migrator:<migration-password>@db:5432/netlore
+```
+
+Compose forces network tools off and clears the worker's isolation flag. Keep them disabled. The preflight operator separately needs a restricted `NETLORE_BACKUP_DIR` and access to the service settings on the private network. Do not put migration or worker credentials in the web container.
+
 ## Initialize and rehearse
 
 Use an approved host, a new Compose project and fresh volumes for staging. Keep inbound traffic closed. The Compose interpolation file sets the domain and four protected file paths described above. Generate the auth secret with `node -p "require('node:crypto').randomBytes(32).toString('base64url')"`. Use distinct database passwords and the private hostname `db` in the container URLs.
@@ -29,21 +61,42 @@ Use an approved host, a new Compose project and fresh volumes for staging. Keep 
 On Linux, use the following after cloning the approved revision. Substitute the location of the protected interpolation file.
 
 ```bash
+set -euo pipefail
 stage=(compose --env-file /etc/netlore/staging.compose.env -p netlore-staging -f deploy/compose.yaml)
 docker "${stage[@]}" config --quiet
-docker "${stage[@]}" up -d db
+docker "${stage[@]}" up -d --wait db
 docker "${stage[@]}" exec db psql -U postgres -d netlore
 ```
 
-Provision the roles in `psql` as described below, then build and start the private services.
+On a fresh volume only, run these in `psql`. Enter the three matching passwords at the prompts.
+
+```sql
+\set ON_ERROR_STOP on
+CREATE ROLE netlore_migrator LOGIN;
+CREATE ROLE netlore_runtime LOGIN;
+CREATE ROLE netlore_worker LOGIN NOINHERIT;
+\password netlore_migrator
+\password netlore_runtime
+\password netlore_worker
+ALTER DATABASE netlore OWNER TO netlore_migrator;
+REVOKE CONNECT ON DATABASE netlore FROM PUBLIC;
+GRANT CONNECT ON DATABASE netlore TO netlore_runtime, netlore_worker;
+\q
+```
+
+For each approved release use the exact commit that passed CI. Preserve the last compatible images and verify a fresh backup before upgrades. Drain existing web and worker services for incompatible changes. Run this block once from the same Bash shell. The operator container applies the migration chain and worker grants before startup. A failed command stops the release.
 
 ```bash
 docker "${stage[@]}" build web worker migrate
-docker "${stage[@]}" run --rm migrate
-docker "${stage[@]}" run --rm migrate node --import tsx scripts/grant-worker.ts
-docker "${stage[@]}" up -d web worker
+docker "${stage[@]}" run --rm migrate sh -ec 'node --import tsx scripts/migrate.ts && node --import tsx scripts/grant-worker.ts'
+docker "${stage[@]}" up -d --wait --wait-timeout 180 web worker
 docker "${stage[@]}" ps
+docker "${stage[@]}" exec -T web node -e 'Promise.all(["live","ready"].map(async p=>{const r=await fetch("http://127.0.0.1:3000/api/health/"+p); console.log(p,r.status); if(!r.ok)process.exitCode=1}))'
 ```
+
+Before enabling ingress, provision the target Owner as described below and follow the [public catalog transfer](editorial-catalog-transfer.md) through validation, authenticated draft batches and review. Do not restore local accounts or private data. Point the staging hostname at the approved ingress, remove incorrect IPv6 records, enforce private access and verify the certificate challenge can reach Caddy. Only then run `docker "${stage[@]}" --profile approved-ingress up -d proxy`. Check HTTPS, canonical redirects and access denial outside the approved network. Keep ingress off if certificate validation and private access cannot both be arranged.
+
+Schedule daily verified database dumps and deletion-ledger exports from a restricted operator with private DB access. Encrypt and copy both off-host, alert on a missed backup, and test restoration before relying on them. From an independent probe with private access check HTTPS liveness and readiness every minute, alert on repeated failures and verify recovery notifications. See [backup and incident procedures](production-operations.md). Test a rollback to the retained web and worker images on a compatible schema before accepting the target.
 
 ```powershell
 $config = Read-Host 'Absolute path to the protected Compose interpolation file'

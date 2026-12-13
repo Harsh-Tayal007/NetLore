@@ -16,17 +16,22 @@ export async function readMigrations() {
   }));
 }
 
-export async function migrationStatus(pool: Pool) {
+export async function migrationPlan(pool: Pool) {
   const migrations = await readMigrations();
-  const { rows } = await pool.query<{ version: string; checksum: string }>(
+  const { rows: [info] } = await pool.query(`SELECT to_regclass('public.netlore_migration') IS NOT NULL AS tracked,
+    EXISTS (SELECT FROM pg_catalog.pg_tables WHERE schemaname NOT IN ('pg_catalog','information_schema')) AS populated`);
+  if (!info.tracked && info.populated) throw new Error("Applied migration history is missing in a populated database.");
+  const { rows } = info.tracked ? await pool.query<{ version: string; checksum: string }>(
     "SELECT version, checksum FROM public.netlore_migration ORDER BY version",
-  );
-  return {
-    current: rows.length === migrations.length && rows.every((row, index) =>
-      row.version === migrations[index]?.version && row.checksum === migrations[index]?.checksum),
-    applied: rows.length,
-    expected: migrations.length,
-  };
+  ) : { rows: [] };
+  const matches = rows.every((row, index) =>
+    row.version === migrations[index]?.version && row.checksum === migrations[index]?.checksum);
+  return { matches, applied: rows.length, expected: migrations.length, empty: !info.populated };
+}
+
+export async function migrationStatus(pool: Pool) {
+  const { matches, applied, expected } = await migrationPlan(pool);
+  return { current: matches && applied === expected, applied, expected };
 }
 
 export async function migrate(pool: Pool) {

@@ -1,6 +1,6 @@
 # NetLore 1.0.0-rc.1
 
-**Ready for an owner-authorized GitHub push and private staging configuration. Public launch blocked.** [GitHub and staging handoff](github-handoff.md) · [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
+**Private GitHub repository connected. Require a passing hosted check for the selected commit before private staging. Public launch blocked.** [Staging procedure](production-deployment.md) · [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
 
 ## Candidate scope
 
@@ -16,10 +16,10 @@ Production registration stays closed. Public email delivery and recovery require
 
 | Gate | Result |
 | --- | --- |
-| Repository preparation | Package and lockfile identify the prerelease. Local commits are authorized. GitHub visibility, licensing, release tagging and distribution remain owner gates. |
+| Repository preparation | Private GitHub repository connected. Verify the selected commit in Actions → NetLore checks → verify. Licensing, release tagging and distribution remain owner gates. |
 | Local technical verification | **PASS.** See the verification record below and the 7A–7F results in [WORK_STATUS.md](../WORK_STATUS.md). |
 | Owner acceptance | **PENDING.** Prior approvals for 4E, 4F and Phase 4.5 and the recorded desktop header, More sheet and Folder behavior remain in evidence. Other manual review stays open. |
-| Staging rehearsal | **PENDING.** Prior isolated PostgreSQL/Webpack HTTP and native restore rehearsal passed. Docker is unavailable on this machine. Compose execution, hosted CI, target credentials and editorial policy rehearsal still need the approved host and source revision. |
+| Staging rehearsal | **PENDING.** Prior isolated PostgreSQL/Webpack HTTP and native restore rehearsal passed. Docker is unavailable on this machine. Compose execution, target credentials and editorial policy rehearsal still need the approved host and source revision. |
 | Production preflight | The working database now has 48 matching migration checksums and the worker login can record lifecycle state. Target HTTPS/authentication, operator contact, backup storage, live worker and extension if enabled still need staging verification. |
 | Operations and legal | **PENDING.** Confirm TLS and proxy integrity, target capacity, external alerts, encrypted off-host restore and retention, legal approval and contact ownership. Test real email delivery before opening registration. |
 | Public launch authorization | **PENDING.** The owner must explicitly approve the release after reviewing these gates. |

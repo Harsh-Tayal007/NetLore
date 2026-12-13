@@ -53,7 +53,7 @@ With PowerShell 7 and the managed Windows PostgreSQL layout, apply the schema ex
 npm run dev:local:migrate
 ```
 
-For subsequent starts use `npm run dev:local` for PostgreSQL and Next.js, or `npm run dev:all` to include a [configured worker](docs/background-worker.md). Run `npm run dev:worker` in a separate terminal when Next.js is already running. Check the app, cluster and database-recorded heartbeat with `npm run dev:status`. Ctrl+C stops the programs launched by that invocation. To stop the configured local PostgreSQL cluster after clients disconnect, run `npm run db:stop`. Use `npm run db:status` for just the database.
+For subsequent starts use `npm run dev:local` for PostgreSQL and Next.js, or `npm run dev:all` for [managed schema checks, backed-up upgrades and worker grants](docs/local-development.md#windows-managed-startup) with a [configured worker](docs/background-worker.md). Run `npm run dev:worker` in a separate terminal when Next.js is already running. Check the app, schema, grants and heartbeat with `npm run dev:status`. Ctrl+C stops the programs launched by that invocation. To stop the configured local PostgreSQL cluster after clients disconnect, run `npm run db:stop`. Use `npm run db:status` for just the database.
 
 For externally managed PostgreSQL on Windows, Linux or macOS, start the database yourself, explicitly run `npm run db:migrate` when applying a schema update, then start the app with `npm run dev`. The default app address is [127.0.0.1:3000](http://127.0.0.1:3000/).
 

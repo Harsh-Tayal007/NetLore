@@ -1,5 +1,13 @@
 # NetLore work status
 
+## S3 hosted CI and private staging preparation · December 13, 2026
+
+- Private GitHub main is connected. Hosted checks exposed the missing npm 11 WASI lock entry, Docker bridge addresses rejected by the loopback seed guard and a stale test expecting Editor publication. Repaired the lock, switched CI to native disposable loopback PostgreSQL with restore, and asserted Editor denial before Admin approval. Use the [hosted check for the selected SHA](https://github.com/Harsh-Tayal007/NetLore/actions/workflows/check.yml) as the release gate.
+- [Managed Windows startup](docs/local-development.md#windows-managed-startup) verifies the cluster, checksums and worker permissions. Pending upgrades of existing databases require stopped clients and a fresh verified dump. Operations shows minimum readiness only. Use `npm run dev:status` for full local checks. No migration applied to working data.
+- Live check showed 48/48 matching checksums and current grants. Two workers reported. The newer process held the only worker lock. Stop the pre-upgrade worker from its original terminal and recheck after 90 seconds. Neither process was terminated.
+- 113 Resources, 20 Fandoms and 30 Archive entries published. No published Creators or Packs. The current backup verified, no staff batches in the last hour and no dependency receipt for the current manifest. [Confirm the dependency import and review drafts](docs/content/initial/README.md#complete-the-current-local-intake). No working import or publication ran.
+- Local lint, strict TypeScript and 19 disposable PostgreSQL tests passed across contributors, lifecycle, worker and production including restore. The [Linux Compose procedure](docs/production-deployment.md#private-linux-host) awaits an approved host. Docker/Caddy, protected HTTPS, clean account provisioning, mail, off-host recovery, alerts, rollback and owner device QA remain outstanding. No deployment or public launch.
+
 ## S1–S2 local acceptance and GitHub handoff · December 13, 2026
 
 **Ready for an owner-authorized GitHub push and private staging. Owner visual QA, hosted CI and target rehearsal pending.**

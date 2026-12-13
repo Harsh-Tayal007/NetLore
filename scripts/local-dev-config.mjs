@@ -25,7 +25,7 @@ export function requireLocalDatabase(value, role) {
 
 export function localSettings({ worker = false, migrate = false } = {}) {
   const env = readEnvironment([".env", ".env.development", ".env.local", ".env.development.local"]);
-  if (process.env.NODE_ENV && process.env.NODE_ENV !== "development") throw new Error("This command requires a development environment.");
+  if (env.NODE_ENV && env.NODE_ENV !== "development") throw new Error("This command requires a development environment.");
   const runtime = requireLocalDatabase(env.DATABASE_URL, "netlore_runtime");
   let origin;
   try { origin = new URL(env.APP_ORIGIN); } catch { throw new Error("Set a valid loopback APP_ORIGIN."); }
