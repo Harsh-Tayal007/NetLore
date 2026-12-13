@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import { authError, authUnavailable } from "../platform/auth/requests";
 import type { getAuthRuntime } from "../platform/auth/runtime";
-import { decodeTransfer, duplicatePolicy, MAX_FILE_BYTES, transferFormat } from "./transfer-data";
+import { decodeTransfer, duplicatePolicy, transferMiB, transferFormat } from "./transfer-data";
 import { ExportLimit, parseTransfer, serializeTransfer } from "./transfer-formats";
 import { commitImport, exportLibrary, previewImport, TransferConflict } from "./transfer-repository";
 
@@ -20,7 +20,7 @@ async function readUpload(request: Request) {
       const { done, value } = await reader.read();
       if (done) return Buffer.concat(chunks, size);
       size += value.byteLength;
-      if (size > MAX_FILE_BYTES) {
+      if (size > transferMiB() * 1024 * 1024) {
         await reader.cancel();
         return null;
       }
@@ -42,9 +42,10 @@ export async function handleImport(request: Request, runtime: Runtime) {
     const key = z.uuid().nullable().safeParse(request.headers.get("x-netlore-import-key"));
     if (!format.success || !policy.success || !key.success) return authError(400, "INVALID_IMPORT_OPTIONS", "Choose a supported format and duplicate policy.");
     if (request.headers.get("content-type") !== "application/octet-stream") return authError(415, "INVALID_CONTENT_TYPE", "Send a bookmark file.");
-    if (Number(request.headers.get("content-length")) > MAX_FILE_BYTES) return authError(413, "FILE_TOO_LARGE", "Files must be at most 5 MiB.");
+    const sizeError = () => authError(413, "FILE_TOO_LARGE", `Files must be at most ${transferMiB()} MiB.`);
+    if (Number(request.headers.get("content-length")) > transferMiB() * 1024 * 1024) return sizeError();
     const bytes = await readUpload(request).catch(() => undefined);
-    if (bytes === null) return authError(413, "FILE_TOO_LARGE", "Files must be at most 5 MiB.");
+    if (bytes === null) return sizeError();
     const source = bytes && decodeTransfer(bytes);
     if (!bytes || source == null) return authError(422, "INVALID_FILE", "Use a readable UTF-8 file.");
     const { bundle, rows, errors, issues } = parseTransfer(source, format.data);
@@ -67,6 +68,7 @@ export async function handleExport(request: Request, runtime: Runtime) {
     if (!format.success) return authError(400, "INVALID_FORMAT", "Choose JSON, CSV, or HTML.");
     const bundle = await exportLibrary(runtime.db, session.user.id, format.data);
     const source = serializeTransfer(bundle, format.data);
+    if (Buffer.byteLength(source) > transferMiB() * 1024 * 1024) throw new ExportLimit(`The output exceeds ${transferMiB()} MiB.`);
     return new Response(source, { headers: {
       ...privateHeaders, "Content-Type": `${contentTypes[format.data]}; charset=utf-8`,
       "Content-Disposition": `attachment; filename="netlore-bookmarks.${format.data}"`,

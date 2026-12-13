@@ -1,9 +1,25 @@
-import type { Pool } from "pg";
+import type { Pool, PoolClient } from "pg";
 
 export const workerRole = "netlore_worker";
 type Claim = { id: string; lease_token: string };
 
-export function connectQueue(pool: Pool, worker: string, version: string) {
+export async function acquireWorkerLock(lock: PoolClient, scheduled = false) {
+  const { rows: [identity] } = await lock.query<{ allowed: boolean; lifecycle: boolean }>(`
+    SELECT current_user = $1 AND session_user = $1 AND NOT r.rolsuper AND NOT r.rolcreaterole
+      AND NOT r.rolcreatedb AND NOT r.rolreplication AND NOT r.rolbypassrls
+      AND NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid) AS allowed,
+      COALESCE(has_function_privilege(to_regprocedure($2), 'EXECUTE'), false) AS lifecycle
+    FROM pg_catalog.pg_roles r WHERE r.rolname = current_user
+  `, [workerRole, scheduled ? "netlore_jobs.start_schedule(uuid,timestamptz)" : "netlore_jobs.end_worker(uuid,boolean)"]);
+  if (!identity?.allowed) return "disallowed_database_role";
+  if (!identity.lifecycle) return "lifecycle_unavailable";
+  const { rows: [lease] } = await lock.query<{ acquired: boolean }>(
+    "SELECT pg_try_advisory_lock(1432678297, 243947) AS acquired",
+  );
+  return lease.acquired ? "acquired" : "busy";
+}
+
+export function connectQueue(pool: Pool | PoolClient, worker: string, version: string) {
   return {
     async heartbeat() {
       await pool.query("SELECT netlore_jobs.record_heartbeat($1, $2)", [worker, version]);

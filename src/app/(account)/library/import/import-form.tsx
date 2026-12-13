@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { BookmarkFormatSelect } from "../../../../components/bookmark-format-select";
 import { Button } from "../../../../components/ui/button";
 import { WorkflowSteps } from "../../../../components/ui/workflow-steps";
-import { formats, MAX_FILE_BYTES, type DuplicatePolicy, type ImportCounts, type TransferFormat, type TransferIssue } from "../../../../modules/library/transfer-data";
+import { formats, type DuplicatePolicy, type ImportCounts, type TransferFormat, type TransferIssue } from "../../../../modules/library/transfer-data";
 
 type Preview = ImportCounts & { id: string };
 type InvalidFile = { rows: number; errors: number; issues: TransferIssue[] };
 
-export function ImportForm() {
+export function ImportForm({ limitMiB }: { limitMiB: number }) {
   const [file, setFile] = useState<File>();
   const [format, setFormat] = useState<TransferFormat>("json");
   const [policy, setPolicy] = useState<DuplicatePolicy>("skip");
@@ -36,8 +36,8 @@ export function ImportForm() {
 
   async function send(key?: string) {
     if (pending || !file) return;
-    if (file.size > MAX_FILE_BYTES) {
-      setMessage("Files must be at most 5 MiB.");
+    if (file.size > limitMiB * 1024 * 1024) {
+      setMessage(`Files must be at most ${limitMiB} MiB.`);
       return;
     }
     setPending(true);

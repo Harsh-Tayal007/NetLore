@@ -1,5 +1,21 @@
 # NetLore work status
 
+## Vercel Hobby + Neon Free · December 13, 2026
+
+**VERCEL + NEON FREE STAGING READY** for private configuration · [Operator steps, budgets and rollback](docs/free-staging.md). Hosted verification and owner QA pending. No accounts, deployment, expenditure, local migrations or publication.
+
+- Two protected projects separate the pooled runtime from the direct, private hourly function. Scheduled grants exclude network work. The worker shares the persistent lock and existing queue, caps claims at eight, coalesces duplicate ticks and records success/failure in migration 050. Operations and readiness distinguish scheduled maintenance. Docker retains persistent mode.
+- Local verification passed after correcting test expectations and a lint issue. 41 focused unit checks, 59 checks across ten disposable PostgreSQL suites (including migration checksums, role isolation, concurrency, recovery, catalog transfer and restore), lint, strict TypeScript and one isolated Node 22.24 Webpack build. Both JSON configs validated against Vercel's schema. Eight PowerShell blocks parsed. Build traces include share-card fonts and wordmarks.
+- Revalidated the 228-record public manifest below. Development remains at 049. Rehearse Neon grants, TLS, pooled RLS, protection on both aliases, cold starts, actual scheduled delivery, PNG text, backup and restore before accepting staging. Keep registration, extension and network fetching off. Production launch remains blocked. See [Actions](https://github.com/Harsh-Tayal007/NetLore/actions/workflows/check.yml) for hosted CI.
+
+## Staging release bundle · December 13, 2026
+
+**STAGING RELEASE BUNDLE READY** · [e142f71](https://github.com/Harsh-Tayal007/NetLore/actions/runs/49111227459) · [Private staging runbook](docs/staging-release.md). No deployment, working-data changes, publication or Git history changes.
+
+- Restricted local folder `%LOCALAPPDATA%\NetLore\staging-e142f71-20261213T132736Z` contains release.json, STAGING.md, the public catalog with checksum and a separate private backup. Transfer only the catalog pair. The 997,645-byte dump passed SHA-256 and pg_restore listing (1,117 entries). The live dump was not restored.
+- Validated 228 published records against public database projections (113 Resources, 20 Fandoms, 30 Archive entries, 50 Creators, 15 Packs). Privacy checks passed. Catalog and lifecycle tests passed on disposable PostgreSQL. Live status showed 49/49 matching migrations, grants current, web live, worker offline. Start the local worker with `npm run dev:worker` when needed. Configure the [managed upgrade backup settings](docs/local-development.md#windows-managed-startup) before future local migrations.
+- Static Compose, Docker stage, network and route checks passed. Seven runbook shell blocks passed syntax checks. Docker, Caddy and Railway runtime rehearsals pending. Require protected HTTPS, clean target Owner provisioning, running worker, off-host restore and alert drills, rollback and owner QA. Production signup stays closed pending real transactional email and launch approval. Isolated fetch remains disabled.
+
 ## Reject accidental Resource copies · December 13, 2026
 
 - Migration 049 and the review page let Trusted Owners and Admins reject their own unclaimed, unreviewed, unchanged edits with an audited reason. Compares the full proposal with its original published base even when stale. Independent mode, publication, claim, revert and high-risk restrictions remain intact.

@@ -75,7 +75,7 @@ npm run owner:bootstrap -- 'your_profile_handle'
 | Editorial data | [Content Studio](docs/content/initial/README.md) and [public catalog transfer](docs/editorial-catalog-transfer.md) |
 | Production build and preflight | `npm run build:production`, `npm run production:check`, and [private staging setup](docs/production-deployment.md) |
 
-The [staging comparison](docs/staging-options.md) covers the existing Compose stack, Railway and Vercel with Neon. Keep repositories and staging private pending licensing and release approval.
+For ₹0 private staging follow [Vercel Hobby and Neon Free](docs/free-staging.md). Use two protected projects, a pooled web login and a private hourly maintenance function with a direct worker login. Apply migration 050 and scheduled grants from a separate operator checkout. Never use the development dump. The [staging comparison](docs/staging-options.md) also covers Compose and Railway with the persistent worker. Keep repositories and staging private pending licensing and release approval.
 
 ## Project layout
 

@@ -83,6 +83,14 @@ test("operations guards the snapshot and distinguishes recorded zero from missin
   expect(html).toContain("No verified worker");
   expect(html).toContain("0 created");
   expect(html).toContain("No record");
+  vi.stubEnv("NETLORE_WORKER_MODE", "scheduled");
+  try {
+    const scheduled = renderToStaticMarkup(await query());
+    expect(scheduled).toContain("Awaiting first run");
+    expect(scheduled).toContain("Next scheduled hour");
+    expect(scheduled).not.toContain("No heartbeat recorded");
+    expect(scheduled).not.toContain("Worker instances");
+  } finally { vi.unstubAllEnvs(); }
 });
 
 test("operations shows the same inspection readiness gate as the network tools", async () => {

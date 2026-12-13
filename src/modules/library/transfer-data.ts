@@ -4,6 +4,8 @@ import { parseTags } from "./input";
 import { MAX_COLLECTIONS, MAX_COLLECTION_TITLE, MAX_NOTE, MAX_TAG_LENGTH, MAX_TAGS, MAX_TITLE } from "./types";
 
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+// Keep buffered requests and responses under the Hobby function payload cap.
+export const transferMiB = () => process.env.VERCEL === "1" ? 4 : 5;
 export const MAX_ROWS = 5000;
 export const MAX_DEPTH = 8;
 export const transferFormat = z.enum(["json", "csv", "html"]);

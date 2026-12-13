@@ -49,6 +49,9 @@ export default function config(phase: string): NextConfig {
   }
   return {
     pageExtensions, headers: responseHeaders(true), typescript: { tsconfigPath: "tsconfig.build.json" },
+    outputFileTracingIncludes: {
+      "/api/share/card/**": ["./public/branding/wordmark-*.svg", "./public/fonts/fonts.conf", "./public/fonts/ibm-plex-sans-latin-wght-normal.woff2"],
+    },
     ...(process.env.NETLORE_ISOLATED_BUILD === "1"
       ? { distDir: ".next-production", typescript: { tsconfigPath: "tsconfig.production.json" } } : {}),
   };

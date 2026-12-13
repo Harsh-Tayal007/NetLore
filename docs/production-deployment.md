@@ -1,5 +1,7 @@
 # Production deployment rehearsal
 
+For **private Vercel and Neon staging**, follow the [free staging runbook](free-staging.md) instead of the persistent-worker steps below. Its required readiness check uses the latest scheduled maintenance result. Never give Vercel the migration URL.
+
 The reference starts a web app and a separate worker against PostgreSQL on an internal Compose network. Only the explicitly selected ingress profile publishes ports. See the [provider comparison](staging-options.md) for Railway and Vercel with managed PostgreSQL. Use the Compose workflow below to rehearse on the approved private target.
 
 The image uses Node 22.24.0 and npm 11.6.1. Recheck current security releases before deploying. Use the same approved HTTPS origin at build and runtime. The build uses an unreachable PostgreSQL endpoint and an ephemeral build credential. Keep the real environment files and secrets outside the build context. The app and worker run as the unprivileged `node` user. The base Compose stack leaves outbound monitoring disabled. A separately attested [Linux fetch service](fetch-isolation.md) is required to enable it.

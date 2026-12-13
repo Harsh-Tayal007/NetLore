@@ -5,7 +5,9 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 import { Pool } from "pg";
-import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
+import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
+import { scheduledBatch } from "../worker/scheduled";
+import { databaseReady } from "../src/modules/platform/health";
 import { createAppDb, withOwner } from "../src/db/database";
 import { migrate } from "../src/db/migrations";
 import { databaseUrl } from "../src/modules/platform/auth/config";
@@ -39,6 +41,7 @@ beforeAll(async () => {
 beforeEach(async () => {
   await ddl.query(`
     DELETE FROM netlore_jobs.job;
+    DELETE FROM netlore_jobs.schedule_status;
     DELETE FROM netlore_jobs.worker_heartbeat;
     DELETE FROM netlore_jobs.monitor_permission;
     UPDATE netlore_jobs.monitor_dispatch SET next_run_at = clock_timestamp() - interval '1 minute';
@@ -61,6 +64,42 @@ async function seedJob(maxAttempts = 5) {
   `, [randomUUID(), maxAttempts]);
   return row.id;
 }
+
+test("scheduled grants, overlap, bounded claims, replay and failed maintenance readiness", async () => {
+  vi.stubEnv("NETLORE_WORKER_MODE", "scheduled");
+  const tick = new Date();
+  const next = () => new Date(tick.getTime() + 3600000);
+  const locker = await worker.connect();
+  try {
+    await ddl.query(await readFile(new URL("../worker/grant-scheduled.sql", import.meta.url), "utf8"));
+    await expect(runtime.query("SELECT netlore_jobs.start_schedule(gen_random_uuid(),now())")).rejects.toMatchObject({code:"42501"});
+    await expect(worker.query("SELECT netlore_jobs.claim_monitor(gen_random_uuid())")).rejects.toMatchObject({code:"42501"});
+    await expect(scheduledBatch(runtime, tick)).rejects.toMatchObject({code:"42501"});
+    expect(await databaseReady(runtime, true)).toBe(false);
+    await locker.query("SELECT pg_advisory_lock(1432678297,243947)");
+    expect(await scheduledBatch(worker, tick)).toBe("busy");
+    await locker.query("SELECT pg_advisory_unlock(1432678297,243947)");
+    for (let i=0; i<10; i++) await seedJob();
+    const runs = await Promise.all([scheduledBatch(worker, tick), scheduledBatch(worker, tick)]);
+    expect(runs.filter(r => r === "completed")).toHaveLength(1);
+    expect(await scheduledBatch(worker, tick)).toBe("duplicate");
+    expect((await ddl.query("SELECT FROM netlore_jobs.job WHERE state='done'")).rowCount).toBe(8);
+    expect(await databaseReady(runtime, true)).toBe(true);
+    await ddl.query("REVOKE EXECUTE ON FUNCTION netlore_jobs.run_claim(uuid,uuid,uuid) FROM netlore_worker");
+    await expect(scheduledBatch(worker, next())).rejects.toMatchObject({code:"42501"});
+    expect((await ddl.query("SELECT FROM netlore_jobs.job WHERE state='queued' AND last_error_code='handler_failed'")).rowCount).toBe(1);
+    expect(await databaseReady(runtime, true)).toBe(false);
+    await ddl.query(await readFile(new URL("../worker/grant-scheduled.sql", import.meta.url), "utf8"));
+    await scheduledBatch(worker, new Date(tick.getTime() + 7200000));
+    expect(await databaseReady(runtime, true)).toBe(true);
+    await ddl.query("UPDATE netlore_jobs.schedule_status SET succeeded_at=now()-interval '91 minutes', failed_at=NULL");
+    expect(await databaseReady(runtime, true)).toBe(false);
+  } finally {
+    locker.release(true);
+    vi.unstubAllEnvs();
+    await ddl.query(await readFile(new URL("../worker/grant.sql", import.meta.url), "utf8"));
+  }
+});
 
 test("the worker gets only queue operations and the web runtime cannot call them", async () => {
   await expect(runtime.query("SELECT netlore_jobs.schedule_due()")).rejects.toMatchObject({ code: "42501" });

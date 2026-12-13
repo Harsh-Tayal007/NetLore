@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Pool, type PoolClient } from "pg";
 import { version } from "../package.json";
 import { databaseUrl } from "../src/modules/platform/auth/config";
-import { connectQueue, workerRole } from "./queue";
+import { acquireWorkerLock, connectQueue, workerRole } from "./queue";
 import { runWorker, workerConcurrency } from "./run";
 import { connectMonitor } from "./monitor";
 
@@ -53,28 +53,13 @@ async function main() {
     lock = await pool.connect();
     lock.on("error", loseLock);
     lock.on("end", loseLock);
-    const { rows: [identity] } = await lock.query<{ allowed: boolean; lifecycle: boolean }>(`
-      SELECT current_user = $1 AND session_user = $1 AND NOT r.rolsuper AND NOT r.rolcreaterole
-        AND NOT r.rolcreatedb AND NOT r.rolreplication AND NOT r.rolbypassrls
-        AND NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members m WHERE m.member = r.oid) AS allowed,
-        CASE WHEN to_regprocedure('netlore_jobs.end_worker(uuid,boolean)') IS NULL THEN false
-          ELSE has_function_privilege('netlore_jobs.end_worker(uuid,boolean)', 'EXECUTE') END AS lifecycle
-      FROM pg_catalog.pg_roles r WHERE r.rolname = current_user
-    `, [workerRole]);
-    if (!identity?.allowed) {
-      report("error", "worker.disallowed_database_role");
+    const state = await acquireWorkerLock(lock);
+    if (state !== "acquired" && state !== "busy") {
+      report("error", `worker.${state}`);
       process.exitCode = 1;
       return;
     }
-    if (!identity.lifecycle) {
-      report("error", "worker.lifecycle_unavailable");
-      process.exitCode = 1;
-      return;
-    }
-    const { rows: [lease] } = await lock.query<{ acquired: boolean }>(
-      "SELECT pg_try_advisory_lock(1432678297, 243947) AS acquired",
-    );
-    if (!lease.acquired) {
+    if (state === "busy") {
       report("info", "worker.already_running");
       if (process.connected) process.send?.({ type: "worker.already_running" });
       return;

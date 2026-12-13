@@ -17,6 +17,12 @@ export function databaseUrl(value: string | undefined, role: string) {
   ) {
     throw new Error(`Use a PostgreSQL URL for the ${role} role and a dedicated database.`);
   }
+  if (url.hostname.endsWith(".neon.tech")) {
+    const pooled = url.hostname.split(".")[0].endsWith("-pooler");
+    if (!url.password || url.search !== "?sslmode=verify-full" || url.hash || (role !== runtimeRole && pooled)) {
+      throw new Error("Use verified TLS on Neon and direct connections for migration and worker logins.");
+    }
+  }
   return parsed.data;
 }
 
@@ -56,6 +62,12 @@ export function loadRuntimeConfig(env: Record<string, string | undefined>) {
     throw new Error("Production requires a randomly generated BETTER_AUTH_SECRET.");
   }
 
+  const database = databaseUrl(env.DATABASE_URL, runtimeRole);
+  if (env.VERCEL === "1" && (!new URL(database).hostname.match(/-pooler\..+\.neon\.tech$/)
+    || env.WORKER_DATABASE_URL || env.MIGRATION_DATABASE_URL || env.NETLORE_FETCH_TOKEN
+    || env.NETLORE_NETWORK_TOOLS_ENABLED === "1" || env.NETLORE_FETCH_EGRESS_VERIFIED === "1")) {
+    throw new Error("Vercel requires the pooled Neon runtime login and disabled network tools.");
+  }
   const registrationOpen = env.NODE_ENV === "development" && loopback && settings.LOCAL_AUTH_ENABLED === "true";
   const { SMTP_HOST: host, SMTP_PORT: port, SMTP_FROM: from } = settings;
   if ([host, port, from].some(Boolean) && !(host && port && from)) {
@@ -63,7 +75,7 @@ export function loadRuntimeConfig(env: Record<string, string | undefined>) {
   }
 
   return {
-    database: databaseUrl(env.DATABASE_URL, runtimeRole),
+    database,
     origin: origin.origin,
     secret: settings.BETTER_AUTH_SECRET,
     registrationOpen,

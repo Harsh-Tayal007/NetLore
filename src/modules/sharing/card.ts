@@ -3,6 +3,9 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { shareLayouts, shareTargets, type CardTheme, type ShareLayout, type ShareRecord } from "./model";
 
+// Fontconfig initializes lazily on the first SVG text render.
+if (process.env.VERCEL === "1") process.env.FONTCONFIG_FILE = join(process.cwd(), "public", "fonts", "fonts.conf");
+
 const palettes = {
   light: { paper:"#F2F5FB", surface:"#FFFFFF", ink:"#101521", muted:"#4A5568", line:"#D4DEEF" },
   dark: { paper:"#070A12", surface:"#121828", ink:"#EEF2FA", muted:"#A9B4CA", line:"#2D3A53" },
@@ -64,7 +67,7 @@ export function shareCardSvg(record: ShareRecord, layout: ShareLayout, theme: Ca
       <rect width="84" height="84" rx="19" stroke-opacity=".4"/>${motifs[record.kind]}
     </g>
     <g transform="translate(${x},${small ? 47 : 70}) scale(${small ? .59 : .83})">${wordmarks[theme]}</g>
-    <g font-family="Segoe UI, Arial, sans-serif">
+    <g font-family="Segoe UI, Arial, IBM Plex Sans, sans-serif">
       <text x="${x}" y="${square ? 244 : small ? 135 : 171}" fill="${accent}" font-size="${small ? 18 : 25}" font-weight="600">${xml(cardLines(`${shareTargets[record.kind].label} · ${record.category}`,small ? 42 : 54,1)[0] ?? "")}</text>
       ${title.map((line,index) => `<text x="${x}" y="${titleY+index*titleSize*1.1}" font-size="${titleSize}" font-weight="700" fill="${palette.ink}">${xml(line)}</text>`).join("")}
       ${description.map((line,index) => `<text x="${x}" y="${bodyY+index*bodySize*1.35}" font-size="${bodySize}" fill="${palette.muted}">${xml(line)}</text>`).join("")}

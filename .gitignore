@@ -1,6 +1,7 @@
 node_modules/
 .next/
 .next-production/
+.vercel/
 # Generated builds, disposable clusters, portable tools, and local editorial receipts.
 out/
 editorial-catalog*.json

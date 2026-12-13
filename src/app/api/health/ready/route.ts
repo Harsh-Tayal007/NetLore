@@ -5,7 +5,8 @@ export const runtime = "nodejs";
 
 export async function GET() {
   try {
-    return healthResponse(await databaseReady(getAuthRuntime()?.pool ?? null, process.env.NETLORE_REQUIRE_WORKER === "1"));
+    const required = process.env.NETLORE_REQUIRE_WORKER === "1" || process.env.NETLORE_WORKER_MODE === "scheduled";
+    return healthResponse(await databaseReady(getAuthRuntime()?.pool ?? null, required));
   } catch {
     return healthResponse(false);
   }

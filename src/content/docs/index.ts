@@ -85,7 +85,7 @@ export const docs = [
     section("import-export", "Import and export", "Move bookmarks using Netscape HTML, CSV, or NetLore JSON.",
       "Preview the import before committing it. Use JSON to retain notes, tags, collection memberships, order, and dates. HTML can repeat links filed in multiple collections and CSV flattens collections.",
       "Library import sends the file to NetLore for private preview and import. Keep exported files private.",
-      { limits: ["5 MiB, 5,000 rows, and eight folder levels per file.", "An import preview expires after 24 hours."],
+      { limits: ["4 MiB on Vercel or 5 MiB self-hosted, 5,000 rows, and eight folder levels per file.", "An import preview expires after 24 hours."],
         workflow: [
           { title: "Choose a format", detail: "Select bookmark HTML, CSV, or NetLore JSON." },
           { title: "Preview the import", detail: "Review the rows, errors, and duplicates." },
@@ -304,7 +304,7 @@ export const docs = [
         { title: "Appeal when eligible", detail: "A different reviewer considers the appeal and can restore the entry when appropriate." },
       ] }),
     section("system-status", "System status", "The staff console reports session and database readiness.",
-      "Admin → Operations shows database readiness, worker heartbeats, queue states, recorded resource checks, and separate readiness for isolated fetch and network tools. Deployments can require a recent worker heartbeat for readiness. Open a resource in Admin to review its recorded checks. External uptime is configured separately by the operator.", staffPrivacy),
+      "Admin → Operations shows database readiness, queued and failed jobs, and optional service status. Persistent workers report heartbeats. Scheduled workers show the last success, last failure and next expected hour. Required maintenance must succeed within 90 minutes. Resource checks and network tools stay disabled in scheduled mode.", staffPrivacy),
   ] },
   { slug: "platform", title: "Platform", summary: "Privacy, prototype terms, and directory terminology.", sections: [
     section("navigation", "Navigation and search", "Use the desktop menu or mobile Dock to open NetLore's main areas.",

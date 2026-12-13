@@ -11,11 +11,13 @@ function initializeAuth() {
   const settings = loadRuntimeConfig(process.env);
   if (!settings) return null;
 
+  const managed = new URL(settings.database).hostname.endsWith(".neon.tech");
   const pool = new Pool({
     connectionString: settings.database,
-    max: 5,
-    connectionTimeoutMillis: 3000,
-    statement_timeout: 5000,
+    max: managed ? 3 : 5,
+    connectionTimeoutMillis: managed ? 8000 : 3000,
+    // PgBouncer rejects statement_timeout in startup packets. Set it on the Neon role.
+    ...(managed ? { idleTimeoutMillis: 5000, allowExitOnIdle: true } : { statement_timeout: 5000 }),
     query_timeout: 5000,
   });
   pool.on("error", () => console.error("NetLore lost an idle database connection."));

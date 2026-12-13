@@ -58,6 +58,10 @@ export default async function Operations({ searchParams }: { searchParams: Promi
     inspectionsConfigured ? networkToolsReady(pool).catch(() => null) : false,
     searchParams,
   ]);
+  const scheduled = process.env.NETLORE_WORKER_MODE === "scheduled";
+  const schedule = snapshot?.schedule;
+  const nextHour = new Date();
+  nextHour.setUTCMinutes(60, 0, 0);
   const reporting = snapshot?.workers.filter(({ state }) => state === "recent") ?? [];
   const worker = reporting[0] ?? snapshot?.workers[0];
   const recentMaintenance = snapshot?.recentJobs.find((job) => job.kind === "recover_expired_leases");
@@ -75,12 +79,15 @@ export default async function Operations({ searchParams }: { searchParams: Promi
       <SectionHeader title="Service health" />
       <dl className="divide-y divide-rule">
         <ServiceHealthRow name="Database readiness" status={dbReady ? "available" : "unavailable"} label={dbReady ? "Readiness check passed" : "Unavailable"} />
-        <ServiceHealthRow name="Worker heartbeat" {...(reporting.length > 1
+        {scheduled ? <ServiceHealthRow name="Scheduled worker" status={schedule?.ready ? "available" : "unavailable"}
+          label={!snapshot ? "Unavailable" : !schedule ? "Awaiting first run" : schedule.ready ? "Maintenance current"
+            : schedule.running ? "Running · awaiting success" : "Check failed, interrupted or overdue maintenance"} />
+        : <ServiceHealthRow name="Persistent worker heartbeat" {...(reporting.length > 1
           ? { status: "review", label: `${reporting.length} workers reported recently` }
           : worker ? workerStatus[worker.state]
-            : { status: "unknown", label: snapshot ? "No heartbeat recorded" : "Unavailable" })} />
-        <ServiceHealthRow name="Isolated fetch" status={snapshot?.fetchReady ? "available" : "unknown"}
-          label={snapshot ? snapshot.fetchReady ? "Ready" : "No verified worker" : "Unavailable"} />
+            : { status: "unknown", label: snapshot ? "No heartbeat recorded" : "Unavailable" })} />}
+        <ServiceHealthRow name="Isolated fetch" status={!scheduled && snapshot?.fetchReady ? "available" : "unknown"}
+          label={scheduled ? "Disabled" : snapshot ? snapshot.fetchReady ? "Ready" : "No verified worker" : "Unavailable"} />
         <ServiceHealthRow name="Network tools" status={inspectionsReady ? "available" : "unknown"}
           label={!inspectionsConfigured ? "Disabled" : inspectionsReady === null ? "Unavailable"
             : inspectionsReady ? "Ready" : "Awaiting verified inspection worker"} />
@@ -88,7 +95,7 @@ export default async function Operations({ searchParams }: { searchParams: Promi
       </dl>
       <p className="text-meta text-ink-muted">Readiness checks the minimum schema. Verify all migration checksums with
         <code> npm run {process.env.NODE_ENV === "development" ? "dev:status" : "production:check"}</code> in the operator terminal.</p>
-      {reporting.length > 1 && <p className="text-meta text-ink-muted">Multiple workers reported within 90 seconds.
+      {!scheduled && reporting.length > 1 && <p className="text-meta text-ink-muted">Multiple workers reported within 90 seconds.
         Check for a pre-upgrade worker before stopping it from its own terminal. A recent heartbeat alone does not identify the lock holder.</p>}
     </Card>
     {!snapshot ? <EmptyState message="Operational data is temporarily unavailable." /> : <>
@@ -118,6 +125,15 @@ export default async function Operations({ searchParams }: { searchParams: Promi
           </dl>
         </Card>
         <Card as="section" className="space-y-3">
+          {scheduled ? <>
+            <SectionHeader title="Hourly maintenance" description="Expected hourly in UTC. Delivery can vary by 15 minutes." />
+            <dl className="staff-details">
+              <div><dt>Last start</dt><dd><Time at={schedule?.started} /></dd></div>
+              <div><dt>Last success</dt><dd><Time at={schedule?.success} /></dd></div>
+              <div><dt>Last failure</dt><dd><Time at={schedule?.failure} /></dd></div>
+              <div><dt>Next scheduled hour</dt><dd><Time at={nextHour.toISOString()} /></dd></div>
+            </dl>
+          </> : <>
           <SectionHeader title="Worker instances" description="Up to 12 most recent heartbeats." />
           {snapshot.workers.length ? <ul role="list" className="record-list">
             {snapshot.workers.map((item) => <li className="record-row" key={item.id}>
@@ -125,6 +141,7 @@ export default async function Operations({ searchParams }: { searchParams: Promi
               <div><StatusMark {...workerStatus[item.state]} /><p><Time at={item.lastSeenAt} /></p></div>
             </li>)}
           </ul> : <p className="text-ink-muted">No worker heartbeats recorded.</p>}
+          </>}
         </Card>
       </div>
       <Card as="section" className="space-y-3">

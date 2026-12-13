@@ -55,7 +55,7 @@ beforeAll(async () => {
   if (typeof before === "string") throw new Error("Expected legacy fixture.");
   const previous = await readCollectionShare(pool,before.token);
   expect(await migrate(ddl)).toEqual(["046_bookmark_share_snapshots.sql", "047_worker_lifecycle.sql", "048_catalog_category_transfer.sql",
-    "049_reject_unchanged_resource_edits.sql"]);
+    "049_reject_unchanged_resource_edits.sql", "050_scheduled_worker.sql"]);
   expect(await readCollectionShare(pool,before.token)).toEqual(previous);
 },20000);
 

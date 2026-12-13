@@ -5,7 +5,7 @@ import { Card } from "../../../../components/ui/card";
 import { DocHelp } from "../../../../components/ui/doc-help";
 import { InfoTip } from "../../../../components/ui/info-tip";
 import { PageHeader } from "../../../../components/ui/page-header";
-import { formats, transferFormat } from "../../../../modules/library/transfer-data";
+import { formats, transferFormat, transferMiB } from "../../../../modules/library/transfer-data";
 import { getAuthRuntime } from "../../../../modules/platform/auth/runtime";
 import { ImportForm } from "./import-form";
 
@@ -20,8 +20,8 @@ export default async function LibraryTransferPage() {
     {session ? <div className="library-transfer-grid">
       <Card as="section" className="space-y-3" aria-labelledby="import-heading">
         <h2 id="import-heading" className="text-section font-semibold">Import bookmarks</h2>
-        <p>Preview a UTF-8 file up to 5 MiB and 5,000 bookmarks. Folders can be eight levels deep.</p>
-        <ImportForm />
+        <p>Preview a UTF-8 file up to {transferMiB()} MiB and 5,000 bookmarks. Folders can be eight levels deep.</p>
+        <ImportForm limitMiB={transferMiB()} />
         <DocHelp topic="library.import-export" label="Formats, limits, and privacy" />
       </Card>
       <Card as="section" variant="subtle" className="space-y-3" aria-labelledby="export-heading">

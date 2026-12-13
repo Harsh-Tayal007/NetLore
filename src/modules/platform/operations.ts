@@ -2,6 +2,7 @@ import type { Pool } from "pg";
 
 type JobKind = "recover_expired_leases" | "observe_resource";
 export type OperationsSnapshot = {
+  schedule?: { started: string; success: string | null; failure: string | null; running: boolean; ready: boolean } | null;
   measuredAt: string;
   canRetry: boolean;
   fetchReady: boolean;
@@ -19,5 +20,9 @@ export async function readOperations(pool: Pool, sessionId: string) {
   const { rows: [row] } = await pool.query<{ snapshot: OperationsSnapshot | null }>(
     "SELECT public.operations_snapshot($1) AS snapshot", [sessionId],
   );
+  if (row.snapshot && process.env.NETLORE_WORKER_MODE === "scheduled") {
+    const result = await pool.query("SELECT public.scheduled_worker_status() AS status");
+    row.snapshot.schedule = result.rows[0].status;
+  }
   return row.snapshot;
 }
