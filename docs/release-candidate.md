@@ -1,6 +1,6 @@
 # NetLore 1.0.0-rc.1
 
-**Current deployment update (18 December 2026):** Owner reports private Vercel deployment. Neon read-only checks confirm 50 migration rows, restricted worker permissions, forced bookmark RLS, a successful scheduled run today and 228 published records. Public web visibility requested by owner, but not yet changed or verified in this session. See the [current checklist and handoff](PROJECT_HANDOFF.md) for authoritative inventory, remaining launch gates and restart instructions.
+**Current deployment update (18 December 2026):** The owner explicitly confirmed public access; [NetLore production website](https://netlore-private-web.vercel.app/) is now public on Vercel Hobby with Standard Protection. Separate job deployment remains fully protected. Saved setting verified, live homepage loaded, and anonymous Library redirected to NetLore login. Neon read-only checks confirm 50 migration rows, restricted worker permissions, forced bookmark RLS, a successful scheduled run today and 228 published records. Full release QA, environment verification, legal and recovery gates remain open. See the [current checklist and handoff](PROJECT_HANDOFF.md) for authoritative inventory, remaining launch gates and restart instructions.
 
 The details below record the earlier December 13 candidate assessment for historical context; older pending catalog dependencies and staging migration counts are superseded by the current handoff. [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
 

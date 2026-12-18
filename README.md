@@ -7,7 +7,7 @@
 
 A community-curated internet directory, personal bookmark workspace, and internet culture archive.
 
-**Release candidate 1.0.0-rc.1 — deployed and development paused (18 December 2026).** The owner reports the web deployment is live under Vercel protection; Neon verifies 228 published entries, migration 050 and a successful scheduled worker run. Public visibility and remaining release gates are not yet confirmed.
+**Release candidate 1.0.0-rc.1 — deployed and development paused (18 December 2026).** The [production website](https://netlore-private-web.vercel.app/) is publicly accessible; Vercel Standard Protection remains enabled for previews and the separate worker retains All Deployments protection. Neon verifies 228 published entries, migration 050 and a successful scheduled worker run. Remaining release gates are documented below.
 
 **Start here:** [Project completion checklist, deployment inventory and new-chat handoff](docs/PROJECT_HANDOFF.md) · [Current work status](WORK_STATUS.md) · [Release decision](docs/release-candidate.md).
 
@@ -77,7 +77,7 @@ npm run owner:bootstrap -- 'your_profile_handle'
 | Editorial data | [Content Studio](docs/content/initial/README.md) and [public catalog transfer](docs/editorial-catalog-transfer.md) |
 | Production build and preflight | `npm run build:production`, `npm run production:check`, and [private staging setup](docs/production-deployment.md) |
 
-The existing ₹0 deployment uses [Vercel Hobby and Neon Free](docs/free-staging.md), with a pooled web login and separate private hourly maintenance function/direct worker login. Migration 050 is already present on Neon. See the [handoff](docs/PROJECT_HANDOFF.md#2-deployment-architecture-and-verified-state) for current evidence and the remaining visibility change. Do not rerun provisioning or transfer the development dump. Keep source and worker private. The [staging comparison](docs/staging-options.md) covers alternative hosting.
+The existing ₹0 deployment uses [Vercel Hobby and Neon Free](docs/free-staging.md), with a pooled web login and separate private hourly maintenance function/direct worker login. Migration 050 is already present on Neon. See the [handoff](docs/PROJECT_HANDOFF.md#2-deployment-architecture-and-verified-state) for current evidence, public deployment status and remaining release checks. Do not rerun provisioning or transfer the development dump. Keep source and worker private. The [staging comparison](docs/staging-options.md) covers alternative hosting.
 
 ## Project layout
 
