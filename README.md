@@ -7,7 +7,9 @@
 
 A community-curated internet directory, personal bookmark workspace, and internet culture archive.
 
-**Release candidate 1.0.0-rc.1.** Local technical verification supports owner review. See the [release decision and open gates](docs/release-candidate.md).
+**Release candidate 1.0.0-rc.1 — deployed and development paused (18 December 2026).** The owner reports the web deployment is live under Vercel protection; Neon verifies 228 published entries, migration 050 and a successful scheduled worker run. Public visibility and remaining release gates are not yet confirmed.
+
+**Start here:** [Project completion checklist, deployment inventory and new-chat handoff](docs/PROJECT_HANDOFF.md) · [Current work status](WORK_STATUS.md) · [Release decision](docs/release-candidate.md).
 
 ## Features
 
@@ -75,7 +77,7 @@ npm run owner:bootstrap -- 'your_profile_handle'
 | Editorial data | [Content Studio](docs/content/initial/README.md) and [public catalog transfer](docs/editorial-catalog-transfer.md) |
 | Production build and preflight | `npm run build:production`, `npm run production:check`, and [private staging setup](docs/production-deployment.md) |
 
-For ₹0 private staging follow [Vercel Hobby and Neon Free](docs/free-staging.md). Use two protected projects, a pooled web login and a private hourly maintenance function with a direct worker login. Apply migration 050 and scheduled grants from a separate operator checkout. Never use the development dump. The [staging comparison](docs/staging-options.md) also covers Compose and Railway with the persistent worker. Keep repositories and staging private pending licensing and release approval.
+The existing ₹0 deployment uses [Vercel Hobby and Neon Free](docs/free-staging.md), with a pooled web login and separate private hourly maintenance function/direct worker login. Migration 050 is already present on Neon. See the [handoff](docs/PROJECT_HANDOFF.md#2-deployment-architecture-and-verified-state) for current evidence and the remaining visibility change. Do not rerun provisioning or transfer the development dump. Keep source and worker private. The [staging comparison](docs/staging-options.md) covers alternative hosting.
 
 ## Project layout
 
@@ -90,7 +92,7 @@ For ₹0 private staging follow [Vercel Hobby and Neon Free](docs/free-staging.m
 
 ## Release and licensing
 
-Owner browser and accessibility review, approved staging, operations and legal sign-off remain open. Hosted registration requires verified email delivery. Live fetch-based checks require the separately verified isolation boundary. [QA matrix](docs/release-qa.md) · [Release gates](docs/release-gate.md)
+Owner browser and accessibility review, public-deployment checks, recovery/alerts and legal sign-off remain open. Hosted registration requires verified email delivery. Live fetch-based checks require the separately verified isolation boundary. [QA matrix](docs/release-qa.md) · [Release gates](docs/release-gate.md)
 
 NetLore's project license awaits the owner's decision. Third-party notices and supplied artwork provenance are documented separately. Keep repositories containing these source files private until publication and licensing are approved. [Third-party components](docs/THIRD_PARTY_COMPONENTS.md) · [Branding](docs/branding.md)
 

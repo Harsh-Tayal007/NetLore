@@ -1,6 +1,8 @@
 # NetLore 1.0.0-rc.1
 
-**Private GitHub repository connected. Require a passing hosted check for the selected commit before private staging. Public launch blocked.** [Staging procedure](production-deployment.md) · [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
+**Current deployment update (18 December 2026):** Owner reports private Vercel deployment. Neon read-only checks confirm 50 migration rows, restricted worker permissions, forced bookmark RLS, a successful scheduled run today and 228 published records. Public web visibility requested by owner, but not yet changed or verified in this session. See the [current checklist and handoff](PROJECT_HANDOFF.md) for authoritative inventory, remaining launch gates and restart instructions.
+
+The details below record the earlier December 13 candidate assessment for historical context; older pending catalog dependencies and staging migration counts are superseded by the current handoff. [Owner QA matrix](release-qa.md) · [Release gates](release-gate.md)
 
 ## Candidate scope
 
